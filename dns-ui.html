@@ -25,7 +25,7 @@
   }
   body {
     margin: 0;
-    padding: 12px 16px 135px;
+    padding: 12px 16px 145px;
     background: var(--bg);
     color: #fff;
     font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
@@ -297,6 +297,150 @@
   }
   .btn-activate:disabled { background: #262a36; color: #7b8396; }
   .notice { font-size: 11px; color: #ff8a8a; font-weight: 600; }
+
+  /* === ویجت پشتیبان هوشمند بلوچ پینگ === */
+  #bpAiFab {
+    position: fixed;
+    left: 16px;
+    bottom: 102px;
+    z-index: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1.3px solid rgba(245,183,0,0.85);
+    background: linear-gradient(135deg, #21190c, #11131b);
+    color: var(--gold-light);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.58), 0 0 14px rgba(245,183,0,0.18);
+    cursor: pointer;
+  }
+  #bpAiFab:active { transform: scale(0.96); }
+  #bpAiBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1005;
+    background: rgba(0,0,0,0.74);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  #bpAiBackdrop.open { display: flex; }
+  #bpAiModal {
+    width: 100%;
+    max-width: 400px;
+    height: 76vh;
+    max-height: 540px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 24px;
+    border: 1.5px solid var(--gold);
+    background: linear-gradient(180deg, #1a1626, #0b0c11);
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.72);
+  }
+  .bp-ai-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(245,183,0,0.18);
+  }
+  .bp-ai-title { color: #fff; font-size: 14.5px; font-weight: 900; }
+  .bp-ai-sub { color: var(--gold-light); font-size: 10.5px; margin-top: 2px; }
+  .bp-ai-close {
+    width: 30px; height: 30px; border-radius: 50%; border: none;
+    background: rgba(255,255,255,0.08); color: #fff;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  #bpAiMsgs {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bp-msg {
+    max-width: 86%;
+    padding: 10px 12px;
+    border-radius: 14px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .bp-msg.bot {
+    align-self: flex-start;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(245,183,0,0.22);
+    color: #f1f3f8;
+  }
+  .bp-msg.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #ffe699, #f5b700);
+    color: #140e00;
+    font-weight: 700;
+  }
+  .bp-ai-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 0 12px 8px;
+  }
+  .bp-ai-chip {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(245,183,0,0.42);
+    background: rgba(245,183,0,0.09);
+    color: var(--gold-light);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .bp-ai-bar {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px 12px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    background: #08090d;
+  }
+  #bpAiInput {
+    flex: 1;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid rgba(245,183,0,0.48);
+    background: #11131a;
+    color: #fff;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  #bpAiSend {
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(90deg, #10e870, #00c853);
+    color: #04140b;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  #bpAiSend:disabled { opacity: 0.5; }
 </style>
 </head>
 <body>
@@ -356,23 +500,60 @@
   </div>
 </div>
 
+<!-- دکمه شناور و پنجره پشتیبان هوشمند -->
+<button id="bpAiFab" type="button" onclick="openBpAi()">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="#ffe082">
+    <path d="M12 2l2.2 6.2L20.5 10.5l-6.3 2.3L12 19l-2.2-6.2L3.5 10.5l6.3-2.3L12 2z"/>
+  </svg>
+  <span>پشتیبان هوشمند</span>
+</button>
+
+<div id="bpAiBackdrop" onclick="if(event.target===this) closeBpAi()">
+  <div id="bpAiModal">
+    <div class="bp-ai-head">
+      <div class="row" style="gap:10px">
+        <div class="crown-box" style="width:36px;height:36px;border-radius:11px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffe082">
+            <path d="M12 2l2.2 6.2L20.5 10.5l-6.3 2.3L12 19l-2.2-6.2L3.5 10.5l6.3-2.3L12 2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="bp-ai-title">پشتیبان هوشمند بلوچ پینگ</div>
+          <div class="bp-ai-sub">مشاور آنلاین پینگ و سرورهای گیمینگ</div>
+        </div>
+      </div>
+      <button class="bp-ai-close" type="button" onclick="closeBpAi()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="bpAiMsgs">
+      <div class="bp-msg bot">سلام! هر سوالی درباره کاهش پینگ، انتخاب بهترین سرور برای نتت یا فعال‌سازی اشتراک VIP داری بپرس.</div>
+    </div>
+
+    <div class="bp-ai-chips">
+      <button class="bp-ai-chip" type="button" onclick="sendBpAi('بهترین سرور برای پابجی با نت ایرانسل چیه؟')">بهترین سرور پابجی</button>
+      <button class="bp-ai-chip" type="button" onclick="sendBpAi('پینگم بالاست و نوسان داره چیکار کنم؟')">رفع نوسان پینگ</button>
+      <button class="bp-ai-chip" type="button" onclick="sendBpAi('چطور اشتراک VIP بخرم و فعال کنم؟')">خرید اشتراک VIP</button>
+    </div>
+
+    <div class="bp-ai-bar">
+      <input id="bpAiInput" type="text" placeholder="سوالت رو بنویس..." maxlength="400" onkeydown="if(event.key==='Enter') sendBpAi()">
+      <button id="bpAiSend" type="button" onclick="sendBpAi()">ارسال</button>
+    </div>
+  </div>
+</div>
+
 <script>
 // === آیکون‌های برداری دقیقاً منطبق با نسخه اصلی اندروید (بدون هیچ ایموجی) ===
 const ICONS = {
-  // قفل توپُر متریال (دقیقاً Icons.Rounded.Lock)
   lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>',
-  // تیک اتصال
   check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-  // رعدوبرق مشکی توپُر دکمه خرید اشتراک
   boltDark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#140e00"><path d="M13.44 1.92L4.8 13.2h6.72l-1.44 8.88L19.2 10.56h-6.72z"/></svg>',
-  // کلید افقی صاف (دقیقاً GamingKeyIcon نسخه قبلی)
   keyGold: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffe082" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.2" cy="12" r="4.4"/><line x1="11.6" y1="12" x2="21.2" y2="12"/><line x1="17.8" y1="12" x2="17.8" y2="16.2"/><line x1="20.6" y1="12" x2="20.6" y2="15.3"/></svg>',
-  // تاج گیمینگ
   crownBig: '<svg width="22" height="22" viewBox="0 0 24 24" fill="#ffe082"><path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/><rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/></svg>',
   crownSmall: '<svg width="15" height="15" viewBox="0 0 24 24" fill="#ffe082"><path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/><rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/></svg>',
-  // آیکون بروزرسانی
   refresh: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffe082" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
-  // خطوط راداری ظریف پس‌زمینه کارت VIP
   radarBg: '<svg class="vip-radar" viewBox="0 0 360 180" preserveAspectRatio="xMaxYMid slice"><circle cx="332" cy="90" r="62" fill="none" stroke="rgba(245,183,0,0.06)" stroke-width="1.2"/><circle cx="332" cy="90" r="124" fill="none" stroke="rgba(245,183,0,0.055)" stroke-width="1.2"/><circle cx="332" cy="90" r="186" fill="none" stroke="rgba(245,183,0,0.045)" stroke-width="1.2"/></svg>'
 };
 
@@ -460,6 +641,53 @@ function clickServer(id, title, isVip) {
     if (native()) native().disconnect();
   } else {
     if (native()) native().connect(id, title, isVip);
+  }
+}
+
+/* === توابع پشتیبان هوشمند === */
+function openBpAi() {
+  document.getElementById("bpAiBackdrop").classList.add("open");
+}
+
+function closeBpAi() {
+  document.getElementById("bpAiBackdrop").classList.remove("open");
+}
+
+function appendBpMsg(text, who) {
+  const box = document.getElementById("bpAiMsgs");
+  const div = document.createElement("div");
+  div.className = "bp-msg " + who;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+
+async function sendBpAi(presetText) {
+  const input = document.getElementById("bpAiInput");
+  const btn = document.getElementById("bpAiSend");
+  const prompt = (presetText || input.value || "").trim();
+  if (!prompt || btn.disabled) return;
+
+  input.value = "";
+  appendBpMsg(prompt, "user");
+  const loadingEl = appendBpMsg("در حال بررسی...", "bot");
+  btn.disabled = true;
+
+  try {
+    const res = await fetch("https://balochping.ir/v1/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt })
+    });
+    const data = await res.json();
+    loadingEl.textContent = data.ok ? data.reply : (data.error || "خطا در دریافت پاسخ.");
+  } catch (e) {
+    loadingEl.textContent = "عدم اتصال به سرور. اینترنت خود را بررسی کنید.";
+  } finally {
+    btn.disabled = false;
+    const box = document.getElementById("bpAiMsgs");
+    box.scrollTop = box.scrollHeight;
   }
 }
 
