@@ -28,19 +28,72 @@
   }
   .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-ico {
-    width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
-    background: color-mix(in srgb, var(--primary) 16%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent) 52%, transparent);
+    position: relative;
+    width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
+    background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--primary) 26%, transparent), rgba(14,15,22,0.95));
+    border: 1.4px solid color-mix(in srgb, var(--accent) 62%, transparent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--primary) 28%, transparent);
     display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .brand-ico.thinking {
+    border-color: #10E870;
+    box-shadow: 0 0 18px rgba(16, 232, 112, 0.45);
+  }
+  .bot-svg {
+    width: 28px; height: 28px;
+    animation: botFloat 2.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 45%, transparent));
+  }
+  .brand-ico.thinking .bot-svg {
+    animation: botFloat 0.9s ease-in-out infinite;
+    filter: drop-shadow(0 0 7px rgba(16, 232, 112, 0.7));
+  }
+  .bot-eyes {
+    transform-origin: 12px 12.6px;
+    animation: botBlink 4.2s ease-in-out infinite;
+  }
+  .brand-ico.thinking .bot-eye {
+    fill: #10E870;
+  }
+  .bot-orb {
+    animation: orbPulse 1.7s ease-in-out infinite;
+  }
+  .brand-ico.thinking .bot-orb {
+    fill: #10E870;
+    animation: orbPulse 0.6s ease-in-out infinite;
+  }
+  .live-dot {
+    position: absolute; bottom: -2px; left: -2px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #10E870; border: 2px solid #14141E;
+    box-shadow: 0 0 8px #10E870;
+    animation: livePulse 2s ease-in-out infinite;
+  }
+  @keyframes botFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-2px); }
+  }
+  @keyframes botBlink {
+    0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+    46%, 94% { transform: scaleY(0.12); }
+  }
+  @keyframes orbPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+  @keyframes livePulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.22); opacity: 0.72; }
   }
   .title { font-size: 14.5px; font-weight: 900; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sub { font-size: 10.5px; color: #9EA5B5; margin: 2px 0 0; }
-  .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
   .icon-btn {
     width: 34px; height: 34px; border-radius: 50%; text-decoration: none;
     background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
     color: var(--text); display: flex; align-items: center; justify-content: center;
-    font-size: 15px; cursor: pointer;
+    font-size: 15px; cursor: pointer; padding: 0;
   }
   .icon-btn.vip {
     background: color-mix(in srgb, var(--primary) 14%, transparent);
@@ -105,8 +158,21 @@
   <div class="app">
     <div class="topbar">
       <div class="brand">
-        <div class="brand-ico">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--accent)"><path d="M11 2c0 5-4 9-9 9 5 0 9 4 9 9 0-5 4-9 9-9-5 0-9-4-9-9zm8 0c0 1.8-1.2 3-3 3 1.8 0 3 1.2 3 3 0-1.8 1.2-3 3-3-1.8 0-3-1.2-3-3z"/></svg>
+        <div id="botBox" class="brand-ico">
+          <svg class="bot-svg" viewBox="0 0 24 24" fill="none">
+            <line x1="12" y1="6.2" x2="12" y2="3.6" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+            <circle class="bot-orb" cx="12" cy="2.6" r="1.4" fill="var(--accent)"/>
+            <rect x="1.5" y="10" width="2.2" height="5.5" rx="1.1" fill="var(--accent)" opacity="0.88"/>
+            <rect x="20.3" y="10" width="2.2" height="5.5" rx="1.1" fill="var(--accent)" opacity="0.88"/>
+            <rect x="4.2" y="6.2" width="15.6" height="13.2" rx="4.2" fill="#181A24" stroke="var(--accent)" stroke-width="1.5"/>
+            <rect x="6.5" y="9.5" width="11" height="6.2" rx="2.4" fill="#0B0C12"/>
+            <g class="bot-eyes">
+              <rect class="bot-eye" x="8.3" y="11.2" width="2.4" height="2.8" rx="1.1" fill="var(--accent)"/>
+              <rect class="bot-eye" x="13.3" y="11.2" width="2.4" height="2.8" rx="1.1" fill="var(--accent)"/>
+            </g>
+            <rect x="10.2" y="17.1" width="3.6" height="1.1" rx="0.55" fill="var(--accent)" opacity="0.7"/>
+          </svg>
+          <span class="live-dot"></span>
         </div>
         <div>
           <p class="title">دستیار هوشمند بلوچ پینگ</p>
@@ -114,6 +180,9 @@
         </div>
       </div>
       <div class="top-actions">
+        <button id="clearBtn" class="icon-btn" type="button" aria-label="پاک کردن چت" title="پاک کردن چت">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+        </button>
         <a class="icon-btn vip" href="balochping://vip" aria-label="VIP">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--accent)"><path d="M3 17L2 7l6 4 4-7 4 7 6-4-1 10H3zm1 2h16v2H4v-2z"/></svg>
         </a>
@@ -138,13 +207,15 @@
   <script>
     (function () {
       var API_URL = "https://balochping.ir/v1/ai";
-      var STORAGE_KEY = "bp_ai_chat_v2";
-      var WELCOME = "سلام! هر سوالی درباره کاهش پینگ، انتخاب بهترین سرور برای نتت یا فعال‌سازی اشتراک VIP داری بپرس.";
+      var STORAGE_KEY = "bp_ai_chat_v3";
+      var WELCOME = "سلام! هر سوالی داری بپرس تا کمکت کنم.";
 
       var chatEl = document.getElementById("chat");
       var subEl = document.getElementById("sub");
+      var botBox = document.getElementById("botBox");
       var inp = document.getElementById("inp");
       var sendBtn = document.getElementById("send");
+      var clearBtn = document.getElementById("clearBtn");
       var sending = false;
       var history = [];
 
@@ -176,33 +247,42 @@
 
       function updateBtn() { sendBtn.disabled = sending || !inp.value.trim(); }
 
+      function renderHistory() {
+        chatEl.innerHTML = "";
+        history.forEach(function (m) { addBubble(m.text, m.isUser, m.isErr); });
+      }
+
       function loadInitial() {
         try {
           var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
           if (Array.isArray(saved) && saved.length) history = saved;
         } catch (e) {}
         if (!history.length) history = [{ text: WELCOME, isUser: false }];
-        history.forEach(function (m) { addBubble(m.text, m.isUser, m.isErr); });
+        renderHistory();
       }
 
       async function ask(promptText) {
         var text = String(promptText || "").trim();
         if (!text || sending) return;
         sending = true;
+        botBox.classList.add("thinking");
         inp.value = "";
         updateBtn();
 
-        history.push({ text: text, isUser: true });
         addBubble(text, true, false);
-        saveHistory();
-
         var botBubble = addBubble("در حال نوشتن...", false, false);
+
+        var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var timer = setTimeout(function () {
+          if (ctrl) ctrl.abort();
+        }, 18000);
 
         try {
           var res = await fetch(API_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ prompt: text })
+            body: JSON.stringify({ prompt: text }),
+            signal: ctrl ? ctrl.signal : undefined
           });
 
           var raw = await res.text();
@@ -216,22 +296,33 @@
           if (res.ok && data.ok && data.reply) {
             var reply = String(data.reply).trim();
             botBubble.innerHTML = formatReply(reply);
+            history.push({ text: text, isUser: true });
             history.push({ text: reply, isUser: false });
             saveHistory();
           } else {
-            throw new Error(data.error || "سرویس هوش مصنوعی موقتاً در دسترس نیست.");
+            throw new Error(data.error || ("خطای سرور (" + res.status + ")"));
           }
         } catch (err) {
-          var msg = (err && err.message) ? err.message : "عدم اتصال به سرور. اینترنت خود را بررسی کنید.";
+          var msg = (err && err.name === "AbortError")
+            ? "پاسخ سرور بیش از حد طول کشید. دوباره تلاش کنید."
+            : ((err && err.message) ? err.message : "عدم اتصال به سرور. اینترنت خود را بررسی کنید.");
           botBubble.classList.add("err");
           botBubble.innerHTML = formatReply(msg);
         } finally {
+          clearTimeout(timer);
           sending = false;
+          botBox.classList.remove("thinking");
           updateBtn();
           chatEl.scrollTop = chatEl.scrollHeight;
         }
       }
 
+      clearBtn.addEventListener("click", function () {
+        if (sending) return;
+        history = [{ text: WELCOME, isUser: false }];
+        saveHistory();
+        renderHistory();
+      });
       inp.addEventListener("input", updateBtn);
       inp.addEventListener("keydown", function (e) {
         if (e.key === "Enter") { e.preventDefault(); ask(inp.value); }
