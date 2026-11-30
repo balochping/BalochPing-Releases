@@ -275,7 +275,7 @@
         var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
         var timer = setTimeout(function () {
           if (ctrl) ctrl.abort();
-        }, 18000);
+        }, 45000);
 
         try {
           var res = await fetch(API_URL, {
