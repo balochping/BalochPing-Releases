@@ -13,12 +13,12 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
-    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    margin: 0; padding: 0; width: 100%; height: 100%; min-height: 100vh; overflow: hidden;
     background: var(--bg); color: var(--text);
     font-family: Tahoma, system-ui, -apple-system, sans-serif;
   }
   .app {
-    height: 100%; display: flex; flex-direction: column;
+    width: 100%; height: 100%; min-height: 100vh; display: flex; flex-direction: column;
     background: linear-gradient(180deg, #171422 0%, #0A0B10 100%);
   }
   .topbar {
@@ -40,7 +40,7 @@
     width: 34px; height: 34px; border-radius: 50%; text-decoration: none;
     background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
     color: var(--text); display: flex; align-items: center; justify-content: center;
-    font-size: 15px;
+    font-size: 15px; cursor: pointer;
   }
   .icon-btn.vip {
     background: color-mix(in srgb, var(--primary) 14%, transparent);
@@ -110,7 +110,7 @@
         </div>
         <div>
           <p class="title">دستیار هوشمند بلوچ پینگ</p>
-          <p class="sub">مشاور آنلاین پینگ و سرورهای گیمینگ</p>
+          <p id="sub" class="sub">مشاور آنلاین پینگ و سرورهای گیمینگ</p>
         </div>
       </div>
       <div class="top-actions">
@@ -137,12 +137,12 @@
 
   <script>
     (function () {
-      var STREAM_URL = "https://balochping.ir/v1/ai/stream";
-      var FALLBACK_URL = "https://balochping.ir/v1/ai";
-      var STORAGE_KEY = "bp_ai_chat_v1";
+      var API_URL = "https://balochping.ir/v1/ai";
+      var STORAGE_KEY = "bp_ai_chat_v2";
       var WELCOME = "سلام! هر سوالی درباره کاهش پینگ، انتخاب بهترین سرور برای نتت یا فعال‌سازی اشتراک VIP داری بپرس.";
 
       var chatEl = document.getElementById("chat");
+      var subEl = document.getElementById("sub");
       var inp = document.getElementById("inp");
       var sendBtn = document.getElementById("send");
       var sending = false;
@@ -197,64 +197,30 @@
         saveHistory();
 
         var botBubble = addBubble("در حال نوشتن...", false, false);
-        var finalText = "";
-        var gotStream = false;
 
         try {
-          var res = await fetch(STREAM_URL, {
+          var res = await fetch(API_URL, {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "text/event-stream" },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ prompt: text })
           });
 
-          if (res.status === 429) {
-            var lim = await res.json().catch(function () { return {}; });
-            throw new Error(lim.error || "سقف پیام روزانه شما تکمیل شده است. به @Balochping_ir پیام دهید.");
+          var raw = await res.text();
+          var data = {};
+          try { data = JSON.parse(raw); } catch (e) {}
+
+          if (typeof data.remaining === "number" && typeof data.limit === "number") {
+            subEl.textContent = "سوال باقی‌مانده امروز: " + data.remaining + " از " + data.limit;
           }
 
-          if (res.ok && res.body && res.body.getReader) {
-            var reader = res.body.getReader();
-            var dec = new TextDecoder();
-            var buf = "";
-            while (true) {
-              var step = await reader.read();
-              if (step.done) break;
-              buf += dec.decode(step.value, { stream: true });
-              var idx;
-              while ((idx = buf.indexOf("\n")) >= 0) {
-                var line = buf.slice(0, idx).trim();
-                buf = buf.slice(idx + 1);
-                if (line.indexOf("data:") !== 0) continue;
-                try {
-                  var obj = JSON.parse(line.slice(5).trim());
-                  if (obj.t) {
-                    gotStream = true;
-                    finalText += obj.t;
-                    botBubble.innerHTML = formatReply(finalText);
-                    chatEl.scrollTop = chatEl.scrollHeight;
-                  }
-                } catch (e) {}
-              }
-            }
+          if (res.ok && data.ok && data.reply) {
+            var reply = String(data.reply).trim();
+            botBubble.innerHTML = formatReply(reply);
+            history.push({ text: reply, isUser: false });
+            saveHistory();
+          } else {
+            throw new Error(data.error || "سرویس هوش مصنوعی موقتاً در دسترس نیست.");
           }
-
-          if (!gotStream || !finalText.trim()) {
-            var fb = await fetch(FALLBACK_URL, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ prompt: text })
-            });
-            var data = await fb.json().catch(function () { return {}; });
-            if (fb.ok && data.ok && data.reply) {
-              finalText = String(data.reply).trim();
-              botBubble.innerHTML = formatReply(finalText);
-            } else {
-              throw new Error(data.error || "سرویس هوش مصنوعی موقتاً در دسترس نیست.");
-            }
-          }
-
-          history.push({ text: finalText, isUser: false });
-          saveHistory();
         } catch (err) {
           var msg = (err && err.message) ? err.message : "عدم اتصال به سرور. اینترنت خود را بررسی کنید.";
           botBubble.classList.add("err");
