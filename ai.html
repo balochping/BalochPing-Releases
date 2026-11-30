@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<style>
+  :root {
+    --primary: #F5B800;
+    --accent: #F5B800;
+    --bg: #0A0B10;
+    --text: #FFFFFF;
+    --on-primary: #111116;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: Tahoma, system-ui, -apple-system, sans-serif;
+  }
+  .app {
+    height: 100%; display: flex; flex-direction: column;
+    background: linear-gradient(180deg, #171422 0%, #0A0B10 100%);
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px 14px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-ico {
+    width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 52%, transparent);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .title { font-size: 14.5px; font-weight: 900; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub { font-size: 10.5px; color: #9EA5B5; margin: 2px 0 0; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 50%; text-decoration: none;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    color: var(--text); display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+  }
+  .icon-btn.vip {
+    background: color-mix(in srgb, var(--primary) 14%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  }
+  .chat {
+    flex: 1; overflow-y: auto; padding: 14px 14px 8px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .row { display: flex; width: 100%; }
+  .row.user { justify-content: flex-start; }
+  .row.bot { justify-content: flex-end; }
+  .bubble {
+    max-width: 86%; padding: 11px 14px; font-size: 13px; line-height: 1.75;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .row.user .bubble {
+    background: linear-gradient(95deg, color-mix(in srgb, var(--accent) 85%, #fff), var(--primary));
+    color: var(--on-primary); font-weight: 800;
+    border-radius: 16px 4px 16px 16px;
+  }
+  .row.bot .bubble {
+    background: #1A1B24; color: #ECEFF6;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px 16px 16px 16px;
+  }
+  .row.bot .bubble.err { border-color: rgba(255,82,82,0.5); color: #FF8A80; }
+  .bubble a { color: var(--accent); font-weight: 800; text-decoration: none; }
+  .chips {
+    display: flex; gap: 8px; overflow-x: auto; padding: 6px 14px 10px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0; border-radius: 18px; padding: 7px 12px;
+    background: #14151D; border: 1px solid color-mix(in srgb, var(--accent) 44%, transparent);
+    color: color-mix(in srgb, var(--accent) 78%, #fff);
+    font-family: inherit; font-size: 11px; font-weight: 700; text-decoration: none;
+    cursor: pointer;
+  }
+  .composer {
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 14px 14px;
+  }
+  .inp {
+    flex: 1; height: 46px; border-radius: 14px; padding: 0 13px;
+    background: #0C0D13; color: #fff; font-family: inherit; font-size: 13px;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    outline: none;
+  }
+  .inp::placeholder { color: #6B7285; }
+  .send {
+    height: 46px; min-width: 66px; padding: 0 14px; border: none; border-radius: 14px;
+    background: linear-gradient(95deg, #10E870, #00C853);
+    color: #04140B; font-family: inherit; font-size: 12.5px; font-weight: 900;
+    cursor: pointer;
+  }
+  .send:disabled { background: #232631; color: #7B8194; }
+</style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--accent)"><path d="M11 2c0 5-4 9-9 9 5 0 9 4 9 9 0-5 4-9 9-9-5 0-9-4-9-9zm8 0c0 1.8-1.2 3-3 3 1.8 0 3 1.2 3 3 0-1.8 1.2-3 3-3-1.8 0-3-1.2-3-3z"/></svg>
+        </div>
+        <div>
+          <p class="title">دستیار هوشمند بلوچ پینگ</p>
+          <p class="sub">مشاور آنلاین پینگ و سرورهای گیمینگ</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="icon-btn vip" href="balochping://vip" aria-label="VIP">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--accent)"><path d="M3 17L2 7l6 4 4-7 4 7 6-4-1 10H3zm1 2h16v2H4v-2z"/></svg>
+        </a>
+        <a class="icon-btn" href="balochping://close" aria-label="بستن">✕</a>
+      </div>
+    </div>
+
+    <div id="chat" class="chat"></div>
+
+    <div class="chips">
+      <button class="chip" type="button" data-q="بهترین سرور برای پابجی با نت ایرانسل و همراه اول چیه؟">بهترین سرور پابجی</button>
+      <button class="chip" type="button" data-q="پینگم بالاست و نوسان داره چیکار کنم؟">رفع نوسان پینگ</button>
+      <a class="chip" href="balochping://vip">خرید اشتراک VIP</a>
+    </div>
+
+    <div class="composer">
+      <input id="inp" class="inp" type="text" maxlength="400" placeholder="سوالت رو بنویس..." autocomplete="off" />
+      <button id="send" class="send" type="button" disabled>ارسال</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var STREAM_URL = "https://balochping.ir/v1/ai/stream";
+      var FALLBACK_URL = "https://balochping.ir/v1/ai";
+      var STORAGE_KEY = "bp_ai_chat_v1";
+      var WELCOME = "سلام! هر سوالی درباره کاهش پینگ، انتخاب بهترین سرور برای نتت یا فعال‌سازی اشتراک VIP داری بپرس.";
+
+      var chatEl = document.getElementById("chat");
+      var inp = document.getElementById("inp");
+      var sendBtn = document.getElementById("send");
+      var sending = false;
+      var history = [];
+
+      function escHtml(s) {
+        return String(s || "").replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function formatReply(s) {
+        return escHtml(s).replace(/@([A-Za-z0-9_]{4,})/g, '<a href="https://t.me/$1">@$1</a>');
+      }
+
+      function saveHistory() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(-24))); } catch (e) {}
+      }
+
+      function addBubble(text, isUser, isErr) {
+        var row = document.createElement("div");
+        row.className = "row " + (isUser ? "user" : "bot");
+        var b = document.createElement("div");
+        b.className = "bubble" + (isErr ? " err" : "");
+        b.innerHTML = isUser ? escHtml(text) : formatReply(text);
+        row.appendChild(b);
+        chatEl.appendChild(row);
+        chatEl.scrollTop = chatEl.scrollHeight;
+        return b;
+      }
+
+      function updateBtn() { sendBtn.disabled = sending || !inp.value.trim(); }
+
+      function loadInitial() {
+        try {
+          var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          if (Array.isArray(saved) && saved.length) history = saved;
+        } catch (e) {}
+        if (!history.length) history = [{ text: WELCOME, isUser: false }];
+        history.forEach(function (m) { addBubble(m.text, m.isUser, m.isErr); });
+      }
+
+      async function ask(promptText) {
+        var text = String(promptText || "").trim();
+        if (!text || sending) return;
+        sending = true;
+        inp.value = "";
+        updateBtn();
+
+        history.push({ text: text, isUser: true });
+        addBubble(text, true, false);
+        saveHistory();
+
+        var botBubble = addBubble("در حال نوشتن...", false, false);
+        var finalText = "";
+        var gotStream = false;
+
+        try {
+          var res = await fetch(STREAM_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "text/event-stream" },
+            body: JSON.stringify({ prompt: text })
+          });
+
+          if (res.status === 429) {
+            var lim = await res.json().catch(function () { return {}; });
+            throw new Error(lim.error || "سقف پیام روزانه شما تکمیل شده است. به @Balochping_ir پیام دهید.");
+          }
+
+          if (res.ok && res.body && res.body.getReader) {
+            var reader = res.body.getReader();
+            var dec = new TextDecoder();
+            var buf = "";
+            while (true) {
+              var step = await reader.read();
+              if (step.done) break;
+              buf += dec.decode(step.value, { stream: true });
+              var idx;
+              while ((idx = buf.indexOf("\n")) >= 0) {
+                var line = buf.slice(0, idx).trim();
+                buf = buf.slice(idx + 1);
+                if (line.indexOf("data:") !== 0) continue;
+                try {
+                  var obj = JSON.parse(line.slice(5).trim());
+                  if (obj.t) {
+                    gotStream = true;
+                    finalText += obj.t;
+                    botBubble.innerHTML = formatReply(finalText);
+                    chatEl.scrollTop = chatEl.scrollHeight;
+                  }
+                } catch (e) {}
+              }
+            }
+          }
+
+          if (!gotStream || !finalText.trim()) {
+            var fb = await fetch(FALLBACK_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ prompt: text })
+            });
+            var data = await fb.json().catch(function () { return {}; });
+            if (fb.ok && data.ok && data.reply) {
+              finalText = String(data.reply).trim();
+              botBubble.innerHTML = formatReply(finalText);
+            } else {
+              throw new Error(data.error || "سرویس هوش مصنوعی موقتاً در دسترس نیست.");
+            }
+          }
+
+          history.push({ text: finalText, isUser: false });
+          saveHistory();
+        } catch (err) {
+          var msg = (err && err.message) ? err.message : "عدم اتصال به سرور. اینترنت خود را بررسی کنید.";
+          botBubble.classList.add("err");
+          botBubble.innerHTML = formatReply(msg);
+        } finally {
+          sending = false;
+          updateBtn();
+          chatEl.scrollTop = chatEl.scrollHeight;
+        }
+      }
+
+      inp.addEventListener("input", updateBtn);
+      inp.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); ask(inp.value); }
+      });
+      sendBtn.addEventListener("click", function () { ask(inp.value); });
+      document.querySelectorAll("button.chip[data-q]").forEach(function (b) {
+        b.addEventListener("click", function () { ask(b.getAttribute("data-q")); });
+      });
+
+      loadInitial();
+      updateBtn();
+    })();
+  </script>
+</body>
+</html>
