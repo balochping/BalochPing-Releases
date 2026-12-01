@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+  :root {
+    --accent: #10B981;
+    --accent-dark: #0B8F63;
+    --card-bg: #0F231E;
+    --tile-bg: #18322B;
+    --text: #FFFFFF;
+    --muted: #B8CBC4;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: transparent;
+    font-family: Tahoma, system-ui, -apple-system, sans-serif;
+    color: var(--text);
+  }
+  .backdrop {
+    width: 100%; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px;
+    background: rgba(0, 0, 0, 0.25);
+  }
+  .card {
+    width: 100%; max-width: 390px; max-height: 86vh; overflow-y: auto;
+    border-radius: 26px; padding: 18px 18px 16px;
+    background: linear-gradient(180deg, #132C26 0%, var(--card-bg) 100%);
+    border: 1.2px solid rgba(16, 185, 129, 0.28);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+    display: flex; flex-direction: column; gap: 13px;
+  }
+  .poster-img {
+    width: 100%; border-radius: 16px; display: block;
+    object-fit: cover; max-height: 185px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 700; color: #D7E7E1;
+  }
+  .badge-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 10px var(--accent);
+  }
+  .close-btn {
+    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(0,0,0,0.28); border: 1.8px solid var(--accent);
+    color: #fff; font-size: 16px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  h1 {
+    margin: 0; font-size: 21px; font-weight: 900; line-height: 1.45;
+  }
+  .desc {
+    margin: 0; font-size: 13px; line-height: 1.85; color: var(--muted);
+  }
+  .social-stack { display: flex; flex-direction: column; gap: 9px; }
+  .social-btn {
+    width: 100%; height: 46px; border-radius: 13px; text-decoration: none;
+    background: var(--tile-bg); border: 1px solid rgba(255,255,255,0.10);
+    color: #fff; font-size: 13px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .social-btn:active { transform: scale(0.985); }
+  .note {
+    margin: 0; font-size: 12px; line-height: 1.85; color: #A8BDB6;
+  }
+  .timer-label {
+    font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 8px;
+  }
+  .timer-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
+  .t-box {
+    background: var(--tile-bg); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 13px; padding: 11px 4px; text-align: center;
+  }
+  .t-num { font-size: 21px; font-weight: 900; color: #fff; line-height: 1.2; }
+  .t-unit { font-size: 10.5px; color: #9EB5AD; margin-top: 4px; }
+  .timer-cap {
+    text-align: center; font-size: 11.5px; color: #9BB2AA; margin-top: 8px;
+  }
+  .cta-btn {
+    width: 100%; height: 48px; border: none; border-radius: 14px;
+    background: linear-gradient(95deg, var(--accent), var(--accent-dark));
+    color: #fff; font-family: inherit; font-size: 14.5px; font-weight: 900;
+    cursor: pointer;
+  }
+  .cta-btn:active { transform: scale(0.985); }
+  .dont-show {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: 12px; color: #C2D3CD; cursor: pointer; user-select: none;
+    padding: 4px 0;
+  }
+  .dont-show input {
+    width: 17px; height: 17px; accent-color: var(--accent); margin: 0;
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" id="backdrop">
+  <div class="card" onclick="event.stopPropagation()">
+    <div class="top">
+      <div class="badge"><span class="badge-dot"></span>پیشنهاد ویژه بلوچ پینگ</div>
+      <button class="close-btn" type="button" onclick="closePromo()">✕</button>
+    </div>
+
+    <!-- برای گذاشتن پوستر عکسی، آدرس عکست رو جایگزین کن و کامنت رو بردار:
+    <img class="poster-img" src="https://raw.githubusercontent.com/balochping/BalochPing-Releases/main/poster.jpg" alt="Poster">
+    -->
+
+    <h1>۲۰٪ تخفیف روی خرید پلن</h1>
+    <p class="desc">کد تخفیف رو از اینستاگرام یا تلگرام بلوچ پینگ بگیرید و موقع خرید پلن وارد کنید.</p>
+
+    <div class="social-stack">
+      <a class="social-btn" href="https://instagram.com/Xpingpro">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        <span>دریافت کد از اینستاگرام</span>
+      </a>
+      <a class="social-btn" href="https://t.me/Balochping_ir">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 3.6L2.4 11.2c-1.3.5-1.3 1.3-.2 1.6l5 1.6 11.6-7.3c.5-.3 1-.1.6.2L10 15.8l-.4 5.1c.6 0 .8-.3 1.1-.6l2.6-2.5 5.4 4c1 .5 1.7.3 2-.9l3.5-16.5c.4-1.4-.5-2-2.3-1.4z"/></svg>
+        <span>دریافت کد از تلگرام</span>
+      </a>
+    </div>
+
+    <p class="note">تا سقف ۱۰۰,۰۰۰ تومان تخفیف<br>هر حساب ۱ بار می‌تونه از این کد استفاده کنه.</p>
+
+    <div id="timerSection">
+      <div class="timer-label">زمان باقی‌مانده</div>
+      <div class="timer-grid">
+        <div class="t-box"><div id="tDays" class="t-num">۰۰</div><div class="t-unit">روز</div></div>
+        <div class="t-box"><div id="tHours" class="t-num">۰۰</div><div class="t-unit">ساعت</div></div>
+        <div class="t-box"><div id="tMins" class="t-num">۰۰</div><div class="t-unit">دقیقه</div></div>
+        <div class="t-box"><div id="tSecs" class="t-num">۰۰</div><div class="t-unit">ثانیه</div></div>
+      </div>
+      <div class="timer-cap">تا پایان یکشنبه ۱۵ آذر ۱۴۰۵ به وقت ایران</div>
+    </div>
+
+    <button class="cta-btn" type="button" onclick="openPlans()">انتخاب پلن</button>
+
+    <label class="dont-show">
+      <input id="noShowChk" type="checkbox">
+      <span>این پیام را دوباره نشان نده</span>
+    </label>
+  </div>
+</div>
+
+<script>
+  var END_DATE = "2026-12-06T23:59:59+03:30";
+
+  function toFa(n) {
+    var s = String(n < 10 ? "0" + n : n);
+    return s.replace(/\d/g, function(d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; });
+  }
+
+  function closePromo() {
+    var dismiss = document.getElementById("noShowChk").checked;
+    window.location.href = dismiss ? "balochping://dismiss" : "balochping://close";
+  }
+
+  function openPlans() {
+    var dismiss = document.getElementById("noShowChk").checked;
+    window.location.href = dismiss ? "balochping://vip_dismiss" : "balochping://vip";
+  }
+
+  document.getElementById("backdrop").addEventListener("click", closePromo);
+
+  (function startTimer() {
+    var secEl = document.getElementById("timerSection");
+    if (!END_DATE) { secEl.style.display = "none"; return; }
+    var target = Date.parse(END_DATE);
+    if (!target) { secEl.style.display = "none"; return; }
+
+    function tick() {
+      var diff = Math.floor((target - Date.now()) / 1000);
+      if (diff <= 0) { secEl.style.display = "none"; return; }
+      var d = Math.floor(diff / 86400);
+      var h = Math.floor((diff % 86400) / 3600);
+      var m = Math.floor((diff % 3600) / 60);
+      var s = diff % 60;
+      document.getElementById("tDays").textContent = toFa(d);
+      document.getElementById("tHours").textContent = toFa(h);
+      document.getElementById("tMins").textContent = toFa(m);
+      document.getElementById("tSecs").textContent = toFa(s);
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+</body>
+</html>
