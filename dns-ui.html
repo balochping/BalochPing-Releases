@@ -91,7 +91,42 @@
     border-color: rgba(16,232,112,0.75);
   }
 
-  /* کارت VIP مشکی-طلایی دقیقاً هم‌سطح نسخه بومی */
+  /* === استایل دکمه تست هوشمند (طرح و رنگش را از اینجا عوض کن) === */
+  .smart-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border-radius: 15px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #04140b;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(90deg, #10e870, #00e5ff);
+  }
+  .smart-btn:active { transform: scale(0.985); }
+  .smart-btn:disabled { background: #1e2230; color: #8b93a7; }
+
+  /* === استایل نمایش عدد پینگ روی کارت هر کشور === */
+  .ping-badge {
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    font-family: monospace;
+    background: rgba(16,232,112,0.14);
+    color: #10e870;
+    border: 1px solid rgba(16,232,112,0.4);
+    white-space: nowrap;
+  }
+  .ping-badge.mid { background: rgba(245,183,0,0.14); color: #ffe082; border-color: rgba(245,183,0,0.45); }
+  .ping-badge.bad { background: rgba(255,82,82,0.14); color: #ff8a8a; border-color: rgba(255,82,82,0.45); }
+
+  /* کارت VIP مشکی-طلایی */
   .vip-hero {
     position: relative;
     overflow: hidden;
@@ -321,6 +356,7 @@
 </div>
 
 <div id="vipBannerSlot"></div>
+<div id="smartTestSlot"></div>
 <div id="serverList" class="list"></div>
 
 <div id="vipModal" class="modal-bg" onclick="if(event.target===this) closeModal()">
@@ -343,7 +379,7 @@
       </div>
     </div>
     <div style="font-size:12px;color:#b3bacb;line-height:1.6">
-      پس از خرید اشتراک، اختصاصی دریافت‌شده را در کادر زیر وارد کنید تا تمام سرورهای VIP بلافاصله برای شما باز شوند.
+      پس از خرید اشتراک، کد اختصاصی دریافت‌شده را در کادر زیر وارد کنید تا تمام سرورهای VIP بلافاصله برای شما باز شوند.
     </div>
     <input id="codeInput" class="code-input" dir="ltr" placeholder="مثال: BP-8492-X7" maxlength="32"
       oninput="this.value=this.value.toUpperCase().replace(/\s+/g,''); updateModalBtn()">
@@ -351,13 +387,12 @@
     <button id="activateBtn" class="btn-activate" onclick="submitVipCode()">فعال‌سازی و باز کردن سرورهای VIP</button>
     <button class="btn-outline-gold" style="width:100%" onclick="openBuy()">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="#ffe082"><path d="M13.44 1.92L4.8 13.2h6.72l-1.44 8.88L19.2 10.56h-6.72z"/></svg>
-      <span>هنوز اشتراک ندارید؟ خرید اشتراک  </span>
+      <span>هنوز اشتراک ندارید؟ خرید اشتراک</span>
     </button>
   </div>
 </div>
 
 <script>
-// === آیکون‌های برداری دقیقاً منطبق با نسخه اصلی اندروید (بدون هیچ ایموجی) ===
 const ICONS = {
   lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>',
   check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -369,7 +404,6 @@ const ICONS = {
   radarBg: '<svg class="vip-radar" viewBox="0 0 360 180" preserveAspectRatio="xMaxYMid slice"><circle cx="332" cy="90" r="62" fill="none" stroke="rgba(245,183,0,0.06)" stroke-width="1.2"/><circle cx="332" cy="90" r="124" fill="none" stroke="rgba(245,183,0,0.055)" stroke-width="1.2"/><circle cx="332" cy="90" r="186" fill="none" stroke="rgba(245,183,0,0.045)" stroke-width="1.2"/></svg>'
 };
 
-// === تنظیمات سریع (بدون بیلد روی همه گوشی‌ها اعمال می‌شود) ===
 const CONFIG = {
   TELEGRAM_URL: "https://t.me/Balochping_ir",
   FREE_SERVERS: [
@@ -392,6 +426,7 @@ let selectedVipTab = false;
 let modalOpen = false;
 let appState = {
   activeId: null, isSyncing: false, syncFailed: false,
+  isTestingPing: false, testingServerId: null, pings: {},
   isVerifyingVip: false, isActivating: false,
   vipNotice: "", vipError: "", savedCode: "",
   vip: { active: false, codeMasked: "", daysLeft: 0, expiresAt: "", serverIds: [] }
@@ -447,8 +482,16 @@ function openBuy() {
   if (native()) native().openUrl(CONFIG.TELEGRAM_URL);
 }
 
+function runSmartTest() {
+  if (appState.isTestingPing || appState.testingServerId) return;
+  if (native() && typeof native().smartTest === "function") {
+    native().smartTest(selectedVipTab);
+  }
+}
+
 function clickServer(id, title, isVip) {
   if (isVip && !(appState.vip && appState.vip.active)) { openModal(); return; }
+  if (appState.isTestingPing) return;
   if (appState.activeId === id) {
     if (native()) native().disconnect();
   } else {
@@ -541,7 +584,7 @@ function render() {
         '</div>' +
         '<div class="chips">' +
           '<div class="chip gold"><span class="dot" style="background:#f5b700"></span>حجم نامحدود</div>' +
-          '<div class="chip emerald"><span class="dot" style="background:#10e870"></span>یکماهه </div>' +
+          '<div class="chip emerald"><span class="dot" style="background:#10e870"></span>یکماهه</div>' +
           '<div class="chip cyan"><span class="dot" style="background:#00e5ff"></span>تک‌کاربره</div>' +
         '</div>' +
         (appState.vipNotice ? '<div class="notice">' + appState.vipNotice + '</div>' : '') +
@@ -551,6 +594,15 @@ function render() {
         '</div>' +
       '</div></div>';
   }
+
+  const smartSlot = document.getElementById("smartTestSlot");
+  const canSmart = (!selectedVipTab || vipOn) && (!native() || typeof native().smartTest === "function");
+  const busySmart = !!(appState.isTestingPing || appState.testingServerId);
+  smartSlot.innerHTML = canSmart
+    ? '<button class="smart-btn" ' + (busySmart ? 'disabled ' : '') + 'onclick="runSmartTest()">' +
+        (appState.isTestingPing ? 'در حال تست پینگ ۲۰ سرور هر کشور...' : 'تست هوشمند و اتصال به کمترین پینگ') +
+      '</button>'
+    : '';
 
   const listEl = document.getElementById("serverList");
   const items = selectedVipTab ? CONFIG.VIP_SERVERS : CONFIG.FREE_SERVERS;
@@ -567,6 +619,12 @@ function render() {
         ? '<div class="status-icon check' + (isVip ? ' vip' : '') + '">' + ICONS.check + '</div>'
         : '<div class="status-icon ring' + (isVip ? ' vip' : '') + '"></div>';
 
+    const ms = appState.pings ? appState.pings[s.id] : null;
+    const isTestingThis = appState.testingServerId === s.id;
+    const pingHtml = isTestingThis
+      ? '<span class="ping-badge mid">...</span>'
+      : (ms != null ? '<span class="ping-badge' + (ms > 180 ? ' bad' : ms > 90 ? ' mid' : '') + '" dir="ltr">' + ms + ' ms</span>' : '');
+
     return (
       '<div class="' + cls + '" onclick="clickServer(\'' + s.id + '\',\'' + s.title + '\',' + isVip + ')">' +
         '<div class="thumb" style="border-color:' + (connected ? (isVip ? '#10e870' : '#9b87f5') : (isVip ? 'rgba(245,183,0,0.75)' : s.accent)) + '">' +
@@ -579,6 +637,7 @@ function render() {
           '<div class="srv-name">' + s.title + '</div>' +
           '<div class="srv-sub">' + (connected ? 'متصل' : s.sub) + '</div>' +
         '</div>' +
+        pingHtml +
         iconHtml +
       '</div>'
     );
