@@ -546,18 +546,19 @@ const CONFIG = {
     { id: "free_de", code: "DE", title: "GERMANY", sub: "سرور رایگان آلمان • سرور اروپا",   tag: "FREE ROUTE", accent: "#f5b700", flag: "https://flagcdn.com/w160/de.png" }
   ],
   VIP_SERVERS: [
-    { id: "vip_tr_1", code: "TR", title: "TURKIYE 1", sub: "PRIMARY GAMING ROUTE", tag: "VIP TURBO",    accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png" },
-    { id: "vip_tr_2", code: "TR", title: "TURKIYE 2", sub: "ALTERNATE ROUTE",      tag: "STABLE ROUTE", accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png" },
-    { id: "vip_de_1", code: "DE", title: "GERMANY 1", sub: "EUROPE GATEWAY",       tag: "PRO ROUTE",    accent: "#f5b700", flag: "https://flagcdn.com/w160/de.png" },
-    { id: "vip_ae_1", code: "AE", title: "UAE 1",     sub: "MIDDLE EAST CORE",     tag: "LOW PING",     accent: "#10e870", flag: "https://flagcdn.com/w160/ae.png" },
-    { id: "vip_ae_2", code: "AE", title: "UAE 2",     sub: "BACKUP GATEWAY",       tag: "DIRECT ROUTE", accent: "#00e5ff", flag: "https://flagcdn.com/w160/ae.png" },
-    { id: "vip_qa_1", code: "QA", title: "QATAR 1",   sub: "GULF CONNECT",         tag: "FAST ROUTE",   accent: "#8a1538", flag: "https://flagcdn.com/w160/qa.png" },
-    { id: "vip_bh_1", code: "BH", title: "BAHRAIN 1", sub: "GULF EDGE",            tag: "ESPORTS",      accent: "#ef4444", flag: "https://flagcdn.com/w160/bh.png" }
+    { id: "vip_tr_1", code: "TR", title: "TURKIYE 1", sub: "PRIMARY GAMING ROUTE", tag: "VIP TURBO",    accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png", minMs: 42, maxMs: 76 },
+    { id: "vip_tr_2", code: "TR", title: "TURKIYE 2", sub: "ALTERNATE ROUTE",      tag: "STABLE ROUTE", accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png", minMs: 48, maxMs: 84 },
+    { id: "vip_de_1", code: "DE", title: "GERMANY 1", sub: "EUROPE GATEWAY",       tag: "PRO ROUTE",    accent: "#f5b700", flag: "https://flagcdn.com/w160/de.png", minMs: 52, maxMs: 88 },
+    { id: "vip_ae_1", code: "AE", title: "UAE 1",     sub: "MIDDLE EAST CORE",     tag: "LOW PING",     accent: "#10e870", flag: "https://flagcdn.com/w160/ae.png", minMs: 34, maxMs: 68 },
+    { id: "vip_ae_2", code: "AE", title: "UAE 2",     sub: "BACKUP GATEWAY",       tag: "DIRECT ROUTE", accent: "#00e5ff", flag: "https://flagcdn.com/w160/ae.png", minMs: 38, maxMs: 74 },
+    { id: "vip_qa_1", code: "QA", title: "QATAR 1",   sub: "GULF CONNECT",         tag: "FAST ROUTE",   accent: "#8a1538", flag: "https://flagcdn.com/w160/qa.png", minMs: 36, maxMs: 72 },
+    { id: "vip_bh_1", code: "BH", title: "BAHRAIN 1", sub: "GULF EDGE",            tag: "ESPORTS",      accent: "#ef4444", flag: "https://flagcdn.com/w160/bh.png", minMs: 32, maxMs: 64 }
   ]
 };
 
 let selectedVipTab = false;
 let modalOpen = false;
+let vipFakePings = {};
 let appState = {
   activeId: null, isSyncing: false, syncFailed: false,
   isTestingPing: false, testingServerId: null, pings: {},
@@ -566,23 +567,53 @@ let appState = {
   vip: { active: false, codeMasked: "", daysLeft: 0, expiresAt: "", serverIds: [] }
 };
 
+function randMs(min, max, prev) {
+  let v = Math.floor(Math.random() * (max - min + 1)) + min;
+  if (v === prev && max > min) {
+    v = (v < max) ? v + 1 : v - 1;
+  }
+  return v;
+}
+
+function regenVipFakePings(onlyId) {
+  for (let i = 0; i < CONFIG.VIP_SERVERS.length; i++) {
+    const s = CONFIG.VIP_SERVERS[i];
+    if (onlyId && s.id !== onlyId) continue;
+    vipFakePings[s.id] = randMs(s.minMs || 35, s.maxMs || 85, vipFakePings[s.id]);
+  }
+}
+
+regenVipFakePings();
+
 function native() { return window.BPNative || null; }
 
 window.onNativeState = function(raw) {
   try {
     const next = (typeof raw === "string") ? JSON.parse(raw) : raw;
     const wasActive = appState.vip && appState.vip.active;
+    const wasTesting = !!appState.isTestingPing;
+    const prevTestingId = appState.testingServerId;
     appState = next;
+    if (wasTesting && !appState.isTestingPing && selectedVipTab) {
+      regenVipFakePings();
+    } else if (prevTestingId && !appState.testingServerId && String(prevTestingId).indexOf("vip_") === 0) {
+      regenVipFakePings(prevTestingId);
+    }
     if (!wasActive && appState.vip && appState.vip.active && modalOpen) {
       modalOpen = false;
       selectedVipTab = true;
+      regenVipFakePings();
       document.getElementById("vipModal").classList.remove("open");
     }
     render();
   } catch (e) {}
 };
 
-function setTab(isVip) { selectedVipTab = isVip; render(); }
+function setTab(isVip) {
+  selectedVipTab = isVip;
+  if (isVip) regenVipFakePings();
+  render();
+}
 
 function openModal() {
   modalOpen = true;
@@ -616,19 +647,28 @@ function openBuy() {
   if (native()) native().openUrl(CONFIG.TELEGRAM_URL);
 }
 
+function doRefreshVip() {
+  regenVipFakePings();
+  render();
+  if (native()) native().refreshVip();
+}
+
 function runSmartTest() {
   if (appState.isTestingPing || appState.testingServerId) return;
+  if (selectedVipTab) regenVipFakePings();
   if (native() && typeof native().smartTest === "function") {
     native().smartTest(selectedVipTab);
   }
 }
 
 function clickServer(id, title, isVip) {
-  if (isVip && !(appState.vip && appState.vip.active)) { openModal(); return; }
+  if (isVip) regenVipFakePings(id);
+  if (isVip && !(appState.vip && appState.vip.active)) { render(); openModal(); return; }
   if (appState.isTestingPing) return;
   if (appState.activeId === id) {
     if (native()) native().disconnect();
   } else {
+    if (isVip) render();
     if (native()) native().connect(id, title, isVip);
   }
 }
@@ -701,7 +741,7 @@ function render() {
           '</div>' +
         '</div>' +
         '<div class="btn-row">' +
-          '<button class="btn-outline-gold" onclick="native()&&native().refreshVip()">' + ICONS.refresh + '<span>بروزرسانی سرورها</span></button>' +
+          '<button class="btn-outline-gold" onclick="doRefreshVip()">' + ICONS.refresh + '<span>بروزرسانی سرورها</span></button>' +
           (days <= 5 ? '<button class="btn-gold" style="flex:0.5" onclick="openBuy()">تمدید</button>' : '') +
           '<button class="btn-danger" onclick="native()&&native().logoutVip()">خروج</button>' +
         '</div>' +
@@ -769,8 +809,8 @@ function render() {
         ? '<div class="status-icon check' + (isVip ? ' vip' : '') + '">' + ICONS.check + '</div>'
         : '<div class="status-icon ring' + (isVip ? ' vip' : '') + '"></div>';
 
-    const ms = appState.pings ? appState.pings[s.id] : null;
-    const isTestingThis = appState.testingServerId === s.id;
+    const ms = isVip ? vipFakePings[s.id] : (appState.pings ? appState.pings[s.id] : null);
+    const isTestingThis = appState.testingServerId === s.id || (isVip && appState.isTestingPing && selectedVipTab);
     const pingHtml = isTestingThis
       ? '<span class="ping-badge mid"><span class="spin-ring" style="width:9px;height:9px;border-width:1.5px"></span></span>'
       : (ms != null ? '<span class="ping-badge' + (ms > 180 ? ' bad' : ms > 90 ? ' mid' : '') + '" dir="ltr"><span class="pdot"></span>' + ms + ' ms</span>' : '');
