@@ -36,7 +36,7 @@ h1{margin:0;font-size:18px;font-weight:950;letter-spacing:.5px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
 .error{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding:12px 14px;border-radius:14px;font-size:12px;color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);border:1px solid color-mix(in srgb,var(--red) 40%,transparent)}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:18px}
 .stat{text-align:start;display:grid;gap:4px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;transition:transform .2s,border-color .2s}
 .stat:hover{transform:translateY(-2px);border-color:var(--line2)}
 .stat.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
@@ -138,6 +138,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:24px 0 0;opac
   <button class="stat" data-f="online" aria-pressed="false"><span class="ic green">●</span><b class="green">۰</b><small>کاربران آنلاین</small></button>
   <button class="stat" data-f="active" aria-pressed="false"><span class="ic blue">✓</span><b class="blue">۰</b><small>فعال‌شده‌ها</small></button>
   <button class="stat" data-f="ready" aria-pressed="false"><span class="ic gold">✦</span><b class="gold">۰</b><small>آماده فعال‌سازی</small></button>
+  <button class="stat" data-f="soon" aria-pressed="false"><span class="ic">⚠</span><b class="gold">۰</b><small>نزدیک انقضا (کمتر از ۳ روز)</small></button>
   <button class="stat" data-f="expired" aria-pressed="false"><span class="ic red">✕</span><b class="red">۰</b><small>منقضی‌شده</small></button>
 </section>
 
@@ -157,12 +158,14 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:24px 0 0;opac
       <div class="field"><label for="durValue">مدت</label><input id="durValue" inputmode="numeric" value="۳۰" autocomplete="off"></div>
       <div class="field"><label for="durUnit">واحد</label><select id="durUnit"><option value="minutes">دقیقه</option><option value="hours">ساعت</option><option value="days" selected>روز</option></select></div>
     </div>
+    <div class="field"><label for="qty">تعداد کد (ساخت گروهی، حداکثر ۵۰)</label><input id="qty" inputmode="numeric" value="۱" autocomplete="off"></div>
     <div class="preview" id="preview"></div>
     <button class="btn btn-gold big" id="createBtn">ساخت کد و کپی خودکار</button>
   </section>
   <section class="panel">
     <h2>ابزارهای مدیریت</h2>
     <button class="btn wide" id="selAll">انتخاب همه نتایج</button>
+    <button class="btn wide" id="copyCodes">کپی کدهای نتایج فیلتر</button>
     <button class="btn wide" id="selNone">پاک کردن انتخاب‌ها</button>
     <button class="btn wide" id="exportJson">دریافت بکاپ JSON</button>
     <button class="btn btn-green wide" id="extendAll">✦ تمدید همه اشتراک‌ها</button>
@@ -234,7 +237,7 @@ function totalMs(i){
   return base;
 }
 const st=i=>isExpired(i)?"expired":!i.deviceId?"ready":online(i)?"online":"active";
-const PASS={all:()=>true,online:i=>st(i)==="online",active:i=>Boolean(i.deviceId)&&!isExpired(i),ready:i=>!i.deviceId&&!isExpired(i),expired:i=>isExpired(i)};
+const PASS={all:()=>true,online:i=>st(i)==="online",active:i=>Boolean(i.deviceId)&&!isExpired(i),ready:i=>!i.deviceId&&!isExpired(i),expired:i=>isExpired(i),soon:i=>Boolean(i.expiresAtMs)&&!isExpired(i)&&remaining(i)<=3*DAY};
 const pct=i=>Math.min(100,Math.round(remaining(i)/Math.max(totalMs(i),1)*100));
 function fmtDur(ms){
   if(ms<=0)return "منقضی شده";
@@ -383,7 +386,7 @@ function card(i){
   const more=el("details","more"),menu=el("div","menu");
   more.append(el("summary","btn btn-sm","⋯ بیشتر"));
   const item=(t,fn,cls)=>{const b=el("button","mi "+(cls||""),t);b.onclick=()=>{more.open=false;fn()};return b};
-  menu.append(item("تنظیم اعتبار",()=>editDuration(i)),item("تنظیم تاریخ انقضا",()=>editExpiry(i)),item("جزئیات",()=>details(i)));
+  menu.append(item("ارسال کد",()=>shareCode(i.code)),item("تنظیم اعتبار",()=>editDuration(i)),item("تنظیم تاریخ انقضا",()=>editExpiry(i)),item("جزئیات",()=>details(i)));
   if(i.deviceId)menu.append(item("ریست دستگاه",()=>resetDevice(i.code)));
   menu.append(item("حذف اشتراک",()=>removeCode(i.code),"danger"));
   more.append(menu);acts.append(more);
@@ -465,6 +468,11 @@ async function removeCode(code){
   selected.delete(code);
   mutate("delete",{code},"اشتراک حذف شد.");
 }
+async function shareCode(code){
+  const text="کد اشتراک VIP بلوچ پینگ: "+code;
+  if(navigator.share){try{await navigator.share({text});return}catch{}}
+  const ok=await copyText(text);toast(ok?"متن ارسال کپی شد.":"کپی نشد.",ok?"ok":"err");
+}
 function details(i){
   const rows=[["کد",i.code],["وضعیت",STLABEL[st(i)]||"—"],["مدت ثبت‌شده",fmtDur(totalMs(i))],
     ["شناسه دستگاه",i.deviceId||"ثبت نشده"],["ساخته‌شده",date(i.createdAt)],
@@ -511,9 +519,10 @@ async function createCode(){
   if(!m)return toast("مدت معتبر وارد کنید (حداکثر ۳۶۵ روز).","err");
   const btn=$("createBtn");btn.disabled=true;
   try{
-    const d=await api("create",{minutes:m});
-    const ok=await copyText(d.item.code);
-    toast((ok?"کد کپی شد: ":"اشتراک ساخته شد: ")+d.item.code);
+    const qty=Math.min(50,Math.max(1,+fa2en($("qty").value).trim()||1)),codes=[];
+    for(let k=0;k<qty;k++)codes.push((await api("create",{minutes:m})).item.code);
+    const ok=await copyText(codes.join("\n"));
+    toast(ok?`${n(codes.length)} کد ساخته و کپی شد.`:`${n(codes.length)} کد ساخته شد.`);
     await load(true);
   }catch(e){toast(e.message,"err")}
   finally{btn.disabled=false}
@@ -545,6 +554,12 @@ $("sort").onchange=()=>{limit=PAGE;render()};
 $("moreBtn").onclick=()=>{limit+=PAGE;render()};
 $("selAll").onclick=()=>{view.forEach(i=>selected.add(i.code));render()};
 $("selNone").onclick=()=>{selected.clear();render()};
+$("copyCodes").onclick=async()=>{
+  const codes=view.map(i=>i.code);
+  if(!codes.length)return toast("کدی برای کپی نیست.","err");
+  const ok=await copyText(codes.join("\n"));
+  toast(ok?n(codes.length)+" کد کپی شد.":"کپی نشد.",ok?"ok":"err");
+};
 $("bulkClear").onclick=()=>{selected.clear();render()};
 $("bulkExtend").onclick=bulkExtend;
 $("bulkDelete").onclick=bulkDelete;
