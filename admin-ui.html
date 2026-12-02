@@ -2,101 +2,513 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BALOCH PING | VIP Control Center</title>
 <style>
-:root{--bg:#08090d;--panel:#11131b;--panel2:#171a24;--border:#252938;--yellow:#f5c400;--green:#10e870;--blue:#36cfff;--red:#ff5d70;--text:#f4f6fb;--muted:#8992a8}
+:root{
+  --bg:#050609;
+  --panel:#0d0f16;
+  --panel2:#131621;
+  --panel3:#090b10;
+  --border:rgba(255,255,255,0.08);
+  --gold:#f5b700;
+  --gold-light:#ffe082;
+  --gold-border:rgba(245,183,0,0.42);
+  --green:#10e870;
+  --blue:#38bdf8;
+  --red:#ff5a6e;
+  --text:#f5f7fc;
+  --muted:#8a93a8;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(circle at 85% 0%,#1c1b10 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,Tahoma,sans-serif;min-height:100vh}
-button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
-.app{max-width:1250px;margin:auto;padding:20px}
-.header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe77a,#d69e00);color:#090909;font-size:24px;font-weight:1000;box-shadow:0 0 30px #f5c40022}
-.brand h1{margin:0;font-size:18px;font-weight:950}.brand p{margin:4px 0 0;color:var(--muted);font-size:11px}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 88% -5%, rgba(245,183,0,0.12) 0%, transparent 34%),
+    radial-gradient(circle at 10% 35%, rgba(16,232,112,0.05) 0%, transparent 30%),
+    var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer;transition:transform .12s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+button:active:not(:disabled){transform:scale(0.97)}
+button:disabled{opacity:.48;cursor:not-allowed}
+
+.app{max-width:1240px;margin:auto;padding:18px 16px 36px}
+
+/* === هدر و لوگوی مشکی B === */
+.header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:20px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  position:relative;
+  width:50px;height:50px;border-radius:16px;
+  display:grid;place-items:center;flex-shrink:0;
+  background:radial-gradient(circle at 30% 20%, #1a1b22 0%, #050608 70%);
+  border:1.4px solid rgba(245,183,0,0.72);
+  box-shadow:0 8px 24px rgba(0,0,0,0.65), 0 0 22px rgba(245,183,0,0.16), inset 0 1px 0 rgba(255,224,130,0.28);
+}
+.logo svg{width:27px;height:27px;display:block;filter:drop-shadow(0 0 8px rgba(245,183,0,0.38))}
+.brand h1{margin:0;font-size:17px;font-weight:900;letter-spacing:.6px;color:#fff}
+.brand p{margin:3px 0 0;color:var(--gold-light);opacity:.72;font-size:10.5px;font-weight:700;letter-spacing:1.2px}
+
 .header-actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:1px solid var(--border);border-radius:12px;padding:10px 15px;background:var(--panel2);color:var(--text);font-size:12px;font-weight:800}
-.btn-primary{background:linear-gradient(135deg,#ffe36b,#e9b400);color:#111;border:0}.btn-danger{background:#32151c;color:#ff8290;border-color:#54232d}.btn-green{background:#10291d;color:var(--green);border-color:#1d5637}.btn-blue{background:#102530;color:var(--blue);border-color:#214958}
-.hero{background:radial-gradient(circle at 10% 50%,#f5c40016,transparent 35%),linear-gradient(135deg,#171a23,#101118);border:1px solid #33313a;border-radius:24px;padding:25px;margin-bottom:20px;position:relative;overflow:hidden}
-.hero-label{color:var(--yellow);font-size:11px;font-weight:900;letter-spacing:2px}.hero h2{font-size:25px;margin:10px 0}.hero p{color:var(--muted);font-size:13px;margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
-.stat{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px;cursor:pointer;transition:.2s}.stat:hover{border-color:#5b5125;transform:translateY(-2px)}.stat.active-filter{border-color:var(--yellow);background:#1b1a13}
-.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.stat-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#222531;font-size:17px}
-.stat-number{font-size:30px;font-weight:950;margin-top:13px}.stat-foot{font-size:10px;color:var(--muted);margin-top:5px}
-.green{color:var(--green)}.yellow{color:var(--yellow)}.blue{color:var(--blue)}.red{color:var(--red)}
-.layout{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:20px;margin-bottom:16px}
-.panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.panel-title h3{margin:0;font-size:14px;font-weight:900}.panel-title span{color:var(--muted);font-size:10px}
-.field{margin-bottom:13px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
-.field input,.field select{width:100%;padding:12px;border-radius:12px;background:#090b11;border:1px solid var(--border);color:white;outline:none}
-.field input:focus,.field select:focus{border-color:var(--yellow)}
-.create-button{width:100%;padding:14px;border-radius:13px;font-weight:950;border:0;background:linear-gradient(135deg,#ffe36b,#e9b400);color:#111}
-.message{font-size:11px;line-height:1.8;margin-top:10px;color:var(--green);word-break:break-word}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.search{flex:1;min-width:180px}.search input{width:100%;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:12px 15px;color:white;outline:none}
-.toolbar select{background:var(--panel);border:1px solid var(--border);border-radius:13px;color:white;padding:11px}
-.list-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.list-header h3{font-size:14px;margin:0}.list-header span{color:var(--muted);font-size:11px}
-.subscription{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:16px;margin-bottom:11px;transition:border-color .2s}.subscription:hover{border-color:#4a4530}
-.sub-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.sub-code{font-family:monospace;font-size:17px;font-weight:950;color:var(--yellow);letter-spacing:1px;word-break:break-all}
-.badge{font-size:10px;padding:5px 9px;border-radius:30px;font-weight:900;white-space:nowrap}.badge-online{background:#103322;color:var(--green)}.badge-active{background:#102b37;color:var(--blue)}.badge-ready{background:#302713;color:var(--yellow)}.badge-expired{background:#351820;color:var(--red)}
-.sub-info{display:flex;flex-wrap:wrap;gap:7px 15px;color:var(--muted);font-size:11px;margin:12px 0;line-height:1.8}
-.progress{height:5px;background:#252833;border-radius:20px;overflow:hidden;margin:10px 0 14px}.progress div{height:100%;background:linear-gradient(90deg,var(--yellow),var(--green));border-radius:20px}.progress.low div{background:linear-gradient(90deg,#ff4d5e,#ff9d43)}
-.sub-actions{display:flex;flex-wrap:wrap;gap:7px}.sub-actions button{padding:8px 11px;font-size:10px;border-radius:9px}
-.checkbox{width:17px;height:17px;accent-color:var(--yellow);margin-left:8px}
-.bulk{display:none;background:#1c1b13;border:1px solid #51451c;border-radius:14px;padding:12px;margin-bottom:12px;align-items:center;gap:8px;flex-wrap:wrap}.bulk.show{display:flex}.bulk span{font-size:11px;color:var(--yellow);margin-left:auto}
-.empty{text-align:center;padding:45px 15px;color:var(--muted);background:var(--panel);border:1px dashed var(--border);border-radius:18px}
-.footer{text-align:center;color:#555d70;font-size:10px;padding:20px 0}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:20px}.hero h2{font-size:21px}}
-@media(max-width:420px){.app{padding:12px}.brand h1{font-size:15px}.header-actions .btn{padding:9px}.stat{padding:14px}.stat-number{font-size:25px}}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid var(--border);border-radius:12px;padding:9px 14px;
+  background:linear-gradient(180deg,#161925,#10121b);
+  color:var(--text);font-size:12px;font-weight:800;white-space:nowrap;
+}
+.btn:hover:not(:disabled){border-color:rgba(255,255,255,0.18)}
+.btn svg{width:15px;height:15px;flex-shrink:0}
+.btn-primary{
+  background:linear-gradient(135deg,#ffe484 0%,#f5b700 55%,#d48b00 100%);
+  color:#0c0900;border:0;
+  box-shadow:0 6px 18px rgba(245,183,0,0.22);
+}
+.btn-danger{background:rgba(255,90,110,0.10);color:#ff8594;border-color:rgba(255,90,110,0.32)}
+.btn-green{background:rgba(16,232,112,0.10);color:var(--green);border-color:rgba(16,232,112,0.34)}
+.btn-blue{background:rgba(56,189,248,0.10);color:var(--blue);border-color:rgba(56,189,248,0.34)}
+.btn-gold-outline{background:rgba(245,183,0,0.09);color:var(--gold-light);border-color:rgba(245,183,0,0.38)}
+
+/* === بنر لوکس بالا === */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#19140b 0%,#0f111a 52%,#08090e 100%);
+  border:1px solid rgba(245,183,0,0.42);
+  border-radius:24px;padding:22px 24px;margin-bottom:18px;
+  box-shadow:0 14px 36px rgba(0,0,0,0.48);
+}
+.hero::before{
+  content:"";position:absolute;top:0;left:12%;right:12%;height:1.5px;
+  background:linear-gradient(90deg,transparent,rgba(255,224,130,0.6),transparent);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 12% 50%,rgba(245,183,0,0.15),transparent 46%);
+  pointer-events:none;
+}
+.hero-radar{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85;
+}
+.hero-inner{position:relative;z-index:1}
+.hero-label{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:4px 10px;border-radius:999px;
+  background:rgba(245,183,0,0.12);border:1px solid rgba(245,183,0,0.35);
+  color:var(--gold-light);font-size:10px;font-weight:900;letter-spacing:1.6px;
+}
+.hero-label .pulse-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 8px var(--gold);
+}
+.hero h2{font-size:22px;font-weight:900;margin:12px 0 6px;color:#fff}
+.hero p{color:#9ca5ba;font-size:12.5px;margin:0}
+
+/* === کارت‌های آمار === */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#121520 0%,#0b0d13 100%);
+  border:1px solid var(--border);border-radius:20px;padding:16px;
+  cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.stat::before{
+  content:"";position:absolute;top:0;left:18%;right:18%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent);
+}
+.stat:hover{border-color:rgba(245,183,0,0.38);transform:translateY(-2px)}
+.stat.active-filter{
+  border-color:rgba(245,183,0,0.75);
+  background:linear-gradient(160deg,#1b170d 0%,#0d0e14 100%);
+  box-shadow:0 10px 26px rgba(0,0,0,0.45), 0 0 0 1px rgba(245,183,0,0.16) inset;
+}
+.stat.active-filter::before{
+  background:linear-gradient(90deg,transparent,rgba(255,224,130,0.65),transparent);
+}
+.stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#b2bad0;font-size:11.5px;font-weight:700}
+.stat-icon{
+  width:38px;height:38px;display:grid;place-items:center;border-radius:12px;flex-shrink:0;
+  border:1px solid rgba(255,255,255,0.09);background:rgba(255,255,255,0.04);
+}
+.stat-icon svg{width:19px;height:19px}
+.stat-icon.ic-total{color:#e2e8f0;background:linear-gradient(135deg,rgba(245,183,0,0.18),rgba(20,22,32,0.9));border-color:rgba(245,183,0,0.38);color:var(--gold-light)}
+.stat-icon.ic-online{color:var(--green);background:rgba(16,232,112,0.11);border-color:rgba(16,232,112,0.35)}
+.stat-icon.ic-active{color:var(--blue);background:rgba(56,189,248,0.11);border-color:rgba(56,189,248,0.35)}
+.stat-icon.ic-ready{color:var(--gold-light);background:rgba(245,183,0,0.12);border-color:rgba(245,183,0,0.38)}
+
+.stat-number{font-size:29px;font-weight:950;margin-top:12px;line-height:1.1;letter-spacing:-.5px}
+.stat-foot{font-size:10.5px;color:var(--muted);margin-top:6px}
+.green{color:var(--green)}.yellow{color:var(--gold-light)}.blue{color:var(--blue)}.red{color:var(--red)}
+
+/* === لایوت و پنل‌ها === */
+.layout{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+.panel{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#11141e 0%,#0b0d13 100%);
+  border:1px solid var(--border);border-radius:22px;padding:18px;margin-bottom:14px;
+}
+.panel::before{
+  content:"";position:absolute;top:0;left:16%;right:16%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);
+}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.panel-title h3{margin:0;font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px}
+.panel-title h3 svg{width:17px;height:17px;color:var(--gold-light)}
+.panel-title span{
+  padding:3px 8px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.9px;
+  background:rgba(245,183,0,0.10);border:1px solid rgba(245,183,0,0.28);color:var(--gold-light);
+}
+
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:700}
+.field input,.field select{
+  width:100%;padding:12px 13px;border-radius:13px;
+  background:#07090e;border:1px solid rgba(255,255,255,0.10);
+  color:#fff;outline:none;transition:border-color .18s ease,box-shadow .18s ease;
+}
+.field select,.toolbar select{
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffe082' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:12px center;padding-left:34px;
+}
+.field input:focus,.field select:focus,.search input:focus,.toolbar select:focus{
+  border-color:rgba(245,183,0,0.7);
+  box-shadow:0 0 0 3px rgba(245,183,0,0.12);
+}
+.duration-box{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 12px;border-radius:12px;
+  background:rgba(245,183,0,0.07);border:1px solid rgba(245,183,0,0.22);
+  font-size:12px;font-weight:800;color:var(--gold-light);
+}
+.create-button{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px;border-radius:14px;font-weight:950;font-size:13px;border:0;
+  background:linear-gradient(135deg,#ffe694 0%,#f5b700 55%,#d48800 100%);
+  color:#110b00;box-shadow:0 8px 22px rgba(245,183,0,0.24);
+}
+.create-button svg{width:16px;height:16px}
+.message{font-size:11.5px;font-weight:700;line-height:1.7;margin-top:10px;color:var(--green);word-break:break-word;min-height:6px}
+
+.tool-btn{width:100%;justify-content:flex-start;margin-bottom:8px;padding:11px 13px}
+
+/* === تولبار و جستجو === */
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.search{position:relative;flex:1;min-width:185px}
+.search svg{
+  position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--muted);pointer-events:none;
+}
+.search input{
+  width:100%;background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:12px 38px 12px 14px;color:#fff;outline:none;
+}
+.toolbar select{
+  background-color:var(--panel);border:1px solid var(--border);
+  border-radius:14px;color:#fff;padding:11px 14px 11px 36px;outline:none;font-weight:700;font-size:12px;
+}
+
+.list-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding:0 2px}
+.list-header h3{font-size:14.5px;font-weight:900;margin:0;display:flex;align-items:center;gap:7px}
+.list-header span{
+  padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;
+  background:rgba(255,255,255,0.05);border:1px solid var(--border);color:#cbd5e1;
+}
+
+/* === کارت هر اشتراک === */
+.subscription{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#121520 0%,#0b0d13 100%);
+  border:1px solid var(--border);border-radius:19px;padding:16px;margin-bottom:11px;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.subscription:hover{border-color:rgba(245,183,0,0.4)}
+.subscription.is-selected{
+  border-color:rgba(245,183,0,0.72);
+  background:linear-gradient(160deg,#18150d 0%,#0d0e14 100%);
+}
+.sub-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sub-left{display:flex;align-items:center;gap:10px;min-width:0}
+
+/* چک‌باکس اختصاصی مشکی‌ـ‌طلایی (بدون کادر سفید) */
+.checkbox{
+  appearance:none;-webkit-appearance:none;
+  width:21px;height:21px;border-radius:7px;margin:0;flex-shrink:0;
+  background:#07080d;
+  border:1.5px solid rgba(245,183,0,0.36);
+  display:inline-grid;place-items:center;cursor:pointer;
+  transition:all .16s ease;
+}
+.checkbox:hover{border-color:rgba(245,183,0,0.75);background:#12100a}
+.checkbox:checked{
+  background:linear-gradient(135deg,#ffe484,#f5b700);
+  border-color:#ffe484;
+  box-shadow:0 0 12px rgba(245,183,0,0.38);
+}
+.checkbox:checked::after{
+  content:"";width:12px;height:12px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308090d' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-size:contain;background-repeat:no-repeat;background-position:center;
+}
+
+.sub-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:16px;font-weight:900;color:var(--gold-light);
+  letter-spacing:1.1px;word-break:break-all;
+  padding:4px 10px;border-radius:9px;
+  background:rgba(245,183,0,0.08);border:1px solid rgba(245,183,0,0.22);
+}
+
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:10.5px;padding:5px 10px;border-radius:999px;font-weight:900;white-space:nowrap;
+}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge-online{background:rgba(16,232,112,0.12);color:var(--green);border:1px solid rgba(16,232,112,0.35)}
+.badge-active{background:rgba(56,189,248,0.12);color:var(--blue);border:1px solid rgba(56,189,248,0.35)}
+.badge-ready{background:rgba(245,183,0,0.12);color:var(--gold-light);border:1px solid rgba(245,183,0,0.38)}
+.badge-expired{background:rgba(255,90,110,0.12);color:#ff8594;border:1px solid rgba(255,90,110,0.35)}
+
+.sub-info{
+  display:flex;flex-wrap:wrap;gap:6px 14px;
+  color:#9aa3b8;font-size:11px;margin:12px 0;line-height:1.8;
+}
+.progress{height:6px;background:#1c202d;border-radius:999px;overflow:hidden;margin:10px 0 14px;border:1px solid rgba(255,255,255,0.04)}
+.progress div{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:999px;box-shadow:0 0 10px rgba(16,232,112,0.35)}
+.progress.low div{background:linear-gradient(90deg,#ff4d5e,#ff9d43);box-shadow:0 0 10px rgba(255,77,94,0.35)}
+
+.sub-actions{display:flex;flex-wrap:wrap;gap:7px}
+.sub-actions .btn{padding:7px 11px;font-size:10.5px;border-radius:10px;gap:5px}
+.sub-actions .btn svg{width:13px;height:13px}
+
+.bulk{
+  display:none;background:linear-gradient(135deg,#1d190e,#12131a);
+  border:1px solid rgba(245,183,0,0.5);border-radius:16px;
+  padding:12px 14px;margin-bottom:14px;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.bulk.show{display:flex}
+.bulk span{font-size:11.5px;font-weight:800;color:var(--gold-light);margin-left:auto}
+.empty{text-align:center;padding:42px 16px;color:var(--muted);background:var(--panel);border:1px dashed rgba(255,255,255,0.12);border-radius:18px;font-size:13px}
+.footer{text-align:center;color:#555e73;font-size:10.5px;font-weight:700;letter-spacing:1.2px;padding:22px 0 8px}
+
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:18px}
+  .hero h2{font-size:19px}
+}
+@media(max-width:440px){
+  .app{padding:12px 12px 28px}
+  .brand h1{font-size:15.5px}
+  .logo{width:44px;height:44px;border-radius:14px}
+  .header-actions .btn{padding:8px 11px;font-size:11.5px}
+  .stat{padding:14px}
+  .stat-number{font-size:25px}
+  .sub-code{font-size:14.5px;padding:4px 8px}
+}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="header">
-  <div class="brand"><div class="logo">B</div><div><h1>BALOCH PING</h1><p>VIP CONTROL CENTER</p></div></div>
-  <div class="header-actions"><button class="btn" id="refreshBtn">↻ بروزرسانی</button><button class="btn btn-primary" id="exportBtn">خروجی CSV</button></div>
+  <div class="brand">
+    <div class="logo" aria-label="Baloch Ping Logo">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bpGold" x1="12" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFF0A8"/>
+            <stop offset="50%" stop-color="#F5B700"/>
+            <stop offset="100%" stop-color="#C97E00"/>
+          </linearGradient>
+        </defs>
+        <path d="M16 10H36.5C44.5 10 49.5 14.2 49.5 21C49.5 25.5 46.8 29 42.3 30.6C47.8 32 51.5 36.1 51.5 42C51.5 49.6 45.6 54 36.8 54H16V10ZM26 18.5V27.5H34.8C38.1 27.5 40 25.8 40 23C40 20.1 38.1 18.5 34.8 18.5H26ZM26 35.2V45.5H35.8C39.6 45.5 41.8 43.7 41.8 40.3C41.8 36.9 39.6 35.2 35.8 35.2H26Z" fill="url(#bpGold)"/>
+      </svg>
+    </div>
+    <div>
+      <h1>BALOCH PING</h1>
+      <p>VIP CONTROL CENTER</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn" id="refreshBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+      <span>بروزرسانی</span>
+    </button>
+    <button class="btn btn-primary" id="exportBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>خروجی CSV</span>
+    </button>
+  </div>
 </header>
-<section class="hero"><div class="hero-label">ADMIN CONTROL SYSTEM</div><h2>مدیریت هوشمند اشتراک‌ها</h2><p>کنترل، مدیریت و بررسی اشتراک‌های VIP بلوچ پینگ</p></section>
-<section class="stats">
-  <div class="stat active-filter" data-filter="all"><div class="stat-top"><span>کل اشتراک‌ها</span><div class="stat-icon">▦</div></div><div class="stat-number" id="totalCount">0</div><div class="stat-foot">تمام کدهای موجود</div></div>
-  <div class="stat" data-filter="online"><div class="stat-top"><span>کاربران آنلاین</span><div class="stat-icon green">●</div></div><div class="stat-number green" id="onlineCount">0</div><div class="stat-foot">کاربران متصل</div></div>
-  <div class="stat" data-filter="active"><div class="stat-top"><span>فعال‌شده‌ها</span><div class="stat-icon blue">✓</div></div><div class="stat-number blue" id="activeCount">0</div><div class="stat-foot">دارای دستگاه</div></div>
-  <div class="stat" data-filter="ready"><div class="stat-top"><span>آماده فعال‌سازی</span><div class="stat-icon yellow">✦</div></div><div class="stat-number yellow" id="readyCount">0</div><div class="stat-foot">کدهای استفاده‌نشده</div></div>
+
+<section class="hero">
+  <svg class="hero-radar" viewBox="0 0 600 180" preserveAspectRatio="xMinYMid slice">
+    <circle cx="48" cy="90" r="68" fill="none" stroke="rgba(245,183,0,0.08)" stroke-width="1.2"/>
+    <circle cx="48" cy="90" r="130" fill="none" stroke="rgba(245,183,0,0.06)" stroke-width="1.2"/>
+    <circle cx="48" cy="90" r="192" fill="none" stroke="rgba(245,183,0,0.045)" stroke-width="1.2"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-label"><span class="pulse-dot"></span>ADMIN CONTROL SYSTEM</div>
+    <h2>مدیریت هوشمند اشتراک‌ها</h2>
+    <p>کنترل، ساخت، تمدید و نظارت لحظه‌ای روی اشتراک‌های VIP بلوچ پینگ</p>
+  </div>
 </section>
+
+<section class="stats">
+  <div class="stat active-filter" data-filter="all">
+    <div class="stat-top">
+      <span>کل اشتراک‌ها</span>
+      <div class="stat-icon ic-total">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      </div>
+    </div>
+    <div class="stat-number" id="totalCount">0</div>
+    <div class="stat-foot">تمام کدهای موجود</div>
+  </div>
+
+  <div class="stat" data-filter="online">
+    <div class="stat-top">
+      <span>کاربران آنلاین</span>
+      <div class="stat-icon ic-online">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+      </div>
+    </div>
+    <div class="stat-number green" id="onlineCount">0</div>
+    <div class="stat-foot">کاربران متصل</div>
+  </div>
+
+  <div class="stat" data-filter="active">
+    <div class="stat-top">
+      <span>فعال‌شده‌ها</span>
+      <div class="stat-icon ic-active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      </div>
+    </div>
+    <div class="stat-number blue" id="activeCount">0</div>
+    <div class="stat-foot">دارای دستگاه ثبت‌شده</div>
+  </div>
+
+  <div class="stat" data-filter="ready">
+    <div class="stat-top">
+      <span>آماده فعال‌سازی</span>
+      <div class="stat-icon ic-ready">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+      </div>
+    </div>
+    <div class="stat-number yellow" id="readyCount">0</div>
+    <div class="stat-foot">کدهای استفاده‌نشده</div>
+  </div>
+</section>
+
 <div class="layout">
 <aside>
   <section class="panel">
-    <div class="panel-title"><h3>＋ ساخت اشتراک VIP</h3><span>NEW CODE</span></div>
+    <div class="panel-title">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        ساخت اشتراک VIP
+      </h3>
+      <span>NEW CODE</span>
+    </div>
     <div class="field"><label>واحد مدت اعتبار</label><select id="durationUnit"><option value="minutes">دقیقه</option><option value="hours">ساعت</option><option value="days" selected>روز</option></select></div>
     <div class="field"><label>مدت اشتراک</label><input id="durationValue" type="number" min="1" max="525600" value="30" inputmode="numeric"></div>
-    <div class="field"><label>معادل مدت</label><div id="durationPreview" style="font-size:12px;color:var(--yellow);padding:4px 2px">۳۰ روز</div></div>
-    <button class="create-button" id="createBtn">ساخت کد و کپی خودکار</button>
+    <div class="field">
+      <label>معادل مدت</label>
+      <div class="duration-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        <span id="durationPreview">۳۰ روز</span>
+      </div>
+    </div>
+    <button class="create-button" id="createBtn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.44 1.92L4.8 13.2h6.72l-1.44 8.88L19.2 10.56h-6.72z"/></svg>
+      <span>ساخت کد و کپی خودکار</span>
+    </button>
     <div class="message" id="message"></div>
   </section>
+
   <section class="panel">
-    <div class="panel-title"><h3>ابزارهای مدیریت</h3><span>TOOLS</span></div>
-    <button class="btn" style="width:100%;margin-bottom:8px" id="selectAllBtn">انتخاب همه اشتراک‌ها</button>
-    <button class="btn" style="width:100%;margin-bottom:8px" id="clearSelectionBtn">پاک کردن انتخاب‌ها</button>
-    <button class="btn" style="width:100%;margin-bottom:8px" id="exportBtn2">دریافت بکاپ اطلاعات</button>
-    <button class="btn btn-green" style="width:100%;margin-bottom:8px" id="extendAllBtn">✦ تمدید همه اشتراک‌ها</button>
-    <p style="color:var(--muted);font-size:10px;line-height:1.8">تمدید گروهی بر اساس روز انجام می‌شود. برای تغییر دقیق زمان هر اشتراک، از گزینه تنظیم اعتبار داخل کارت استفاده کنید.</p>
+    <div class="panel-title">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        ابزارهای مدیریت
+      </h3>
+      <span>TOOLS</span>
+    </div>
+    <button class="btn tool-btn" id="selectAllBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>انتخاب همه اشتراک‌ها</span>
+    </button>
+    <button class="btn tool-btn" id="clearSelectionBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+      <span>پاک کردن انتخاب‌ها</span>
+    </button>
+    <button class="btn tool-btn btn-gold-outline" id="exportBtn2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+      <span>دریافت بکاپ اطلاعات</span>
+    </button>
+    <button class="btn tool-btn btn-green" id="extendAllBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      <span id="extendAllTxt">تمدید همه اشتراک‌ها</span>
+    </button>
+    <p style="color:var(--muted);font-size:10.5px;line-height:1.8;margin:10px 2px 0">تمدید گروهی بر اساس روز انجام می‌شود. برای تغییر دقیق زمان هر اشتراک، از گزینه تنظیم اعتبار داخل کارت استفاده کنید.</p>
   </section>
 </aside>
+
 <main>
-  <div class="toolbar"><div class="search"><input id="search" placeholder="جستجوی کد یا دستگاه..."></div><select id="sort"><option value="newest">جدیدترین</option><option value="oldest">قدیمی‌ترین</option><option value="expiry">نزدیک‌ترین انقضا</option><option value="online">آخرین اتصال</option></select></div>
-  <div class="bulk" id="bulk"><span id="selectedCount">۰ انتخاب شده</span><button class="btn btn-green" id="bulkExtend">تمدید انتخاب‌شده‌ها</button><button class="btn btn-danger" id="bulkDelete">حذف انتخاب‌شده‌ها</button></div>
-  <div class="list-header"><h3>لیست اشتراک‌ها</h3><span id="listCount">در حال بارگذاری...</span></div>
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="search" placeholder="جستجوی کد یا شناسه دستگاه...">
+    </div>
+    <select id="sort">
+      <option value="newest">جدیدترین</option>
+      <option value="oldest">قدیمی‌ترین</option>
+      <option value="expiry">نزدیک‌ترین انقضا</option>
+      <option value="online">آخرین اتصال</option>
+    </select>
+  </div>
+
+  <div class="bulk" id="bulk">
+    <span id="selectedCount">۰ انتخاب شده</span>
+    <button class="btn btn-green" id="bulkExtend">تمدید انتخاب‌شده‌ها</button>
+    <button class="btn btn-danger" id="bulkDelete">حذف انتخاب‌شده‌ها</button>
+  </div>
+
+  <div class="list-header">
+    <h3>لیست اشتراک‌ها</h3>
+    <span id="listCount">در حال بارگذاری...</span>
+  </div>
   <div id="list"><div class="empty">در حال دریافت اطلاعات...</div></div>
 </main>
 </div>
+
 <div class="footer">BALOCH PING • VIP MANAGEMENT SYSTEM</div>
 </div>
 
 <script>
 "use strict";
 const adminKey=new URLSearchParams(location.search).get("key")||"";
-const API="/v1/admin/api?key="+encodeURIComponent(adminKey);
+const basePath=location.pathname.replace(/\/+$/,"");
+const API=(basePath||"/v1/bp-ctrl-84x")+"/api?key="+encodeURIComponent(adminKey);
 let items=[],selected=new Set(),filter="all",serverNow=Date.now(),onlineWindow=1800000;
 const $=id=>document.getElementById(id);
 const MINUTE=60000,DAY=86400000;
+
+const BTN_ICONS={
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  reset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>'
+};
 
 function online(item){return Boolean(item.deviceId&&item.lastSeenAt&&serverNow-item.lastSeenAt<=onlineWindow)}
 function remaining(item){return item.expiresAtMs?Math.max(0,item.expiresAtMs-serverNow):0}
@@ -174,10 +586,12 @@ function render(){
   if(!filtered.length){list.replaceChildren(create("div","empty","اشتراکی پیدا نشد."));return}
   list.replaceChildren();
   filtered.forEach(item=>{
-    const card=create("div","subscription"),top=create("div","sub-top"),left=create("div","");
-    const checkbox=create("input","checkbox");checkbox.type="checkbox";checkbox.checked=selected.has(item.code);
+    const isSel=selected.has(item.code);
+    const card=create("div","subscription"+(isSel?" is-selected":"")),top=create("div","sub-top"),left=create("div","sub-left");
+    const checkbox=create("input","checkbox");checkbox.type="checkbox";checkbox.checked=isSel;
     checkbox.addEventListener("change",()=>{checkbox.checked?selected.add(item.code):selected.delete(item.code);render()});
-    left.append(checkbox,create("span","sub-code",item.code));
+    const codeSpan=create("span","sub-code",item.code);codeSpan.dir="ltr";
+    left.append(checkbox,codeSpan);
     top.append(left,create("span","badge badge-"+status(item),statusLabel(item)));
     card.append(top);
     const info=create("div","sub-info");
@@ -192,15 +606,19 @@ function render(){
       fill.style.width=percent+"%";if(remaining(item)<=3*DAY)progress.classList.add("low");progress.append(fill);card.append(progress);
     }
     const actions=create("div","sub-actions");
-    const addButton=(label,cls,fn)=>{const b=create("button","btn "+(cls||""),label);b.onclick=fn;actions.append(b)};
-    addButton("کپی کد","btn-green",()=>copy(item.code));
-    addButton("+۳۰ روز","",()=>extend(item.code,30));
-    addButton("تمدید دلخواه","",()=>customExtend(item.code));
-    addButton("تنظیم اعتبار","btn-blue",()=>editDuration(item));
-    addButton("تنظیم تاریخ انقضا","btn-blue",()=>editExpiry(item));
-    addButton("ریست دستگاه","",()=>resetDevice(item.code));
-    addButton("جزئیات","",()=>details(item));
-    addButton("حذف","btn-danger",()=>remove(item.code));
+    const addButton=(label,cls,iconKey,fn)=>{
+      const b=create("button","btn "+(cls||""));
+      b.innerHTML=(BTN_ICONS[iconKey]||"")+"<span>"+label+"</span>";
+      b.onclick=fn;actions.append(b);
+    };
+    addButton("کپی کد","btn-green","copy",()=>copy(item.code));
+    addButton("+۳۰ روز","","plus",()=>extend(item.code,30));
+    addButton("تمدید دلخواه","","plus",()=>customExtend(item.code));
+    addButton("تنظیم اعتبار","btn-blue","clock",()=>editDuration(item));
+    addButton("تاریخ انقضا","btn-blue","cal",()=>editExpiry(item));
+    addButton("ریست دستگاه","","reset",()=>resetDevice(item.code));
+    addButton("جزئیات","","info",()=>details(item));
+    addButton("حذف","btn-danger","trash",()=>remove(item.code));
     card.append(actions);list.append(card);
   });
 }
@@ -214,7 +632,7 @@ function ago(timestamp){
 async function load(){
   $("refreshBtn").disabled=true;
   try{const data=await api();items=data.items||[];serverNow=data.now||Date.now();onlineWindow=data.onlineWindowMs||1800000;render()}
-  catch(error){$("list").textContent="خطا در دریافت اطلاعات: "+error.message}
+  catch(error){$("list").replaceChildren(create("div","empty","خطا در دریافت اطلاعات: "+error.message))}
   finally{$("refreshBtn").disabled=false}
 }
 function durationToMinutes(){
@@ -230,13 +648,13 @@ function updateDurationPreview(){
 }
 async function createCode(){
   const minutes=durationToMinutes();
-  if(!minutes||minutes>525600){notify("مدت باید بین ۱ دقیقه تا ۳۶۵ روز باشد.","#ff5d70");return}
+  if(!minutes||minutes>525600){notify("مدت باید بین ۱ دقیقه تا ۳۶۵ روز باشد.","#ff5a6e");return}
   $("createBtn").disabled=true;
   try{
     const data=await api("create",{minutes});
     await copy(data.item.code);notify("اشتراک ساخته شد و کد کپی شد.");
     await load();
-  }catch(error){notify(error.message,"#ff5d70")}
+  }catch(error){notify(error.message,"#ff5a6e")}
   finally{$("createBtn").disabled=false}
 }
 async function extend(code,days){
@@ -311,12 +729,13 @@ async function extendAllSubscriptions(){
   const days=prompt("چند روز به تمام اشتراک‌ها اضافه شود؟","30");if(days===null)return;
   const n=Number(days);if(!Number.isInteger(n)||n<1||n>365){alert("عدد باید بین ۱ تا ۳۶۵ باشد.");return}
   if(!confirm("به تمام "+items.length+" اشتراک، "+n+" روز اضافه شود؟"))return;
-  const button=$("extendAllBtn");button.disabled=true;button.textContent="در حال تمدید...";
+  const button=$("extendAllBtn"),txt=$("extendAllTxt");
+  button.disabled=true;txt.textContent="در حال تمدید...";
   let success=0,failed=0;
   try{
     for(const item of items){try{await api("extend",{code:item.code,days:n});success++}catch{failed++}}
     await load();alert("تمدید تمام شد.\nموفق: "+success+"\nناموفق: "+failed);
-  }finally{button.disabled=false;button.textContent="✦ تمدید همه اشتراک‌ها"}
+  }finally{button.disabled=false;txt.textContent="تمدید همه اشتراک‌ها"}
 }
 function exportCSV(){
   const headers=["Code","Status","DurationMinutes","DeviceID","Created","Activated","Expires","LastSeen"];
