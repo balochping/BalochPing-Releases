@@ -7,16 +7,16 @@
 <style>
 :root{
   --bg:#050609;
-  --panel:#0d0f16;
-  --panel2:#131621;
-  --border:rgba(255,255,255,0.08);
+  --panel:#0d1018;
+  --panel2:#141824;
+  --border:rgba(255,255,255,0.09);
   --gold:#f5b700;
-  --gold-light:#ffe082;
+  --gold-light:#ffe48a;
   --green:#10e870;
   --blue:#38bdf8;
   --red:#ff5a6e;
   --text:#f5f7fc;
-  --muted:#8a93a8;
+  --muted:#8b94aa;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overflow-x:hidden}
@@ -30,91 +30,84 @@ body{
 }
 button,input,select{font:inherit}
 button{cursor:pointer;transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .2s ease,background .2s ease,box-shadow .2s ease}
-button:active:not(:disabled){transform:scale(0.955)}
+button:active:not(:disabled){transform:scale(0.95)}
 button:disabled{opacity:.5;cursor:not-allowed}
 
-/* === پس‌زمینه متحرک محیطی === */
-.ambient-bg{
-  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-}
-.orb{
-  position:absolute;border-radius:50%;filter:blur(70px);opacity:.42;will-change:transform;
-}
-.orb-1{
-  width:340px;height:340px;top:-110px;right:-80px;
-  background:radial-gradient(circle,rgba(245,183,0,0.42),transparent 70%);
-  animation:orbFloat1 14s ease-in-out infinite alternate;
-}
-.orb-2{
-  width:280px;height:280px;top:38%;left:-110px;
-  background:radial-gradient(circle,rgba(16,232,112,0.22),transparent 70%);
-  animation:orbFloat2 18s ease-in-out infinite alternate;
-}
-.orb-3{
-  width:240px;height:240px;bottom:-80px;right:18%;
-  background:radial-gradient(circle,rgba(56,189,248,0.16),transparent 70%);
-  animation:orbFloat3 16s ease-in-out infinite alternate;
-}
-@keyframes orbFloat1{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  100%{transform:translate3d(-38px,42px,0) scale(1.14)}
-}
-@keyframes orbFloat2{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  100%{transform:translate3d(44px,-34px,0) scale(1.18)}
-}
-@keyframes orbFloat3{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  100%{transform:translate3d(-26px,-36px,0) scale(1.12)}
+/* === بوم ذرات طلایی متحرک پس‌زمینه === */
+#bgCanvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;
 }
 
-.app{position:relative;z-index:1;max-width:1240px;margin:auto;padding:18px 16px 46px}
+.app{position:relative;z-index:1;max-width:1240px;margin:auto;padding:18px 16px 50px}
 
-/* === انیمیشن‌های پایه === */
+/* === انیمیشن‌های واضح و زنده === */
 @keyframes fadeSlideUp{
-  0%{opacity:0;transform:translate3d(0,18px,0)}
+  0%{opacity:0;transform:translate3d(0,22px,0)}
   100%{opacity:1;transform:translate3d(0,0,0)}
 }
-@keyframes sheenGlide{
-  0%,62%{transform:translateX(160%) skewX(-24deg);opacity:0}
-  70%{opacity:1}
-  100%{transform:translateX(-180%) skewX(-24deg);opacity:0}
+@keyframes rotateBorder{
+  0%{transform:translate(-50%,-50%) rotate(0deg)}
+  100%{transform:translate(-50%,-50%) rotate(360deg)}
 }
-@keyframes logoBreath{
-  0%,100%{box-shadow:0 8px 24px rgba(0,0,0,0.65),0 0 18px rgba(245,183,0,0.18),inset 0 1px 0 rgba(255,224,130,0.3)}
-  50%{box-shadow:0 10px 28px rgba(0,0,0,0.72),0 0 30px rgba(245,183,0,0.36),inset 0 1px 0 rgba(255,224,130,0.48)}
+@keyframes sheenFast{
+  0%,45%{transform:translateX(170%) skewX(-24deg);opacity:0}
+  58%{opacity:1}
+  100%{transform:translateX(-190%) skewX(-24deg);opacity:0}
 }
-@keyframes radarSpin{
+@keyframes floatY{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+@keyframes tiltKey{
+  0%,100%{transform:rotate(0deg)}
+  35%{transform:rotate(-12deg)}
+  70%{transform:rotate(10deg)}
+}
+@keyframes sonarWave{
+  0%{transform:scale(0.82);opacity:.9}
+  100%{transform:scale(1.55);opacity:0}
+}
+@keyframes radarSweep{
   0%{transform:rotate(0deg)}
   100%{transform:rotate(360deg)}
 }
-@keyframes radarPulseRing{
-  0%{transform:scale(0.85);opacity:.6}
-  70%{transform:scale(1.22);opacity:0}
-  100%{transform:scale(1.22);opacity:0}
+@keyframes eqBounce{
+  0%,100%{transform:scaleY(0.35)}
+  50%{transform:scaleY(1)}
 }
-@keyframes dotPulse{
-  0%,100%{transform:scale(1);opacity:1}
-  50%{transform:scale(1.35);opacity:.55}
+@keyframes barFlow{
+  0%{transform:translateX(110%)}
+  100%{transform:translateX(-120%)}
 }
-@keyframes borderFlow{
+@keyframes phonePulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(16,232,112,0.45)}
+  60%{box-shadow:0 0 0 7px rgba(16,232,112,0)}
+}
+@keyframes phoneGlowBlue{
+  0%,100%{box-shadow:0 0 8px rgba(56,189,248,0.18)}
+  50%{box-shadow:0 0 16px rgba(56,189,248,0.48)}
+}
+@keyframes phoneBlinkGold{
+  0%,100%{border-color:rgba(245,183,0,0.35);box-shadow:0 0 6px rgba(245,183,0,0.12)}
+  50%{border-color:rgba(255,228,138,0.85);box-shadow:0 0 15px rgba(245,183,0,0.38)}
+}
+@keyframes screenFlicker{
+  0%,100%{opacity:.55}
+  50%{opacity:1}
+}
+@keyframes checkPop{
+  0%{transform:scale(0.7)}
+  55%{transform:scale(1.22)}
+  100%{transform:scale(1)}
+}
+@keyframes spin360{to{transform:rotate(360deg)}}
+@keyframes lineTravel{
   0%{background-position:200% 0}
   100%{background-position:-200% 0}
 }
-@keyframes barShimmer{
-  0%{transform:translateX(120%)}
-  100%{transform:translateX(-120%)}
-}
-@keyframes checkPop{
-  0%{transform:scale(0.75)}
-  55%{transform:scale(1.18)}
-  100%{transform:scale(1)}
-}
-@keyframes spin360{
-  to{transform:rotate(360deg)}
-}
 
-/* === هدر و لوگوی متحرک مشکی B === */
+/* === هدر و لوگوی مشکی B با کادر نور چرخان === */
 .header{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   margin-bottom:20px;flex-wrap:wrap;
@@ -123,145 +116,171 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{
   position:relative;overflow:hidden;
-  width:50px;height:50px;border-radius:16px;
+  width:52px;height:52px;border-radius:16px;
   display:grid;place-items:center;flex-shrink:0;
-  background:radial-gradient(circle at 30% 20%, #1c1d26 0%, #050608 72%);
-  border:1.4px solid rgba(245,183,0,0.78);
-  animation:logoBreath 3.6s ease-in-out infinite;
+  background:#050608;
+  box-shadow:0 8px 26px rgba(0,0,0,0.7),0 0 24px rgba(245,183,0,0.22);
 }
-.logo::after{
+.logo::before{
+  content:"";position:absolute;top:50%;left:50%;width:150%;height:150%;
+  background:conic-gradient(from 0deg,transparent 0deg,transparent 210deg,#f5b700 290deg,#fff3b8 330deg,transparent 360deg);
+  animation:rotateBorder 3.2s linear infinite;
+}
+.logo-inner{
+  position:relative;z-index:1;overflow:hidden;
+  width:calc(100% - 3px);height:calc(100% - 3px);border-radius:14px;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 20%,#1b1c24 0%,#040507 75%);
+}
+.logo-inner::after{
   content:"";position:absolute;top:-20%;left:0;width:55%;height:140%;
-  background:linear-gradient(90deg,transparent,rgba(255,235,160,0.34),transparent);
-  animation:sheenGlide 4.8s ease-in-out infinite;
-  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,238,175,0.42),transparent);
+  animation:sheenFast 3.2s ease-in-out infinite;
 }
-.logo svg{position:relative;z-index:1;width:27px;height:27px;display:block;filter:drop-shadow(0 0 8px rgba(245,183,0,0.42))}
+.logo svg{position:relative;z-index:2;width:27px;height:27px;display:block;filter:drop-shadow(0 0 10px rgba(245,183,0,0.5))}
 .brand h1{margin:0;font-size:17px;font-weight:900;letter-spacing:.6px;color:#fff}
-.brand p{margin:3px 0 0;color:var(--gold-light);opacity:.74;font-size:10.5px;font-weight:700;letter-spacing:1.2px}
+.brand p{margin:3px 0 0;color:var(--gold-light);opacity:.78;font-size:10.5px;font-weight:700;letter-spacing:1.2px}
 
 .header-actions{display:flex;gap:8px;flex-wrap:wrap}
 .btn{
   position:relative;overflow:hidden;
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   border:1px solid var(--border);border-radius:12px;padding:9px 14px;
-  background:linear-gradient(180deg,#161925,#10121b);
+  background:linear-gradient(180deg,#171b28,#10121c);
   color:var(--text);font-size:12px;font-weight:800;white-space:nowrap;
 }
-.btn:hover:not(:disabled){border-color:rgba(245,183,0,0.36);box-shadow:0 6px 18px rgba(0,0,0,0.35)}
+.btn:hover:not(:disabled){border-color:rgba(245,183,0,0.45);box-shadow:0 6px 18px rgba(0,0,0,0.4)}
 .btn svg{width:15px;height:15px;flex-shrink:0}
-.btn.is-loading svg{animation:spin360 .75s linear infinite}
+.btn.is-loading svg{animation:spin360 .7s linear infinite}
 
 .btn-primary{
-  background:linear-gradient(135deg,#ffe484 0%,#f5b700 55%,#d48b00 100%);
+  background:linear-gradient(135deg,#ffe896 0%,#f5b700 55%,#d48800 100%);
   color:#0c0900;border:0;
-  box-shadow:0 6px 20px rgba(245,183,0,0.26);
+  box-shadow:0 6px 22px rgba(245,183,0,0.32);
 }
 .btn-primary::after,.create-button::after{
-  content:"";position:absolute;top:0;left:0;width:42%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.52),transparent);
-  animation:sheenGlide 4.2s ease-in-out infinite;
+  content:"";position:absolute;top:0;left:0;width:45%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.62),transparent);
+  animation:sheenFast 2.9s ease-in-out infinite;
   pointer-events:none;
 }
-.btn-danger{background:rgba(255,90,110,0.10);color:#ff8594;border-color:rgba(255,90,110,0.32)}
-.btn-green{background:rgba(16,232,112,0.10);color:var(--green);border-color:rgba(16,232,112,0.34)}
-.btn-blue{background:rgba(56,189,248,0.10);color:var(--blue);border-color:rgba(56,189,248,0.34)}
-.btn-gold-outline{background:rgba(245,183,0,0.09);color:var(--gold-light);border-color:rgba(245,183,0,0.38)}
+.btn-danger{background:rgba(255,90,110,0.11);color:#ff8594;border-color:rgba(255,90,110,0.35)}
+.btn-green{background:rgba(16,232,112,0.11);color:var(--green);border-color:rgba(16,232,112,0.36)}
+.btn-blue{background:rgba(56,189,248,0.11);color:var(--blue);border-color:rgba(56,189,248,0.36)}
+.btn-gold-outline{background:rgba(245,183,0,0.10);color:var(--gold-light);border-color:rgba(245,183,0,0.42)}
 
-/* === بنر لوکس متحرک === */
-.hero{
-  position:relative;overflow:hidden;
-  background:linear-gradient(135deg,rgba(28,22,11,0.94) 0%,rgba(15,17,26,0.92) 52%,rgba(8,9,14,0.96) 100%);
-  border:1px solid rgba(245,183,0,0.44);
-  border-radius:24px;padding:22px 24px;margin-bottom:18px;
-  box-shadow:0 16px 40px rgba(0,0,0,0.52);
-  backdrop-filter:blur(10px);
-  animation:fadeSlideUp .55s cubic-bezier(.22,1,.36,1) .05s both;
+/* === بنر لوکس با حاشیه نوری چرخان و رادار واضح === */
+.hero-frame{
+  position:relative;overflow:hidden;border-radius:25px;padding:1.6px;margin-bottom:18px;
+  background:rgba(245,183,0,0.22);
+  box-shadow:0 16px 40px rgba(0,0,0,0.58),0 0 28px rgba(245,183,0,0.12);
+  animation:fadeSlideUp .5s cubic-bezier(.22,1,.36,1) .04s both;
 }
-.hero::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent 0%,rgba(245,183,0,0.18) 25%,rgba(255,235,160,0.95) 50%,rgba(245,183,0,0.18) 75%,transparent 100%);
-  background-size:200% 100%;
-  animation:borderFlow 5.5s linear infinite;
-  pointer-events:none;
+.hero-frame::before{
+  content:"";position:absolute;top:50%;left:50%;width:160%;height:340%;
+  background:conic-gradient(from 0deg,transparent 0deg,transparent 240deg,rgba(245,183,0,0.45) 300deg,#fff2b2 335deg,transparent 360deg);
+  animation:rotateBorder 5.2s linear infinite;
+}
+.hero{
+  position:relative;overflow:hidden;border-radius:23.5px;padding:22px 22px;
+  background:linear-gradient(135deg,#1d170b 0%,#0f121c 52%,#07080d 100%);
 }
 .hero::after{
   content:"";position:absolute;inset:0;
-  background:radial-gradient(circle at 10% 50%,rgba(245,183,0,0.18),transparent 48%);
+  background:radial-gradient(circle at 12% 50%,rgba(245,183,0,0.20),transparent 52%);
   pointer-events:none;
 }
 .hero-radar-wrap{
-  position:absolute;left:-42px;top:50%;width:260px;height:260px;
-  margin-top:-130px;pointer-events:none;opacity:.75;
+  position:absolute;left:-26px;top:50%;width:210px;height:210px;
+  margin-top:-105px;pointer-events:none;
 }
 .hero-radar-spin{
   width:100%;height:100%;
-  animation:radarSpin 26s linear infinite;
+  animation:radarSweep 7.5s linear infinite;
   transform-origin:center;
 }
-.hero-inner{position:relative;z-index:1}
+.hero-inner{position:relative;z-index:2}
 .hero-label{
   display:inline-flex;align-items:center;gap:8px;
   padding:5px 11px;border-radius:999px;
-  background:rgba(245,183,0,0.12);border:1px solid rgba(245,183,0,0.38);
-  color:var(--gold-light);font-size:10px;font-weight:900;letter-spacing:1.6px;
+  background:rgba(245,183,0,0.14);border:1px solid rgba(245,183,0,0.45);
+  color:var(--gold-light);font-size:10px;font-weight:900;letter-spacing:1.5px;
 }
-.hero-label .pulse-dot{
-  width:7px;height:7px;border-radius:50%;background:var(--gold);
-  box-shadow:0 0 10px var(--gold);
-  animation:dotPulse 2s ease-in-out infinite;
+.eq-bars{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
+.eq-bars i{
+  display:block;width:2.5px;height:100%;border-radius:2px;background:var(--gold-light);
+  transform-origin:bottom;animation:eqBounce 1s ease-in-out infinite;
 }
-.hero h2{font-size:22px;font-weight:900;margin:12px 0 6px;color:#fff}
-.hero p{color:#a1abbf;font-size:12.5px;margin:0}
+.eq-bars i:nth-child(2){animation-delay:.22s;background:var(--green)}
+.eq-bars i:nth-child(3){animation-delay:.44s}
+.hero h2{font-size:21px;font-weight:900;margin:12px 0 6px;color:#fff}
+.hero p{color:#a4aec4;font-size:12.5px;margin:0}
 
-/* === کارت‌های آمار === */
+/* === کارت‌های آمار با انیمیشن زنده === */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
 .stat{
   position:relative;overflow:hidden;
-  background:linear-gradient(160deg,rgba(18,21,32,0.92) 0%,rgba(11,13,19,0.96) 100%);
+  background:linear-gradient(160deg,rgba(19,22,34,0.94) 0%,rgba(10,12,18,0.98) 100%);
   border:1px solid var(--border);border-radius:20px;padding:16px;
-  cursor:pointer;backdrop-filter:blur(8px);
-  transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease,box-shadow .22s ease,background .22s ease;
-  animation:fadeSlideUp .55s cubic-bezier(.22,1,.36,1) both;
+  cursor:pointer;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s ease,box-shadow .2s ease;
+  animation:fadeSlideUp .5s cubic-bezier(.22,1,.36,1) both;
 }
-.stat:nth-child(1){animation-delay:.08s}
-.stat:nth-child(2){animation-delay:.14s}
-.stat:nth-child(3){animation-delay:.20s}
-.stat:nth-child(4){animation-delay:.26s}
-.stat::before{
-  content:"";position:absolute;top:0;left:18%;right:18%;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.16),transparent);
-}
-.stat:hover{border-color:rgba(245,183,0,0.42);transform:translateY(-3px)}
-.stat:active{transform:scale(0.97)}
+.stat:nth-child(1){animation-delay:.06s}
+.stat:nth-child(2){animation-delay:.12s}
+.stat:nth-child(3){animation-delay:.18s}
+.stat:nth-child(4){animation-delay:.24s}
+.stat:hover{border-color:rgba(245,183,0,0.48);transform:translateY(-3px)}
+.stat:active{transform:scale(0.96)}
 .stat.active-filter{
-  border-color:rgba(245,183,0,0.8);
-  background:linear-gradient(160deg,#1d180d 0%,#0d0e14 100%);
-  box-shadow:0 12px 28px rgba(0,0,0,0.48),0 0 22px rgba(245,183,0,0.12),0 0 0 1px rgba(245,183,0,0.18) inset;
+  border-color:rgba(245,183,0,0.85);
+  background:linear-gradient(160deg,#1f1a0d 0%,#0d0e14 100%);
+  box-shadow:0 12px 28px rgba(0,0,0,0.5),0 0 24px rgba(245,183,0,0.16);
 }
 .stat.active-filter::before{
-  left:0;right:0;height:1.5px;
-  background:linear-gradient(90deg,transparent,rgba(255,232,148,0.85),transparent);
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent 0%,#f5b700 35%,#fff3b8 50%,#f5b700 65%,transparent 100%);
   background-size:200% 100%;
-  animation:borderFlow 3.5s linear infinite;
+  animation:lineTravel 2.6s linear infinite;
 }
-.stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#b4bdd3;font-size:11.5px;font-weight:700}
+.stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#b8c1d8;font-size:11.5px;font-weight:700}
 .stat-icon{
   position:relative;
   width:38px;height:38px;display:grid;place-items:center;border-radius:12px;flex-shrink:0;
-  border:1px solid rgba(255,255,255,0.09);background:rgba(255,255,255,0.04);
-  transition:transform .24s cubic-bezier(.22,1,.36,1);
+  border:1px solid rgba(255,255,255,0.10);
 }
-.stat:hover .stat-icon{transform:scale(1.08) rotate(-4deg)}
-.stat-icon svg{width:19px;height:19px;position:relative;z-index:1}
-.stat-icon.ic-total{background:linear-gradient(135deg,rgba(245,183,0,0.2),rgba(20,22,32,0.9));border-color:rgba(245,183,0,0.4);color:var(--gold-light)}
-.stat-icon.ic-online{color:var(--green);background:rgba(16,232,112,0.12);border-color:rgba(16,232,112,0.4)}
-.stat-icon.ic-online::after{
-  content:"";position:absolute;inset:-3px;border-radius:14px;
-  border:1.5px solid rgba(16,232,112,0.65);
-  animation:radarPulseRing 2.2s cubic-bezier(.22,1,.36,1) infinite;
+.stat-icon svg{width:19px;height:19px;position:relative;z-index:2}
+
+.stat-icon.ic-total{
+  background:linear-gradient(135deg,rgba(245,183,0,0.22),rgba(20,22,32,0.92));
+  border-color:rgba(245,183,0,0.45);color:var(--gold-light);
 }
-.stat-icon.ic-active{color:var(--blue);background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.38)}
-.stat-icon.ic-ready{color:var(--gold-light);background:rgba(245,183,0,0.13);border-color:rgba(245,183,0,0.4)}
+.stat-icon.ic-total svg{animation:floatY 2.6s ease-in-out infinite}
+
+.stat-icon.ic-online{
+  color:var(--green);background:rgba(16,232,112,0.14);border-color:rgba(16,232,112,0.48);
+}
+.stat-icon.ic-online::before,.stat-icon.ic-online::after{
+  content:"";position:absolute;inset:-2px;border-radius:13px;
+  border:1.5px solid rgba(16,232,112,0.75);
+  animation:sonarWave 2s cubic-bezier(.22,1,.36,1) infinite;
+}
+.stat-icon.ic-online::after{animation-delay:1s}
+
+.stat-icon.ic-active{
+  overflow:hidden;
+  color:var(--blue);background:rgba(56,189,248,0.13);border-color:rgba(56,189,248,0.42);
+}
+.stat-icon.ic-active::after{
+  content:"";position:absolute;top:0;left:0;width:65%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(147,225,255,0.5),transparent);
+  animation:sheenFast 3s ease-in-out infinite;
+}
+
+.stat-icon.ic-ready{
+  color:var(--gold-light);background:rgba(245,183,0,0.14);border-color:rgba(245,183,0,0.44);
+}
+.stat-icon.ic-ready svg{animation:tiltKey 2.8s ease-in-out infinite}
 
 .stat-number{font-size:29px;font-weight:950;margin-top:12px;line-height:1.1;letter-spacing:-.5px}
 .stat-foot{font-size:10.5px;color:var(--muted);margin-top:6px}
@@ -271,29 +290,30 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .layout{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
 .panel{
   position:relative;overflow:hidden;
-  background:linear-gradient(180deg,rgba(17,20,30,0.94) 0%,rgba(11,13,19,0.97) 100%);
+  background:linear-gradient(180deg,rgba(17,21,32,0.95) 0%,rgba(10,12,19,0.98) 100%);
   border:1px solid var(--border);border-radius:22px;padding:18px;margin-bottom:14px;
-  backdrop-filter:blur(8px);
-  animation:fadeSlideUp .58s cubic-bezier(.22,1,.36,1) .2s both;
+  animation:fadeSlideUp .55s cubic-bezier(.22,1,.36,1) .18s both;
 }
 .panel::before{
-  content:"";position:absolute;top:0;left:16%;right:16%;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent);
+  content:"";position:absolute;top:0;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,transparent 0%,rgba(245,183,0,0.45) 50%,transparent 100%);
+  background-size:200% 100%;
+  animation:lineTravel 6s linear infinite;
 }
 .panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
 .panel-title h3{margin:0;font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px}
 .panel-title h3 svg{width:17px;height:17px;color:var(--gold-light)}
 .panel-title span{
   padding:3px 9px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.9px;
-  background:rgba(245,183,0,0.11);border:1px solid rgba(245,183,0,0.3);color:var(--gold-light);
+  background:rgba(245,183,0,0.12);border:1px solid rgba(245,183,0,0.34);color:var(--gold-light);
 }
 
 .field{margin-bottom:12px}
 .field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:700}
 .field input,.field select{
   width:100%;padding:12px 13px;border-radius:13px;
-  background:#07090e;border:1px solid rgba(255,255,255,0.10);
-  color:#fff;outline:none;transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease;
+  background:#07090e;border:1px solid rgba(255,255,255,0.11);
+  color:#fff;outline:none;transition:border-color .2s ease,box-shadow .2s ease;
 }
 .field select,.toolbar select{
   appearance:none;-webkit-appearance:none;
@@ -301,31 +321,30 @@ button:disabled{opacity:.5;cursor:not-allowed}
   background-repeat:no-repeat;background-position:12px center;padding-left:34px;
 }
 .field input:focus,.field select:focus,.search input:focus,.toolbar select:focus{
-  border-color:rgba(245,183,0,0.75);
-  box-shadow:0 0 0 3px rgba(245,183,0,0.14);
+  border-color:rgba(245,183,0,0.8);
+  box-shadow:0 0 0 3px rgba(245,183,0,0.16);
 }
 .duration-box{
   display:flex;align-items:center;gap:8px;
   padding:10px 12px;border-radius:12px;
-  background:rgba(245,183,0,0.08);border:1px solid rgba(245,183,0,0.26);
+  background:rgba(245,183,0,0.09);border:1px solid rgba(245,183,0,0.28);
   font-size:12px;font-weight:800;color:var(--gold-light);
 }
 .create-button{
   position:relative;overflow:hidden;
   width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
   padding:13.5px;border-radius:14px;font-weight:950;font-size:13px;border:0;
-  background:linear-gradient(135deg,#ffe694 0%,#f5b700 55%,#d48800 100%);
-  color:#110b00;box-shadow:0 8px 24px rgba(245,183,0,0.28);
+  background:linear-gradient(135deg,#ffe896 0%,#f5b700 55%,#d48800 100%);
+  color:#110b00;box-shadow:0 8px 24px rgba(245,183,0,0.32);
 }
 .create-button svg{width:16px;height:16px}
 .message{font-size:11.5px;font-weight:700;line-height:1.7;margin-top:10px;color:var(--green);word-break:break-word;min-height:6px}
-
 .tool-btn{width:100%;justify-content:flex-start;margin-bottom:8px;padding:11px 13px}
 
 /* === تولبار و جستجو === */
 .toolbar{
   display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px;
-  animation:fadeSlideUp .55s cubic-bezier(.22,1,.36,1) .24s both;
+  animation:fadeSlideUp .52s cubic-bezier(.22,1,.36,1) .22s both;
 }
 .search{position:relative;flex:1;min-width:185px}
 .search svg{
@@ -333,65 +352,62 @@ button:disabled{opacity:.5;cursor:not-allowed}
   width:16px;height:16px;color:var(--muted);pointer-events:none;
 }
 .search input{
-  width:100%;background:rgba(13,15,22,0.94);border:1px solid var(--border);
+  width:100%;background:rgba(13,16,24,0.95);border:1px solid var(--border);
   border-radius:14px;padding:12px 38px 12px 14px;color:#fff;outline:none;
 }
 .toolbar select{
-  background-color:rgba(13,15,22,0.94);border:1px solid var(--border);
+  background-color:rgba(13,16,24,0.95);border:1px solid var(--border);
   border-radius:14px;color:#fff;padding:11px 14px 11px 36px;outline:none;font-weight:700;font-size:12px;
 }
 
 .list-header{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
   margin-bottom:12px;padding:0 2px;
-  animation:fadeSlideUp .55s cubic-bezier(.22,1,.36,1) .28s both;
 }
 .list-header h3{font-size:14.5px;font-weight:900;margin:0}
 .list-header span{
   padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;
-  background:rgba(255,255,255,0.05);border:1px solid var(--border);color:#cbd5e1;
+  background:rgba(245,183,0,0.09);border:1px solid rgba(245,183,0,0.28);color:var(--gold-light);
 }
 
-/* === کارت هر اشتراک === */
+/* === کارت اشتراک و آیکون گوشی برداری کنار کد === */
 .subscription{
   position:relative;overflow:hidden;
-  background:linear-gradient(160deg,rgba(18,21,32,0.94) 0%,rgba(11,13,19,0.97) 100%);
+  background:linear-gradient(160deg,rgba(19,23,35,0.95) 0%,rgba(10,12,19,0.98) 100%);
   border:1px solid var(--border);border-radius:19px;padding:16px;margin-bottom:11px;
-  backdrop-filter:blur(6px);
-  transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .2s ease,box-shadow .2s ease;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s ease,box-shadow .2s ease;
   animation:fadeSlideUp .42s cubic-bezier(.22,1,.36,1) both;
 }
 .subscription::before{
-  content:"";position:absolute;top:0;left:18%;right:18%;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent 0%,rgba(245,183,0,0.42) 50%,transparent 100%);
+  background-size:200% 100%;
+  animation:lineTravel 5.5s linear infinite;
 }
 .subscription:hover{
-  border-color:rgba(245,183,0,0.44);
+  border-color:rgba(245,183,0,0.48);
   transform:translateY(-2px);
-  box-shadow:0 12px 26px rgba(0,0,0,0.42);
+  box-shadow:0 12px 26px rgba(0,0,0,0.46);
 }
 .subscription.is-selected{
-  border-color:rgba(245,183,0,0.78);
-  background:linear-gradient(160deg,#1a160d 0%,#0d0e14 100%);
-  box-shadow:0 10px 26px rgba(245,183,0,0.10);
+  border-color:rgba(245,183,0,0.82);
+  background:linear-gradient(160deg,#1b170d 0%,#0d0e14 100%);
 }
-.sub-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.sub-left{display:flex;align-items:center;gap:10px;min-width:0}
+.sub-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sub-left{display:flex;align-items:center;gap:9px;min-width:0}
 
-/* چک‌باکس اختصاصی مشکی‌ـ‌طلایی با انیمیشن فنری */
+/* چک‌باکس مشکی‌ـ‌طلایی */
 .checkbox{
   appearance:none;-webkit-appearance:none;
-  width:21px;height:21px;border-radius:7px;margin:0;flex-shrink:0;
-  background:#07080d;
-  border:1.5px solid rgba(245,183,0,0.38);
+  width:20px;height:20px;border-radius:7px;margin:0;flex-shrink:0;
+  background:#07080d;border:1.5px solid rgba(245,183,0,0.42);
   display:inline-grid;place-items:center;cursor:pointer;
   transition:border-color .18s ease,background .18s ease,box-shadow .18s ease;
 }
-.checkbox:hover{border-color:rgba(245,183,0,0.8);background:#14110a}
 .checkbox:checked{
-  background:linear-gradient(135deg,#ffe484,#f5b700);
-  border-color:#ffe484;
-  box-shadow:0 0 14px rgba(245,183,0,0.42);
+  background:linear-gradient(135deg,#ffe694,#f5b700);
+  border-color:#ffe694;
+  box-shadow:0 0 14px rgba(245,183,0,0.48);
   animation:checkPop .26s cubic-bezier(.22,1,.36,1);
 }
 .checkbox:checked::after{
@@ -400,47 +416,73 @@ button:disabled{opacity:.5;cursor:not-allowed}
   background-size:contain;background-repeat:no-repeat;background-position:center;
 }
 
+/* آیکون برداری گوشی کنار هر کد (غیر ایموجی) */
+.phone-chip{
+  position:relative;
+  width:34px;height:34px;border-radius:11px;flex-shrink:0;
+  display:grid;place-items:center;
+  background:#080a10;border:1.2px solid rgba(255,255,255,0.14);
+}
+.phone-chip svg{width:20px;height:20px;display:block}
+.phone-chip .screen-glow{animation:screenFlicker 1.9s ease-in-out infinite}
+
+.phone-chip.st-online{
+  color:var(--green);background:rgba(16,232,112,0.12);border-color:rgba(16,232,112,0.55);
+  animation:phonePulse 2s ease-out infinite;
+}
+.phone-chip.st-active{
+  color:var(--blue);background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.48);
+  animation:phoneGlowBlue 2.8s ease-in-out infinite;
+}
+.phone-chip.st-ready{
+  color:var(--gold-light);background:rgba(245,183,0,0.10);border-color:rgba(245,183,0,0.42);
+  animation:phoneBlinkGold 2.6s ease-in-out infinite;
+}
+.phone-chip.st-expired{
+  color:#ff8594;background:rgba(255,90,110,0.10);border-color:rgba(255,90,110,0.4);
+}
+
 .sub-code{
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:16px;font-weight:900;color:var(--gold-light);
-  letter-spacing:1.1px;word-break:break-all;
-  padding:4px 10px;border-radius:9px;
-  background:rgba(245,183,0,0.08);border:1px solid rgba(245,183,0,0.24);
+  font-size:15.5px;font-weight:900;color:var(--gold-light);
+  letter-spacing:1px;word-break:break-all;
+  padding:5px 10px;border-radius:10px;
+  background:rgba(245,183,0,0.09);border:1px solid rgba(245,183,0,0.28);
   cursor:pointer;transition:background .18s ease,border-color .18s ease;
 }
-.sub-code:hover{background:rgba(245,183,0,0.16);border-color:rgba(245,183,0,0.5)}
+.sub-code:hover{background:rgba(245,183,0,0.18);border-color:rgba(245,183,0,0.6)}
 
 .badge{
   display:inline-flex;align-items:center;gap:6px;
   font-size:10.5px;padding:5px 10px;border-radius:999px;font-weight:900;white-space:nowrap;
 }
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.badge-online{background:rgba(16,232,112,0.12);color:var(--green);border:1px solid rgba(16,232,112,0.38)}
-.badge-online::before{box-shadow:0 0 8px var(--green);animation:dotPulse 1.6s ease-in-out infinite}
-.badge-active{background:rgba(56,189,248,0.12);color:var(--blue);border:1px solid rgba(56,189,248,0.35)}
-.badge-ready{background:rgba(245,183,0,0.12);color:var(--gold-light);border:1px solid rgba(245,183,0,0.38)}
-.badge-expired{background:rgba(255,90,110,0.12);color:#ff8594;border:1px solid rgba(255,90,110,0.35)}
+.badge-online{background:rgba(16,232,112,0.14);color:var(--green);border:1px solid rgba(16,232,112,0.45)}
+.badge-online::before{box-shadow:0 0 8px var(--green);animation:sonarWave 1.5s infinite}
+.badge-active{background:rgba(56,189,248,0.13);color:var(--blue);border:1px solid rgba(56,189,248,0.38)}
+.badge-ready{background:rgba(245,183,0,0.13);color:var(--gold-light);border:1px solid rgba(245,183,0,0.42)}
+.badge-expired{background:rgba(255,90,110,0.13);color:#ff8594;border:1px solid rgba(255,90,110,0.38)}
 
 .sub-info{
   display:flex;flex-wrap:wrap;gap:6px 14px;
-  color:#9aa3b8;font-size:11px;margin:12px 0;line-height:1.8;
+  color:#9ea7bd;font-size:11px;margin:12px 0;line-height:1.8;
 }
 .progress{
-  position:relative;height:6px;background:#1b1f2c;border-radius:999px;
-  overflow:hidden;margin:10px 0 14px;border:1px solid rgba(255,255,255,0.04);
+  position:relative;height:7px;background:#1b202e;border-radius:999px;
+  overflow:hidden;margin:10px 0 14px;border:1px solid rgba(255,255,255,0.05);
 }
 .progress div{
   position:relative;overflow:hidden;height:100%;
   background:linear-gradient(90deg,var(--gold),var(--green));
-  border-radius:999px;box-shadow:0 0 10px rgba(16,232,112,0.35);
+  border-radius:999px;box-shadow:0 0 12px rgba(16,232,112,0.42);
   transition:width .7s cubic-bezier(.22,1,.36,1);
 }
 .progress div::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);
-  animation:barShimmer 2.8s linear infinite;
+  content:"";position:absolute;inset:0;width:55%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.75),transparent);
+  animation:barFlow 1.9s linear infinite;
 }
-.progress.low div{background:linear-gradient(90deg,#ff4d5e,#ff9d43);box-shadow:0 0 10px rgba(255,77,94,0.35)}
+.progress.low div{background:linear-gradient(90deg,#ff4d5e,#ff9d43);box-shadow:0 0 12px rgba(255,77,94,0.42)}
 
 .sub-actions{display:flex;flex-wrap:wrap;gap:7px}
 .sub-actions .btn{padding:7px 11px;font-size:10.5px;border-radius:10px;gap:5px}
@@ -448,29 +490,28 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 .bulk{
   display:none;background:linear-gradient(135deg,#1d190e,#12131a);
-  border:1px solid rgba(245,183,0,0.52);border-radius:16px;
+  border:1px solid rgba(245,183,0,0.58);border-radius:16px;
   padding:12px 14px;margin-bottom:14px;align-items:center;gap:8px;flex-wrap:wrap;
-  animation:fadeSlideUp .25s cubic-bezier(.22,1,.36,1) both;
+  animation:fadeSlideUp .24s cubic-bezier(.22,1,.36,1) both;
 }
 .bulk.show{display:flex}
 .bulk span{font-size:11.5px;font-weight:800;color:var(--gold-light);margin-left:auto}
-.empty{text-align:center;padding:42px 16px;color:var(--muted);background:rgba(13,15,22,0.88);border:1px dashed rgba(255,255,255,0.12);border-radius:18px;font-size:13px}
-.footer{text-align:center;color:#555e73;font-size:10.5px;font-weight:700;letter-spacing:1.2px;padding:24px 0 8px}
+.empty{text-align:center;padding:42px 16px;color:var(--muted);background:rgba(13,16,24,0.9);border:1px dashed rgba(255,255,255,0.14);border-radius:18px;font-size:13px}
+.footer{text-align:center;color:#5a647a;font-size:10.5px;font-weight:700;letter-spacing:1.2px;padding:24px 0 8px}
 
-/* === اعلان شناور (Toast) === */
+/* === اعلان شناور === */
 .toast{
   position:fixed;bottom:18px;left:50%;z-index:999;
-  transform:translate3d(-50%,90px,0) scale(0.95);
+  transform:translate3d(-50%,90px,0) scale(0.92);
   opacity:0;pointer-events:none;
   display:inline-flex;align-items:center;gap:8px;
   max-width:calc(100vw - 28px);
   padding:11px 16px;border-radius:14px;
-  background:rgba(13,16,24,0.95);
-  border:1px solid rgba(245,183,0,0.5);
-  box-shadow:0 14px 36px rgba(0,0,0,0.62),0 0 22px rgba(245,183,0,0.16);
+  background:rgba(13,16,24,0.96);
+  border:1px solid rgba(245,183,0,0.62);
+  box-shadow:0 14px 36px rgba(0,0,0,0.65),0 0 24px rgba(245,183,0,0.2);
   color:#fff;font-size:12px;font-weight:800;
-  backdrop-filter:blur(12px);
-  transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .26s ease;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .24s ease;
 }
 .toast.show{transform:translate3d(-50%,0,0) scale(1);opacity:1}
 .toast .t-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);flex-shrink:0}
@@ -484,35 +525,35 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:440px){
   .app{padding:12px 12px 34px}
   .brand h1{font-size:15.5px}
-  .logo{width:44px;height:44px;border-radius:14px}
+  .logo{width:46px;height:46px;border-radius:14px}
   .header-actions .btn{padding:8px 11px;font-size:11.5px}
   .stat{padding:14px}
   .stat-number{font-size:25px}
-  .sub-code{font-size:14.5px;padding:4px 8px}
+  .phone-chip{width:30px;height:30px;border-radius:9px}
+  .phone-chip svg{width:17px;height:17px}
+  .sub-code{font-size:13.5px;padding:4px 8px}
 }
 </style>
 </head>
 <body>
-<div class="ambient-bg" aria-hidden="true">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-</div>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
 
 <div class="app">
 <header class="header">
   <div class="brand">
     <div class="logo" aria-label="Baloch Ping Logo">
-      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="bpGold" x1="12" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FFF2B2"/>
-            <stop offset="50%" stop-color="#F5B700"/>
-            <stop offset="100%" stop-color="#C97E00"/>
-          </linearGradient>
-        </defs>
-        <path d="M16 10H36.5C44.5 10 49.5 14.2 49.5 21C49.5 25.5 46.8 29 42.3 30.6C47.8 32 51.5 36.1 51.5 42C51.5 49.6 45.6 54 36.8 54H16V10ZM26 18.5V27.5H34.8C38.1 27.5 40 25.8 40 23C40 20.1 38.1 18.5 34.8 18.5H26ZM26 35.2V45.5H35.8C39.6 45.5 41.8 43.7 41.8 40.3C41.8 36.9 39.6 35.2 35.8 35.2H26Z" fill="url(#bpGold)"/>
-      </svg>
+      <div class="logo-inner">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bpGold" x1="12" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF5C0"/>
+              <stop offset="50%" stop-color="#F5B700"/>
+              <stop offset="100%" stop-color="#C97E00"/>
+            </linearGradient>
+          </defs>
+          <path d="M16 10H36.5C44.5 10 49.5 14.2 49.5 21C49.5 25.5 46.8 29 42.3 30.6C47.8 32 51.5 36.1 51.5 42C51.5 49.6 45.6 54 36.8 54H16V10ZM26 18.5V27.5H34.8C38.1 27.5 40 25.8 40 23C40 20.1 38.1 18.5 34.8 18.5H26ZM26 35.2V45.5H35.8C39.6 45.5 41.8 43.7 41.8 40.3C41.8 36.9 39.6 35.2 35.8 35.2H26Z" fill="url(#bpGold)"/>
+        </svg>
+      </div>
     </div>
     <div>
       <h1>BALOCH PING</h1>
@@ -531,27 +572,33 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-radar-wrap" aria-hidden="true">
-    <svg class="hero-radar-spin" viewBox="0 0 260 260">
-      <defs>
-        <linearGradient id="sweepG" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="rgba(245,183,0,0)"/>
-          <stop offset="100%" stop-color="rgba(245,183,0,0.22)"/>
-        </linearGradient>
-      </defs>
-      <circle cx="130" cy="130" r="46" fill="none" stroke="rgba(245,183,0,0.14)" stroke-width="1.2"/>
-      <circle cx="130" cy="130" r="86" fill="none" stroke="rgba(245,183,0,0.10)" stroke-width="1.2" stroke-dasharray="6 8"/>
-      <circle cx="130" cy="130" r="124" fill="none" stroke="rgba(245,183,0,0.08)" stroke-width="1.2"/>
-      <path d="M130 130 L130 6 A124 124 0 0 1 218 42 Z" fill="url(#sweepG)"/>
-    </svg>
-  </div>
-  <div class="hero-inner">
-    <div class="hero-label"><span class="pulse-dot"></span>ADMIN CONTROL SYSTEM</div>
-    <h2>مدیریت هوشمند اشتراک‌ها</h2>
-    <p>کنترل، ساخت، تمدید و نظارت لحظه‌ای روی اشتراک‌های VIP بلوچ پینگ</p>
-  </div>
-</section>
+<div class="hero-frame">
+  <section class="hero">
+    <div class="hero-radar-wrap" aria-hidden="true">
+      <svg class="hero-radar-spin" viewBox="0 0 220 220">
+        <defs>
+          <linearGradient id="sweepG" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="rgba(245,183,0,0)"/>
+            <stop offset="100%" stop-color="rgba(255,224,130,0.42)"/>
+          </linearGradient>
+        </defs>
+        <circle cx="110" cy="110" r="36" fill="none" stroke="rgba(245,183,0,0.22)" stroke-width="1.2"/>
+        <circle cx="110" cy="110" r="70" fill="none" stroke="rgba(245,183,0,0.18)" stroke-width="1.2" stroke-dasharray="6 7"/>
+        <circle cx="110" cy="110" r="102" fill="none" stroke="rgba(245,183,0,0.14)" stroke-width="1.2"/>
+        <path d="M110 110 L110 8 A102 102 0 0 1 196 55 Z" fill="url(#sweepG)"/>
+        <circle cx="110" cy="110" r="3.5" fill="#ffe48a"/>
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-label">
+        <span class="eq-bars"><i></i><i></i><i></i></span>
+        <span>ADMIN CONTROL SYSTEM</span>
+      </div>
+      <h2>مدیریت هوشمند اشتراک‌ها</h2>
+      <p>کنترل، ساخت، تمدید و نظارت لحظه‌ای روی اشتراک‌های VIP بلوچ پینگ</p>
+    </div>
+  </section>
+</div>
 
 <section class="stats">
   <div class="stat active-filter" data-filter="all">
@@ -695,6 +742,67 @@ let prevStats={totalCount:0,onlineCount:0,activeCount:0,readyCount:0},toastTimer
 const $=id=>document.getElementById(id);
 const MINUTE=60000,DAY=86400000;
 
+/* === انیمیشن ذرات نوری پس‌زمینه (Canvas 60fps) === */
+(function initParticles(){
+  const canvas=$("bgCanvas");
+  if(!canvas||!canvas.getContext)return;
+  const ctx=canvas.getContext("2d");
+  let w=0,h=0,particles=[];
+  function resize(){
+    w=canvas.width=window.innerWidth;
+    h=canvas.height=window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize",resize);
+  const count=Math.min(42,Math.max(22,Math.floor(window.innerWidth/18)));
+  for(let i=0;i<count;i++){
+    const isGold=i%3!==0;
+    particles.push({
+      x:Math.random()*w,
+      y:Math.random()*h,
+      r:Math.random()*2.1+0.9,
+      vy:-(Math.random()*0.55+0.22),
+      vx:(Math.random()-0.5)*0.28,
+      a:Math.random()*0.65+0.25,
+      color:isGold?"245,183,0":"16,232,112"
+    });
+  }
+  function tick(){
+    ctx.clearRect(0,0,w,h);
+    for(let i=0;i<particles.length;i++){
+      const p=particles[i];
+      p.y+=p.vy;p.x+=p.vx;
+      if(p.y<-10){p.y=h+10;p.x=Math.random()*w}
+      if(p.x<-10)p.x=w+10;
+      if(p.x>w+10)p.x=-10;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${p.color},${p.a})`;
+      ctx.shadowBlur=10;
+      ctx.shadowColor=`rgba(${p.color},0.85)`;
+      ctx.fill();
+    }
+    ctx.shadowBlur=0;
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* آیکون برداری گوشی هوشمند (غیر ایموجی) با صفحه‌نمایش روشن */
+function phoneSvg(st){
+  const activeScreen=st==="online"||st==="active";
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+    +'<rect x="6" y="2.2" width="12" height="19.6" rx="2.8" fill="rgba(255,255,255,0.03)"/>'
+    +'<line x1="10.2" y1="5" x2="13.8" y2="5" stroke-width="1.5" opacity="0.8"/>'
+    +(activeScreen
+      ?'<rect class="screen-glow" x="8.3" y="7.2" width="7.4" height="10.2" rx="1.2" fill="currentColor" opacity="0.22" stroke="none"/>'
+       +'<polyline points="10 12.4 11.5 13.9 14.3 10.9" stroke-width="1.9"/>'
+      :'<rect class="screen-glow" x="8.3" y="7.2" width="7.4" height="10.2" rx="1.2" fill="currentColor" opacity="0.10" stroke="none"/>'
+       +'<circle cx="12" cy="12.2" r="1.4" fill="currentColor" stroke="none"/>')
+    +'<line x1="10.5" y1="19.2" x2="13.5" y2="19.2" stroke-width="1.8"/>'
+    +'</svg>';
+}
+
 const BTN_ICONS={
   copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
@@ -756,7 +864,7 @@ function animateCounter(id,target){
   const el=$(id),start=prevStats[id]||0;
   if(start===target){el.textContent=target;return}
   prevStats[id]=target;
-  const dur=460,t0=performance.now();
+  const dur=520,t0=performance.now();
   function step(now){
     const p=Math.min(1,(now-t0)/dur);
     const eased=1-Math.pow(1-p,3);
@@ -807,33 +915,42 @@ function render(animateList=true){
   if(!filtered.length){list.replaceChildren(create("div","empty","اشتراکی پیدا نشد."));return}
   list.replaceChildren();
   filtered.forEach((item,idx)=>{
+    const st=status(item);
     const isSel=selected.has(item.code);
     const card=create("div","subscription"+(isSel?" is-selected":"")),top=create("div","sub-top"),left=create("div","sub-left");
     if(animateList){
-      card.style.animationDelay=Math.min(idx*45,360)+"ms";
+      card.style.animationDelay=Math.min(idx*50,380)+"ms";
     }else{
       card.style.animation="none";
     }
     const checkbox=create("input","checkbox");checkbox.type="checkbox";checkbox.checked=isSel;
     checkbox.addEventListener("change",()=>{checkbox.checked?selected.add(item.code):selected.delete(item.code);render(false)});
+
+    const phoneChip=create("div","phone-chip st-"+st);
+    phoneChip.innerHTML=phoneSvg(st);
+
     const codeSpan=create("span","sub-code",item.code);
     codeSpan.dir="ltr";
     codeSpan.title="کپی کد";
     codeSpan.addEventListener("click",()=>copy(item.code));
-    left.append(checkbox,codeSpan);
-    top.append(left,create("span","badge badge-"+status(item),statusLabel(item)));
+
+    left.append(checkbox,phoneChip,codeSpan);
+    top.append(left,create("span","badge badge-"+st,statusLabel(item)));
     card.append(top);
+
     const info=create("div","sub-info");
     const totalMs=getTotalDurationMs(item);
     const duration=fmtDuration(totalMs);
     const expiry=item.expiresAtMs?new Date(item.expiresAtMs).toLocaleString("fa-IR"):"شروع پس از اولین فعال‌سازی";
     info.textContent=[item.deviceId?"دستگاه ثبت‌شده":"فعال‌نشده",item.deviceId?ago(item.lastSeenAt):"در انتظار فعال‌سازی","مدت: "+duration,"باقی‌مانده: "+(item.expiresAtMs?fmtDuration(remaining(item)):"هنوز فعال نشده"),"انقضا: "+expiry].join(" • ");
     card.append(info);
+
     if(item.deviceId&&item.expiresAtMs&&!isExpired(item)){
       const percent=Math.max(0,Math.min(100,Math.round(remaining(item)/Math.max(totalMs,1)*100)));
       const progress=create("div","progress"),fill=create("div","");
       fill.style.width=percent+"%";if(remaining(item)<=3*DAY)progress.classList.add("low");progress.append(fill);card.append(progress);
     }
+
     const actions=create("div","sub-actions");
     const addButton=(label,cls,iconKey,fn)=>{
       const b=create("button","btn "+(cls||""));
