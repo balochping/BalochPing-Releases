@@ -533,32 +533,29 @@ const ICONS = {
   radarBg: '<svg class="vip-radar" viewBox="0 0 360 180" preserveAspectRatio="xMaxYMid slice"><circle cx="332" cy="90" r="62" fill="none" stroke="rgba(245,183,0,0.06)" stroke-width="1.2"/><circle cx="332" cy="90" r="124" fill="none" stroke="rgba(245,183,0,0.055)" stroke-width="1.2"/><circle cx="332" cy="90" r="186" fill="none" stroke="rgba(245,183,0,0.045)" stroke-width="1.2"/></svg>'
 };
 
+const DEFAULT_FREE = [
+  { id: "free_tr", code: "TR", title: "TURKIYE", sub: "سرور رایگان ترکیه • اتصال پایدار", tag: "FREE ROUTE", accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png" },
+  { id: "free_ae", code: "AE", title: "UAE",     sub: "سرور رایگان امارات • خاورمیانه",  tag: "FREE ROUTE", accent: "#10e870", flag: "https://flagcdn.com/w160/ae.png" },
+  { id: "free_de", code: "DE", title: "GERMANY", sub: "سرور رایگان آلمان • سرور اروپا",   tag: "FREE ROUTE", accent: "#f5b700", flag: "https://flagcdn.com/w160/de.png" }
+];
+
+const DEFAULT_VIP = [
+  { id: "vip_tr_1", code: "TR", title: "TURKIYE 1", sub: "PRIMARY GAMING ROUTE", tag: "VIP TURBO",    accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png", minMs: 42, maxMs: 76 },
+  { id: "vip_tr_2", code: "TR", title: "TURKIYE 2", sub: "ALTERNATE ROUTE",      tag: "STABLE ROUTE", accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png", minMs: 48, maxMs: 84 },
+  { id: "vip_de_1", code: "DE", title: "GERMANY 1", sub: "EUROPE GATEWAY",       tag: "PRO ROUTE",    accent: "#f5b700", flag: "https://flagcdn.com/w160/de.png", minMs: 52, maxMs: 88 },
+  { id: "vip_ae_1", code: "AE", title: "UAE 1",     sub: "MIDDLE EAST CORE",     tag: "LOW PING",     accent: "#10e870", flag: "https://flagcdn.com/w160/ae.png", minMs: 34, maxMs: 68 },
+  { id: "vip_ae_2", code: "AE", title: "UAE 2",     sub: "BACKUP GATEWAY",       tag: "DIRECT ROUTE", accent: "#00e5ff", flag: "https://flagcdn.com/w160/ae.png", minMs: 38, maxMs: 74 },
+  { id: "vip_qa_1", code: "QA", title: "QATAR 1",   sub: "GULF CONNECT",         tag: "FAST ROUTE",   accent: "#8a1538", flag: "https://flagcdn.com/w160/qa.png", minMs: 36, maxMs: 72 },
+  { id: "vip_bh_1", code: "BH", title: "BAHRAIN 1", sub: "GULF EDGE",            tag: "ESPORTS",      accent: "#ef4444", flag: "https://flagcdn.com/w160/bh.png", minMs: 32, maxMs: 64 }
+];
+
+const INJECTED = (window.__BP_SERVER_LISTS && typeof window.__BP_SERVER_LISTS === "object") ? window.__BP_SERVER_LISTS : {};
+
 const CONFIG = {
   TELEGRAM_URL: "https://t.me/Balochping_ir",
-  FREE_SERVERS: [
-    { id: "free_tr", code: "TR", title: "TURKIYE", sub: "سرور رایگان ترکیه • اتصال پایدار", tag: "FREE ROUTE", accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png" },
-    { id: "free_ae", code: "AE", title: "UAE",     sub: "سرور رایگان امارات • خاورمیانه",  tag: "FREE ROUTE", accent: "#10e870", flag: "https://flagcdn.com/w160/ae.png" },
-    { id: "free_de", code: "DE", title: "GERMANY", sub: "سرور رایگان آلمان • سرور اروپا",   tag: "FREE ROUTE", accent: "#f5b700", flag: "https://flagcdn.com/w160/de.png" }
-  ],
-  VIP_SERVERS: [
-    { id: "vip_tr_1", code: "TR", title: "TURKIYE 1", sub: "PRIMARY GAMING ROUTE", tag: "VIP TURBO",    accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png", minMs: 42, maxMs: 76 },
-    { id: "vip_tr_2", code: "TR", title: "TURKIYE 2", sub: "ALTERNATE ROUTE",      tag: "STABLE ROUTE", accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png", minMs: 48, maxMs: 84 },
-    { id: "vip_de_1", code: "DE", title: "GERMANY 1", sub: "EUROPE GATEWAY",       tag: "PRO ROUTE",    accent: "#f5b700", flag: "https://flagcdn.com/w160/de.png", minMs: 52, maxMs: 88 },
-    { id: "vip_ae_1", code: "AE", title: "UAE 1",     sub: "MIDDLE EAST CORE",     tag: "LOW PING",     accent: "#10e870", flag: "https://flagcdn.com/w160/ae.png", minMs: 34, maxMs: 68 },
-    { id: "vip_ae_2", code: "AE", title: "UAE 2",     sub: "BACKUP GATEWAY",       tag: "DIRECT ROUTE", accent: "#00e5ff", flag: "https://flagcdn.com/w160/ae.png", minMs: 38, maxMs: 74 },
-    { id: "vip_qa_1", code: "QA", title: "QATAR 1",   sub: "GULF CONNECT",         tag: "FAST ROUTE",   accent: "#8a1538", flag: "https://flagcdn.com/w160/qa.png", minMs: 36, maxMs: 72 },
-    { id: "vip_bh_1", code: "BH", title: "BAHRAIN 1", sub: "GULF EDGE",            tag: "ESPORTS",      accent: "#ef4444", flag: "https://flagcdn.com/w160/bh.png", minMs: 32, maxMs: 64 }
-  ]
+  FREE_SERVERS: (Array.isArray(INJECTED.free) && INJECTED.free.length) ? INJECTED.free : DEFAULT_FREE,
+  VIP_SERVERS: (Array.isArray(INJECTED.vip) && INJECTED.vip.length) ? INJECTED.vip : DEFAULT_VIP
 };
-
-if (window.BP_DYNAMIC_CATALOG) {
-  if (Array.isArray(window.BP_DYNAMIC_CATALOG.FREE_SERVERS) && window.BP_DYNAMIC_CATALOG.FREE_SERVERS.length) {
-    CONFIG.FREE_SERVERS = window.BP_DYNAMIC_CATALOG.FREE_SERVERS;
-  }
-  if (Array.isArray(window.BP_DYNAMIC_CATALOG.VIP_SERVERS) && window.BP_DYNAMIC_CATALOG.VIP_SERVERS.length) {
-    CONFIG.VIP_SERVERS = window.BP_DYNAMIC_CATALOG.VIP_SERVERS;
-  }
-}
 
 let selectedVipTab = false;
 let modalOpen = false;
@@ -571,10 +568,12 @@ let appState = {
   vip: { active: false, codeMasked: "", daysLeft: 0, expiresAt: "", serverIds: [] }
 };
 
-function escHtml(s) {
-  return String(s == null ? "" : s).replace(/[&<>"']/g, function(ch) {
-    return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[ch];
-  });
+function escHtml(v) {
+  return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function escJs(v) {
+  return String(v == null ? "" : v).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
 }
 
 function randMs(min, max, prev) {
@@ -671,18 +670,15 @@ function runSmartTest() {
   }
 }
 
-function clickServerIdx(idx, isVip) {
-  const arr = isVip ? CONFIG.VIP_SERVERS : CONFIG.FREE_SERVERS;
-  const s = arr[idx];
-  if (!s) return;
-  if (isVip) regenVipFakePings(s.id);
+function clickServer(id, title, isVip) {
+  if (isVip) regenVipFakePings(id);
   if (isVip && !(appState.vip && appState.vip.active)) { render(); openModal(); return; }
   if (appState.isTestingPing) return;
-  if (appState.activeId === s.id) {
+  if (appState.activeId === id) {
     if (native()) native().disconnect();
   } else {
     if (isVip) render();
-    if (native()) native().connect(s.id, s.title, isVip);
+    if (native()) native().connect(id, title, isVip);
   }
 }
 
@@ -702,7 +698,7 @@ function render() {
     sub.textContent = CONFIG.VIP_SERVERS.length + " سرور اختصاصی VIP • حجم نامحدود";
     sub.classList.add("vip-idle");
   } else {
-    sub.textContent = CONFIG.FREE_SERVERS.length + " سرور رایگان • اتصال هوشمند و پایدار";
+    sub.textContent = CONFIG.FREE_SERVERS.length + " سرور رایگان • انتخاب هوشمند کمترین پینگ";
   }
 
   const ha = document.getElementById("headerAction");
@@ -809,7 +805,7 @@ function render() {
 
   const listEl = document.getElementById("serverList");
   const items = selectedVipTab ? CONFIG.VIP_SERVERS : CONFIG.FREE_SERVERS;
-  listEl.innerHTML = items.map(function(s, idx) {
+  listEl.innerHTML = items.map(function(s) {
     const isVip = selectedVipTab;
     const locked = isVip && !vipOn;
     const connected = !locked && appState.activeId === s.id;
@@ -829,14 +825,14 @@ function render() {
       : (ms != null ? '<span class="ping-badge' + (ms > 180 ? ' bad' : ms > 90 ? ' mid' : '') + '" dir="ltr"><span class="pdot"></span>' + ms + ' ms</span>' : '');
 
     return (
-      '<div class="' + cls + '" onclick="clickServerIdx(' + idx + ',' + isVip + ')">' +
-        '<div class="thumb" style="border-color:' + (connected ? (isVip ? '#10e870' : '#9b87f5') : (isVip ? 'rgba(245,183,0,0.75)' : escHtml(s.accent || '#f5b700'))) + '">' +
+      '<div class="' + cls + '" onclick="clickServer(\'' + escJs(s.id) + '\',\'' + escJs(s.title) + '\',' + isVip + ')">' +
+        '<div class="thumb" style="border-color:' + (connected ? (isVip ? '#10e870' : '#9b87f5') : (isVip ? 'rgba(245,183,0,0.75)' : escHtml(s.accent))) + '">' +
           '<span class="thumb-code">' + escHtml(s.code) + '</span>' +
           '<img src="' + escHtml(s.flag) + '" alt="' + escHtml(s.title) + '" onerror="this.style.display=\'none\'">' +
           '<span class="thumb-badge ' + badgeCls + '">' + badgeTxt + '</span>' +
         '</div>' +
         '<div class="srv-info">' +
-          '<span class="srv-pill"><span class="dot" style="background:' + (connected ? (isVip ? '#10e870' : '#9b87f5') : (isVip ? '#f5b700' : escHtml(s.accent || '#10e870'))) + '"></span>' + (connected ? 'CONNECTED' : escHtml(s.tag)) + '</span>' +
+          '<span class="srv-pill"><span class="dot" style="background:' + (connected ? (isVip ? '#10e870' : '#9b87f5') : (isVip ? '#f5b700' : escHtml(s.accent))) + '"></span>' + (connected ? 'CONNECTED' : escHtml(s.tag)) + '</span>' +
           '<div class="srv-name">' + escHtml(s.title) + '</div>' +
           '<div class="srv-sub">' + (connected ? 'متصل' : escHtml(s.sub)) + '</div>' +
         '</div>' +
