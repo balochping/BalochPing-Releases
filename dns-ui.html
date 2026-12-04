@@ -91,7 +91,6 @@
     border-color: rgba(16,232,112,0.75);
   }
 
-  /* === کارت هوشمند تست پینگ === */
   .smart-card {
     position: relative;
     overflow: hidden;
@@ -234,7 +233,6 @@
   }
   @keyframes spin360 { to { transform: rotate(360deg); } }
 
-  /* === استایل عدد پینگ روی کارت هر کشور === */
   .ping-badge {
     display: inline-flex;
     align-items: center;
@@ -258,7 +256,6 @@
   .ping-badge.bad { background: rgba(255,82,82,0.10); color: #ff8a8a; border-color: rgba(255,82,82,0.38); }
   .ping-badge.bad .pdot { background: #ff5252; box-shadow: 0 0 6px #ff5252; }
 
-  /* کارت VIP مشکی-طلایی */
   .vip-hero {
     position: relative;
     overflow: hidden;
@@ -371,7 +368,6 @@
   }
   .mini-tag.gray { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.16); color: #e2e8f0; }
 
-  /* کارت سرورها */
   .list { display: flex; flex-direction: column; gap: 10px; }
   .srv-card {
     display: flex; align-items: center; gap: 12px;
@@ -434,7 +430,6 @@
   .status-icon.check { width: 26px; height: 26px; background: var(--primary); color: #0a0b10; }
   .status-icon.check.vip { background: var(--emerald); color: #04140b; }
 
-  /* پنجره ورود کد VIP */
   .modal-bg {
     position: fixed; inset: 0; z-index: 999;
     background: rgba(0,0,0,0.74); backdrop-filter: blur(4px);
@@ -556,6 +551,15 @@ const CONFIG = {
   ]
 };
 
+if (window.BP_DYNAMIC_CATALOG) {
+  if (Array.isArray(window.BP_DYNAMIC_CATALOG.FREE_SERVERS) && window.BP_DYNAMIC_CATALOG.FREE_SERVERS.length) {
+    CONFIG.FREE_SERVERS = window.BP_DYNAMIC_CATALOG.FREE_SERVERS;
+  }
+  if (Array.isArray(window.BP_DYNAMIC_CATALOG.VIP_SERVERS) && window.BP_DYNAMIC_CATALOG.VIP_SERVERS.length) {
+    CONFIG.VIP_SERVERS = window.BP_DYNAMIC_CATALOG.VIP_SERVERS;
+  }
+}
+
 let selectedVipTab = false;
 let modalOpen = false;
 let vipFakePings = {};
@@ -566,6 +570,12 @@ let appState = {
   vipNotice: "", vipError: "", savedCode: "",
   vip: { active: false, codeMasked: "", daysLeft: 0, expiresAt: "", serverIds: [] }
 };
+
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(ch) {
+    return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[ch];
+  });
+}
 
 function randMs(min, max, prev) {
   let v = Math.floor(Math.random() * (max - min + 1)) + min;
@@ -661,15 +671,18 @@ function runSmartTest() {
   }
 }
 
-function clickServer(id, title, isVip) {
-  if (isVip) regenVipFakePings(id);
+function clickServerIdx(idx, isVip) {
+  const arr = isVip ? CONFIG.VIP_SERVERS : CONFIG.FREE_SERVERS;
+  const s = arr[idx];
+  if (!s) return;
+  if (isVip) regenVipFakePings(s.id);
   if (isVip && !(appState.vip && appState.vip.active)) { render(); openModal(); return; }
   if (appState.isTestingPing) return;
-  if (appState.activeId === id) {
+  if (appState.activeId === s.id) {
     if (native()) native().disconnect();
   } else {
     if (isVip) render();
-    if (native()) native().connect(id, title, isVip);
+    if (native()) native().connect(s.id, s.title, isVip);
   }
 }
 
@@ -689,7 +702,7 @@ function render() {
     sub.textContent = CONFIG.VIP_SERVERS.length + " سرور اختصاصی VIP • حجم نامحدود";
     sub.classList.add("vip-idle");
   } else {
-    sub.textContent = CONFIG.FREE_SERVERS.length + " سرور رایگان • ترکیه، امارات و آلمان";
+    sub.textContent = CONFIG.FREE_SERVERS.length + " سرور رایگان • اتصال هوشمند و پایدار";
   }
 
   const ha = document.getElementById("headerAction");
@@ -733,7 +746,7 @@ function render() {
           '</div>' +
           '<div style="flex:1;min-width:0">' +
             '<div style="font-size:16px;font-weight:800">اشتراک VIP نامحدود</div>' +
-            '<div class="serial-bar" dir="ltr">ID ' + (appState.vip.codeMasked || "") + (appState.vip.expiresAt ? (" • EXP " + appState.vip.expiresAt) : "") + '</div>' +
+            '<div class="serial-bar" dir="ltr">ID ' + escHtml(appState.vip.codeMasked || "") + (appState.vip.expiresAt ? (" • EXP " + escHtml(appState.vip.expiresAt)) : "") + '</div>' +
             '<div class="row" style="gap:6px;flex-wrap:wrap">' +
               '<span class="mini-tag">حجم نامحدود</span>' +
               '<span class="mini-tag gray">' + CONFIG.VIP_SERVERS.length + ' سرور اختصاصی</span>' +
@@ -761,7 +774,7 @@ function render() {
           '<div class="chip emerald"><span class="dot" style="background:#10e870"></span>یکماهه</div>' +
           '<div class="chip cyan"><span class="dot" style="background:#00e5ff"></span>تک‌کاربره</div>' +
         '</div>' +
-        (appState.vipNotice ? '<div class="notice">' + appState.vipNotice + '</div>' : '') +
+        (appState.vipNotice ? '<div class="notice">' + escHtml(appState.vipNotice) + '</div>' : '') +
         '<div class="btn-row">' +
           '<button class="btn-gold" onclick="openBuy()">' + ICONS.boltDark + '<span>خرید اشتراک</span></button>' +
           '<button class="btn-outline-gold" onclick="openModal()">' + ICONS.keyGold + '<span>ورود به حساب</span></button>' +
@@ -783,7 +796,7 @@ function render() {
           '</div>' +
           '<div class="smart-txt">' +
             '<div class="smart-title">' + (busySmart ? 'در حال اسکن هوشمند سرورها...' : 'اتصال هوشمند کمترین پینگ') + '</div>' +
-            '<div class="smart-sub">' + (busySmart ? 'یافتن سریع‌ترین سرور روی اینترنت شما' : 'تست خودکار ۲۰ سرور اختصاصی هر کشور') + '</div>' +
+            '<div class="smart-sub">' + (busySmart ? 'یافتن سریع‌ترین سرور روی اینترنت شما' : 'تست هوشمند بهترین سرورهای هر کشور') + '</div>' +
           '</div>' +
         '</div>' +
         '<div class="smart-pill">' +
@@ -796,7 +809,7 @@ function render() {
 
   const listEl = document.getElementById("serverList");
   const items = selectedVipTab ? CONFIG.VIP_SERVERS : CONFIG.FREE_SERVERS;
-  listEl.innerHTML = items.map(function(s) {
+  listEl.innerHTML = items.map(function(s, idx) {
     const isVip = selectedVipTab;
     const locked = isVip && !vipOn;
     const connected = !locked && appState.activeId === s.id;
@@ -816,16 +829,16 @@ function render() {
       : (ms != null ? '<span class="ping-badge' + (ms > 180 ? ' bad' : ms > 90 ? ' mid' : '') + '" dir="ltr"><span class="pdot"></span>' + ms + ' ms</span>' : '');
 
     return (
-      '<div class="' + cls + '" onclick="clickServer(\'' + s.id + '\',\'' + s.title + '\',' + isVip + ')">' +
-        '<div class="thumb" style="border-color:' + (connected ? (isVip ? '#10e870' : '#9b87f5') : (isVip ? 'rgba(245,183,0,0.75)' : s.accent)) + '">' +
-          '<span class="thumb-code">' + s.code + '</span>' +
-          '<img src="' + s.flag + '" alt="' + s.title + '" onerror="this.style.display=\'none\'">' +
+      '<div class="' + cls + '" onclick="clickServerIdx(' + idx + ',' + isVip + ')">' +
+        '<div class="thumb" style="border-color:' + (connected ? (isVip ? '#10e870' : '#9b87f5') : (isVip ? 'rgba(245,183,0,0.75)' : escHtml(s.accent || '#f5b700'))) + '">' +
+          '<span class="thumb-code">' + escHtml(s.code) + '</span>' +
+          '<img src="' + escHtml(s.flag) + '" alt="' + escHtml(s.title) + '" onerror="this.style.display=\'none\'">' +
           '<span class="thumb-badge ' + badgeCls + '">' + badgeTxt + '</span>' +
         '</div>' +
         '<div class="srv-info">' +
-          '<span class="srv-pill"><span class="dot" style="background:' + (connected ? (isVip ? '#10e870' : '#9b87f5') : (isVip ? '#f5b700' : s.accent)) + '"></span>' + (connected ? 'CONNECTED' : s.tag) + '</span>' +
-          '<div class="srv-name">' + s.title + '</div>' +
-          '<div class="srv-sub">' + (connected ? 'متصل' : s.sub) + '</div>' +
+          '<span class="srv-pill"><span class="dot" style="background:' + (connected ? (isVip ? '#10e870' : '#9b87f5') : (isVip ? '#f5b700' : escHtml(s.accent || '#10e870'))) + '"></span>' + (connected ? 'CONNECTED' : escHtml(s.tag)) + '</span>' +
+          '<div class="srv-name">' + escHtml(s.title) + '</div>' +
+          '<div class="srv-sub">' + (connected ? 'متصل' : escHtml(s.sub)) + '</div>' +
         '</div>' +
         pingHtml +
         iconHtml +
