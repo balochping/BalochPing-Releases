@@ -29,7 +29,7 @@ body{
   min-height:100vh;
   position:relative;
 }
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer;transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .2s ease,background .2s ease,box-shadow .2s ease}
 button:active:not(:disabled){transform:scale(0.95)}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -40,7 +40,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 }
 .app{position:relative;z-index:1;max-width:1240px;margin:auto;padding:18px 16px 56px}
 
-/* === انیمیشن‌ها === */
 @keyframes fadeSlideUp{0%{opacity:0;transform:translate3d(0,20px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes rotateBorder{0%{transform:translate(-50%,-50%) rotate(0deg)}100%{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes sheenFast{0%,45%{transform:translateX(170%) skewX(-24deg);opacity:0}58%{opacity:1}100%{transform:translateX(-190%) skewX(-24deg);opacity:0}}
@@ -59,7 +58,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @keyframes lineTravel{0%{background-position:200% 0}100%{background-position:-200% 0}}
 @keyframes sheetIn{0%{opacity:0;transform:translate3d(0,36px,0) scale(0.96)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 
-/* === صفحه قفل ورود لوکس === */
 .auth-overlay{
   position:fixed;inset:0;z-index:1200;
   display:none;align-items:center;justify-content:center;padding:20px;
@@ -106,7 +104,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
   color:#ff8594;font-size:11.5px;font-weight:700;
 }
 
-/* === هدر و لوگو === */
 .header{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   margin-bottom:18px;flex-wrap:wrap;
@@ -168,7 +165,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .btn-blue{background:rgba(56,189,248,0.11);color:var(--blue);border-color:rgba(56,189,248,0.36)}
 .btn-gold-outline{background:rgba(245,183,0,0.10);color:var(--gold-light);border-color:rgba(245,183,0,0.42)}
 
-/* === بنر لوکس === */
 .hero-frame{
   position:relative;overflow:hidden;border-radius:25px;padding:1.6px;margin-bottom:16px;
   background:rgba(245,183,0,0.22);
@@ -219,7 +215,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .hero h2{font-size:21px;font-weight:900;margin:11px 0 5px;color:#fff}
 .hero p{color:#a4aec4;font-size:12px;margin:0}
 
-/* === ۶ کارت آمار === */
 .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:18px}
 .stat{
   position:relative;overflow:hidden;
@@ -263,8 +258,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .stat-foot{font-size:10px;color:var(--muted);margin-top:5px}
 .green{color:var(--green)}.yellow{color:var(--gold-light)}.blue{color:var(--blue)}.orange{color:var(--orange)}.red{color:var(--red)}
 
-/* === لایوت و پنل‌ها === */
-.layout{display:grid;grid-template-columns:355px 1fr;gap:16px;align-items:start}
+.layout{display:grid;grid-template-columns:365px 1fr;gap:16px;align-items:start}
 .panel{
   position:relative;overflow:hidden;
   background:linear-gradient(180deg,rgba(17,21,32,0.95) 0%,rgba(10,12,19,0.98) 100%);
@@ -284,7 +278,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
   background:rgba(245,183,0,0.12);border:1px solid rgba(245,183,0,0.34);color:var(--gold-light);
 }
 
-/* چیپ‌های ساخت سریع */
 .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px}
 .preset-chip{
   flex:1 1 auto;padding:7px 8px;border-radius:10px;font-size:11px;font-weight:800;
@@ -298,17 +291,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .field{margin-bottom:11px}
 .field label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px;font-weight:700}
-.field input,.field select{
+.field input,.field select,.field textarea{
   width:100%;padding:11px 12px;border-radius:12px;
   background:#07090e;border:1px solid rgba(255,255,255,0.11);
   color:#fff;outline:none;font-size:12.5px;transition:border-color .2s ease,box-shadow .2s ease;
+}
+.field textarea{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;line-height:1.65;resize:vertical;min-height:84px;
 }
 .field select,.toolbar select{
   appearance:none;-webkit-appearance:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffe082' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:11px center;padding-left:32px;
 }
-.field input:focus,.field select:focus,.search input:focus,.toolbar select:focus{
+.field input:focus,.field select:focus,.field textarea:focus,.search input:focus,.toolbar select:focus{
   border-color:rgba(245,183,0,0.8);box-shadow:0 0 0 3px rgba(245,183,0,0.15);
 }
 .duration-box{
@@ -329,7 +326,29 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .message{font-size:11px;font-weight:700;line-height:1.7;margin-top:9px;color:var(--green);word-break:break-word;min-height:4px}
 .tool-btn{width:100%;justify-content:flex-start;margin-bottom:8px;padding:11px 13px}
 
-/* === تولبار و جستجو === */
+/* === پنل مدیریت زنده DNS === */
+.dns-srv-list{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;max-height:330px;overflow-y:auto;padding-left:2px}
+.dns-srv-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 11px;border-radius:13px;
+  background:#07090f;border:1px solid rgba(255,255,255,0.08);
+}
+.dns-srv-row.is-vip{border-color:rgba(245,183,0,0.26);background:rgba(245,183,0,0.035)}
+.dns-srv-meta{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.dns-flag{
+  width:34px;height:22px;border-radius:6px;overflow:hidden;flex-shrink:0;
+  background:#181c28;border:1px solid rgba(255,255,255,0.16);
+  display:grid;place-items:center;font-size:10px;font-weight:900;color:var(--gold-light);
+}
+.dns-flag img{width:100%;height:100%;object-fit:cover;display:block}
+.dns-srv-txt{min-width:0}
+.dns-srv-title{font-size:12.5px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dns-srv-sub{font-size:10.5px;color:var(--muted);margin-top:2px}
+.dns-srv-acts{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.dns-srv-acts .btn{padding:6px 8px;font-size:10.5px;border-radius:9px}
+.dns-btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.dns-btn-row .btn{flex:1;padding:10px 10px;font-size:11.5px}
+
 .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}
 .search{position:relative;flex:1;min-width:185px}
 .search svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
@@ -349,7 +368,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
   background:rgba(245,183,0,0.09);border:1px solid rgba(245,183,0,0.28);color:var(--gold-light);
 }
 
-/* === کارت هر اشتراک === */
 .subscription{
   position:relative;overflow:hidden;
   background:linear-gradient(160deg,rgba(19,23,35,0.95) 0%,rgba(10,12,19,0.98) 100%);
@@ -418,7 +436,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .badge-warn{background:rgba(255,157,59,0.14);color:var(--orange);border:1px solid rgba(255,157,59,0.42)}
 .badge-warn::before{display:none}
 
-/* تگ نام مشتری و قیمت */
 .meta-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .meta-pill{
   display:inline-flex;align-items:center;gap:5px;
@@ -467,7 +484,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .empty{text-align:center;padding:42px 16px;color:var(--muted);background:rgba(13,16,24,0.9);border:1px dashed rgba(255,255,255,0.14);border-radius:18px;font-size:13px}
 .footer{text-align:center;color:#5a647a;font-size:10.5px;font-weight:700;letter-spacing:1.2px;padding:24px 0 8px}
 
-/* === مودال / Bottom Sheet اختصاصی مشکی‌ـ‌طلایی === */
 .modal-bg{
   position:fixed;inset:0;z-index:1100;
   display:none;align-items:center;justify-content:center;padding:16px;
@@ -475,7 +491,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 }
 .modal-bg.open{display:flex}
 .modal-sheet{
-  width:100%;max-width:420px;max-height:88vh;overflow-y:auto;
+  width:100%;max-width:440px;max-height:88vh;overflow-y:auto;
   border-radius:24px;padding:20px;
   background:linear-gradient(170deg,#18150f 0%,#0f121c 45%,#080a10 100%);
   border:1.3px solid rgba(245,183,0,0.58);
@@ -511,7 +527,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
   font-family:monospace;font-size:13.5px;font-weight:900;color:var(--gold-light);
 }
 
-/* === اعلان شناور === */
 .toast{
   position:fixed;bottom:18px;left:50%;z-index:1300;
   transform:translate3d(-50%,90px,0) scale(0.92);
@@ -553,7 +568,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <body>
 <canvas id="bgCanvas" aria-hidden="true"></canvas>
 
-<!-- صفحه قفل ورود -->
 <div class="auth-overlay" id="authOverlay">
   <div class="auth-frame">
     <div class="auth-card">
@@ -641,8 +655,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </div>
         <div class="live-pill"><i></i><span>پایش زنده فعال</span></div>
       </div>
-      <h2>مدیریت هوشمند اشتراک‌ها</h2>
-      <p>ساخت سریع، ثبت نام مشتری، تحویل فوری و نظارت لحظه‌ای روی اشتراک‌های VIP</p>
+      <h2>مدیریت هوشمند اشتراک‌ها و DNS</h2>
+      <p>ساخت سریع، ثبت نام مشتری، مدیریت زنده آی‌پی‌ها و افزودن کشور جدید</p>
     </div>
   </section>
 </div>
@@ -761,10 +775,49 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="message" id="message"></div>
   </section>
 
+  <!-- پنل مدیریت زنده DNS و کشورها -->
+  <section class="panel" id="dnsManagerPanel">
+    <div class="panel-title">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        مدیریت زنده DNS و کشورها
+      </h3>
+      <span>LIVE DNS</span>
+    </div>
+
+    <div class="field" style="margin-bottom:8px">
+      <label>آی‌پی‌های DNS اول (ترکیب خودکار برای رایگان و VIP)</label>
+      <input id="primaryPoolInput" type="text" dir="ltr" placeholder="1.1.1.1, 1.1.1.2">
+    </div>
+
+    <div class="presets" id="dnsTypeFilter" style="margin-bottom:8px">
+      <button type="button" class="preset-chip active" data-dnstype="all">همه سرورها</button>
+      <button type="button" class="preset-chip" data-dnstype="free">رایگان</button>
+      <button type="button" class="preset-chip" data-dnstype="vip">VIP</button>
+    </div>
+
+    <div class="dns-srv-list" id="dnsServersList"></div>
+
+    <div class="dns-btn-row" style="margin-bottom:8px">
+      <button type="button" class="btn btn-gold-outline" id="addCountryBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>افزودن کشور جدید</span>
+      </button>
+      <button type="button" class="btn btn-primary" id="saveDnsBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>ذخیره و انتشار آنی</span>
+      </button>
+    </div>
+    <button type="button" class="btn tool-btn btn-danger" id="resetDnsBtn" style="margin-bottom:0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+      <span>بازگشت DNS به تنظیمات پیش‌فرض</span>
+    </button>
+  </section>
+
   <section class="panel">
     <div class="panel-title">
       <h3>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         ابزارهای مدیریت
       </h3>
       <span>TOOLS</span>
@@ -819,7 +872,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="footer">BALOCH PING • VIP MANAGEMENT SYSTEM</div>
 </div>
 
-<!-- مودال کشویی اختصاصی -->
 <div class="modal-bg" id="modalBg">
   <div class="modal-sheet" id="modalSheet">
     <div class="modal-head">
@@ -840,14 +892,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
 const API_BASE="/v1/admin/api";
 const STORAGE_KEY="bp_vip_admin_key_v1";
 const MINUTE=60000,DAY=86400000;
+const IPV4_RE=/^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$/;
 const $=id=>document.getElementById(id);
 
 let adminKey="";
 let items=[],selected=new Set(),filter="all",serverNow=Date.now(),onlineWindow=1800000,expiredTotal=0;
+let dnsConfig={primaryPool:["1.1.1.1","1.1.1.2"],servers:[],updatedAt:0};
+let dnsTypeFilter="all",dnsDirty=false;
 let prevStats={totalCount:0,onlineCount:0,activeCount:0,readyCount:0,expiringCount:0,expiredTotalCount:0};
 let toastTimer=null,modalOpen=false,isAuthenticated=false;
 
-/* === ذرات نوری پس‌زمینه === */
 (function initParticles(){
   const canvas=$("bgCanvas");
   if(!canvas||!canvas.getContext)return;
@@ -903,6 +957,16 @@ const ICONS={
   info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>'
 };
+
+function parseIpInput(text){
+  const raw=String(text||"").split(/[\s,;،]+/);
+  const out=[],seen=new Set();
+  for(const item of raw){
+    const ip=item.trim();
+    if(IPV4_RE.test(ip)&&!seen.has(ip)){seen.add(ip);out.push(ip);}
+  }
+  return out;
+}
 
 function online(item){return Boolean(item.deviceId&&item.lastSeenAt&&serverNow-item.lastSeenAt<=onlineWindow)}
 function remaining(item){return item.expiresAtMs?Math.max(0,item.expiresAtMs-serverNow):0}
@@ -960,7 +1024,6 @@ function create(tag,className,text){
   const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;
 }
 
-/* === سیستم مودال اختصاصی === */
 function closeModal(){modalOpen=false;$("modalBg").classList.remove("open")}
 function openModal({title,bodyNode,buttons=[]}){
   modalOpen=true;
@@ -984,7 +1047,6 @@ function openModal({title,bodyNode,buttons=[]}){
 $("modalCloseBtn").addEventListener("click",closeModal);
 $("modalBg").addEventListener("click",e=>{if(e.target===$("modalBg"))closeModal()});
 
-/* === احراز هویت و قفل ورود === */
 function showLockScreen(errMsg=""){
   isAuthenticated=false;
   $("authOverlay").classList.add("show");
@@ -1014,6 +1076,164 @@ async function api(action,data={}){
   }
   if(!response.ok||!result.ok)throw new Error(result.error||"خطای سرور");
   return result;
+}
+
+/* === رندر و مدیریت DNS و کشورها === */
+function renderDnsPanel(){
+  if(document.activeElement!==$("primaryPoolInput")){
+    $("primaryPoolInput").value=(dnsConfig.primaryPool||[]).join(", ");
+  }
+  const box=$("dnsServersList");
+  box.replaceChildren();
+  const list=(dnsConfig.servers||[]).map((s,idx)=>({s,idx})).filter(({s})=>{
+    if(dnsTypeFilter==="free")return !s.isVip;
+    if(dnsTypeFilter==="vip")return Boolean(s.isVip);
+    return true;
+  });
+  if(!list.length){
+    box.append(create("div","empty","سروری در این دسته وجود ندارد."));
+    return;
+  }
+  list.forEach(({s,idx})=>{
+    const row=create("div","dns-srv-row"+(s.isVip?" is-vip":""));
+    const meta=create("div","dns-srv-meta");
+    const flag=create("div","dns-flag");
+    const cc=(s.code||"TR").toUpperCase();
+    flag.textContent=cc;
+    const img=document.createElement("img");
+    img.src=s.flag||`https://flagcdn.com/w160/${cc.toLowerCase()}.png`;
+    img.alt=cc;
+    img.onload=()=>{flag.textContent="";flag.append(img)};
+    img.onerror=()=>img.remove();
+
+    const txt=create("div","dns-srv-txt");
+    txt.append(
+      create("div","dns-srv-title",`${s.title} (${s.isVip?"VIP":"رایگان"})`),
+      create("div","dns-srv-sub",`${cc} • ${(s.pool||[]).length} آی‌پی • اولی: ${(s.pool||[])[0]||"-"}`)
+    );
+    meta.append(flag,txt);
+
+    const acts=create("div","dns-srv-acts");
+    const editBtn=create("button","btn btn-blue","ویرایش");
+    editBtn.onclick=()=>openServerEditorModal(idx);
+    const delBtn=create("button","btn btn-danger","حذف");
+    delBtn.onclick=()=>{
+      dnsConfig.servers.splice(idx,1);
+      dnsDirty=true;
+      renderDnsPanel();
+      showToast("برای اعمال نهایی، «ذخیره و انتشار آنی» را بزنید.","#ffe082");
+    };
+    acts.append(editBtn,delBtn);
+    row.append(meta,acts);
+    box.append(row);
+  });
+}
+
+function openServerEditorModal(editIdx=null){
+  const isNew=editIdx===null;
+  const cur=isNew
+    ?{isVip:true,code:"OM",title:"OMAN 1",sub:"GULF DIRECT ROUTE",tag:"VIP FAST",accent:"#10e870",pool:[]}
+    :dnsConfig.servers[editIdx];
+
+  const wrap=create("div","");
+  const r1=create("div","field-row");
+  const fType=create("div","field");fType.append(create("label","","نوع سرور"));
+  const sType=create("select","");
+  sType.innerHTML='<option value="free">سرور رایگان (FREE)</option><option value="vip">سرور اختصاصی (VIP)</option>';
+  sType.value=cur.isVip?"vip":"free";
+  fType.append(sType);
+
+  const fCode=create("div","field");fCode.append(create("label","","کد ۲ حرفی کشور (مثلاً OM, SA, NL)"));
+  const iCode=create("input","");iCode.type="text";iCode.maxLength=2;iCode.dir="ltr";iCode.value=cur.code||"";iCode.placeholder="OM";
+  iCode.oninput=()=>{iCode.value=iCode.value.toUpperCase().replace(/[^A-Z]/g,"")};
+  fCode.append(iCode);
+  r1.append(fType,fCode);
+
+  const r2=create("div","field-row");
+  const fTitle=create("div","field");fTitle.append(create("label","","نام نمایشی سرور"));
+  const iTitle=create("input","");iTitle.type="text";iTitle.maxLength=32;iTitle.dir="ltr";iTitle.value=cur.title||"";iTitle.placeholder="OMAN 1";
+  fTitle.append(iTitle);
+
+  const fTag=create("div","field");fTag.append(create("label","","برچسب کارت"));
+  const iTag=create("input","");iTag.type="text";iTag.maxLength=24;iTag.dir="ltr";iTag.value=cur.tag||"";iTag.placeholder="LOW PING";
+  fTag.append(iTag);
+  r2.append(fTitle,fTag);
+
+  const fSub=create("div","field");fSub.append(create("label","","توضیح زیر عنوان"));
+  const iSub=create("input","");iSub.type="text";iSub.maxLength=60;iSub.value=cur.sub||"";iSub.placeholder="مسیر مستقیم خلیج فارس";
+  fSub.append(iSub);
+
+  const fPool=create("div","field");fPool.append(create("label","","لیست آی‌پی‌های IPv4 این کشور (با خط جدید یا کاما جدا کنید)"));
+  const tPool=create("textarea","");tPool.dir="ltr";tPool.rows=5;tPool.value=(cur.pool||[]).join("\n");tPool.placeholder="185.65.175.161\n89.148.55.251";
+  fPool.append(tPool);
+
+  wrap.append(r1,r2,fSub,fPool);
+
+  openModal({
+    title:isNew?"افزودن کشور جدید":"ویرایش "+cur.title,
+    bodyNode:wrap,
+    buttons:[
+      {label:isNew?"افزودن به لیست":"اعمال تغییرات",cls:"btn-primary",onClick:()=>{
+        const code=iCode.value.trim().toUpperCase();
+        if(code.length!==2){showToast("کد کشور باید دقیقاً ۲ حرف انگلیسی باشد (مثل OM یا SA).","#ff5a6e");return true}
+        const pool=parseIpInput(tPool.value);
+        if(!pool.length){showToast("حداقل یک آی‌پی معتبر IPv4 وارد کنید.","#ff5a6e");return true}
+        const isVip=sType.value==="vip";
+        const title=iTitle.value.trim()||code;
+        const tag=iTag.value.trim()||(isVip?"VIP ROUTE":"FREE ROUTE");
+        const sub=iSub.value.trim()||(isVip?"GAMING ROUTE":"سرور رایگان");
+        const prefix=isVip?"vip_":"free_";
+        const id=(!isNew&&cur.id&&cur.id.startsWith(prefix))?cur.id:`${prefix}${code.toLowerCase()}_${Date.now().toString(36).slice(-4)}`;
+        const entry={
+          id,isVip,code,title,sub,tag,
+          accent:cur.accent||(isVip?"#f5b700":"#10e870"),
+          flag:`https://flagcdn.com/w160/${code.toLowerCase()}.png`,
+          minMs:cur.minMs||36,maxMs:cur.maxMs||76,pool
+        };
+        if(isNew)dnsConfig.servers.push(entry);else dnsConfig.servers[editIdx]=entry;
+        dnsDirty=true;
+        renderDnsPanel();
+        showToast("تغییر ثبت شد؛ دکمه «ذخیره و انتشار آنی» را بزنید.","#ffe082");
+      }},
+      {label:"انصراف"}
+    ]
+  });
+}
+
+async function saveDnsChanges(){
+  const primaryPool=parseIpInput($("primaryPoolInput").value);
+  if(!primaryPool.length){showToast("حداقل یک آی‌پی معتبر برای DNS اول وارد کنید.","#ff5a6e");return}
+  $("saveDnsBtn").disabled=true;
+  try{
+    const res=await api("save_dns_config",{primaryPool,servers:dnsConfig.servers});
+    dnsConfig=res.dnsConfig;
+    dnsDirty=false;
+    renderDnsPanel();
+    showToast("تغییرات DNS ذخیره شد و هم‌اکنون در اپ فعال است.");
+  }catch(e){
+    if(e.message!=="UNAUTHORIZED")showToast(e.message,"#ff5a6e");
+  }finally{
+    $("saveDnsBtn").disabled=false;
+  }
+}
+
+function openResetDnsModal(){
+  openModal({
+    title:"بازگشت DNS به پیش‌فرض",
+    bodyNode:"همه کشورها و آی‌پی‌های DNS به لیست پیش‌فرض اولیه برگردند؟",
+    buttons:[
+      {label:"بله، بازگشت به پیش‌فرض",cls:"btn-danger",onClick:async()=>{
+        try{
+          const res=await api("reset_dns_config");
+          dnsConfig=res.dnsConfig;
+          dnsDirty=false;
+          renderDnsPanel();
+          showToast("تنظیمات DNS به حالت پیش‌فرض برگشت.","#ffe082");
+        }catch(e){if(e.message!=="UNAUTHORIZED")showToast(e.message,"#ff5a6e")}
+      }},
+      {label:"انصراف"}
+    ]
+  });
 }
 
 async function copyText(text,msg){
@@ -1170,7 +1390,6 @@ function render(animateList=true){
   });
 }
 
-/* تیک زنده شمارش معکوس هر ثانیه بدون لرزش */
 setInterval(()=>{
   serverNow+=1000;
   document.querySelectorAll(".live-rem[data-exp]").forEach(el=>{
@@ -1179,7 +1398,6 @@ setInterval(()=>{
   });
 },1000);
 
-/* بروزرسانی خودکار بی‌صدا هر ۳۰ ثانیه */
 setInterval(()=>{
   if(isAuthenticated&&!modalOpen&&!document.hidden)load(true);
 },30000);
@@ -1193,6 +1411,10 @@ async function load(silent=false){
     serverNow=data.now||Date.now();
     onlineWindow=data.onlineWindowMs||1800000;
     expiredTotal=Number(data.expiredTotal)||0;
+    if(data.dnsConfig&&!dnsDirty){
+      dnsConfig=data.dnsConfig;
+      renderDnsPanel();
+    }
     hideLockScreen();
     render(!silent);
     return true;
@@ -1483,21 +1705,31 @@ function exportCSV(){
   showToast("فایل بکاپ CSV دانلود شد.","#ffe082");
 }
 
-/* === رویدادها === */
 document.querySelectorAll(".stat[data-filter]").forEach(el=>el.addEventListener("click",()=>{
   filter=el.dataset.filter;
   document.querySelectorAll(".stat[data-filter]").forEach(s=>s.classList.toggle("active-filter",s===el));
   render(true);
 }));
-document.querySelectorAll(".preset-chip").forEach(btn=>btn.addEventListener("click",()=>{
-  document.querySelectorAll(".preset-chip").forEach(c=>c.classList.remove("active"));
+document.querySelectorAll(".preset-chip[data-unit]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".preset-chip[data-unit]").forEach(c=>c.classList.remove("active"));
   btn.classList.add("active");
   $("durationUnit").value=btn.dataset.unit;
   $("durationValue").value=btn.dataset.val;
   updateDurationPreview();
 }));
-$("durationUnit").addEventListener("change",()=>{document.querySelectorAll(".preset-chip").forEach(c=>c.classList.remove("active"));updateDurationPreview()});
-$("durationValue").addEventListener("input",()=>{document.querySelectorAll(".preset-chip").forEach(c=>c.classList.remove("active"));updateDurationPreview()});
+document.querySelectorAll("#dnsTypeFilter .preset-chip").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll("#dnsTypeFilter .preset-chip").forEach(c=>c.classList.remove("active"));
+  btn.classList.add("active");
+  dnsTypeFilter=btn.dataset.dnstype;
+  renderDnsPanel();
+}));
+$("primaryPoolInput").addEventListener("input",()=>{dnsDirty=true});
+$("addCountryBtn").addEventListener("click",()=>openServerEditorModal(null));
+$("saveDnsBtn").addEventListener("click",saveDnsChanges);
+$("resetDnsBtn").addEventListener("click",openResetDnsModal);
+
+$("durationUnit").addEventListener("change",()=>{document.querySelectorAll(".preset-chip[data-unit]").forEach(c=>c.classList.remove("active"));updateDurationPreview()});
+$("durationValue").addEventListener("input",()=>{document.querySelectorAll(".preset-chip[data-unit]").forEach(c=>c.classList.remove("active"));updateDurationPreview()});
 $("batchCount").addEventListener("input",updateDurationPreview);
 
 $("search").addEventListener("input",()=>render(false));
@@ -1533,12 +1765,11 @@ $("loginBtn").addEventListener("click",doLogin);
 $("loginPass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()});
 $("lockBtn").addEventListener("click",()=>{
   localStorage.removeItem(STORAGE_KEY);
-  adminKey="";items=[];selected.clear();
+  adminKey="";items=[];selected.clear();dnsDirty=false;
   $("list").replaceChildren();
   showLockScreen();
 });
 
-/* شروع برنامه */
 updateDurationPreview();
 (function boot(){
   const urlKey=new URLSearchParams(location.search).get("key")||"";
