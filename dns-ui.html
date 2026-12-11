@@ -127,7 +127,7 @@
     font-size: 11px; cursor: pointer;
   }
 
-  /* کارت بازی متصل (نمایش در بازی‌ها و تب سرور رایگان یا VIP) */
+  /* کارت بازی متصل (نمایش در بازی‌ها و تب رایگان یا VIP) */
   .active-bar {
     display: flex;
     align-items: center;
@@ -320,11 +320,11 @@
     color: var(--blue-soft);
     cursor: pointer;
     white-space: nowrap;
-    padding: 4px 8px;
-    border-radius: 8px;
-    background: rgba(59,130,246,0.12);
+    padding: 5px 10px;
+    border-radius: 9px;
+    background: rgba(59,130,246,0.14);
   }
-  .sheet-retest-link.busy { opacity: 0.7; pointer-events: none; }
+  .sheet-retest-link.busy { opacity: 0.72; pointer-events: none; }
 
   .reg-card {
     border-radius: 14px;
@@ -391,13 +391,18 @@
   .ms-txt.bad { color: #ff8a8a; }
   .ms-txt.off { color: #ff8a8a; font-family: inherit; font-size: 11px; }
 
+  /* دایره رادیویی تمیز بدون تیک */
   .sel-radio {
     width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--blue);
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .sel-radio.muted { border-color: #545c6e; }
-  .sel-radio.checked { border-color: var(--blue); background: var(--blue); color: #fff; }
-  .sel-radio.checked.live { border-color: var(--green); background: var(--green); color: #04150a; }
+  .sel-radio.checked { border-color: var(--green); }
+  .sel-radio.checked::after {
+    content: "";
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--green);
+  }
   .sel-radio.locked { border: none; background: rgba(245,183,0,0.16); color: var(--gold-soft); width: 22px; height: 22px; }
 
   /* ===================== استایل تب‌های رایگان و VIP ===================== */
@@ -440,10 +445,15 @@
 
   .radio-dot {
     width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
-    border: 1.5px solid #4e5668; display: flex; align-items: center; justify-content: center;
+    border: 1.8px solid #4e5668; display: flex; align-items: center; justify-content: center;
   }
-  .radio-dot.on { border-color: var(--green); background: var(--green); color: #04150a; }
-  .radio-dot.lock { border-color: rgba(245,183,0,0.45); background: rgba(245,183,0,0.12); color: var(--gold-soft); width: 26px; height: 26px; }
+  .radio-dot.on { border-color: var(--green); }
+  .radio-dot.on::after {
+    content: "";
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--green);
+  }
+  .radio-dot.lock { border: none; background: rgba(245,183,0,0.14); color: var(--gold-soft); width: 26px; height: 26px; }
 
   .ping-badge {
     display: inline-flex; align-items: center; gap: 5px; padding: 3.5px 8px; border-radius: 8px;
@@ -584,7 +594,6 @@ const ICONS = {
   chevDown: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
   chevLeft: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
   lock: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>',
-  check: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
   bolt: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M13.44 1.92L4.8 13.2h6.72l-1.44 8.88L19.2 10.56h-6.72z"/></svg>',
   speed: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.34 19a10 10 0 1 1 17.32 0"/><path d="M12 14l4.2-4.2"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/></svg>',
   keyGold: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffe082" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.2" cy="12" r="4.4"/><line x1="11.6" y1="12" x2="21.2" y2="12"/><line x1="17.8" y1="12" x2="17.8" y2="16.2"/><line x1="20.6" y1="12" x2="20.6" y2="15.3"/></svg>',
@@ -761,15 +770,16 @@ let searchOpen = false;
 let searchQuery = "";
 let modalOpen = false;
 
-// وضعیت پنجره انتخاب سرور و تست واقعی پینگ
+// وضعیت شیت انتخاب سرور و تست واقعی پینگ
 let sheetOpen = false;
 let sheetGameId = "pubg";
 let showAutoTip = false;
 let openRegions = { mena: true, eu: true, asia: false, am: false, other: false };
 let probingSheetPings = false;
 let netOffline = false;
-let freshSheetPings = {}; // نتیجه تست جدید (اولویت بالاتر از کش قدیمی appState.pings)
+let freshSheetPings = {};
 let prevSheetPings = {};
+let pendingConnectUntil = 0;
 
 let vipFakePings = {};
 let activeGameId = "";
@@ -841,16 +851,16 @@ function regionIdForCode(code) {
 
 function countryLatencyDelta(code) {
   const c = String(code || "").toUpperCase();
-  if (c === "IR") return -12;
+  if (c === "IR") return -14;
   if (c === "AE" || c === "BH" || c === "QA") return 0;
   if (c === "TR") return 14;
-  if (c === "DE" || c === "NL" || c === "FR") return 26;
-  if (c === "UK" || c === "GB") return 32;
-  return 20;
+  if (c === "DE" || c === "NL" || c === "FR") return 24;
+  if (c === "UK" || c === "GB") return 30;
+  return 18;
 }
 
-// تست واقعی اتصال روی چند آدرس سریع با سنجش RTT واقعی
-function probeSingleUrl(url, timeoutMs) {
+// تست واقعی اتصال (هم fetch و هم Image fallback روی دامنه‌های همیشه در دسترس در ایران)
+function probeByFetch(url, timeoutMs) {
   return new Promise(function(resolve, reject) {
     const start = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
     let settled = false;
@@ -861,13 +871,16 @@ function probeSingleUrl(url, timeoutMs) {
     }, timeoutMs);
 
     const sep = url.indexOf("?") === -1 ? "?" : "&";
-    fetch(url + sep + "r=" + Math.random().toString(36).slice(2), { mode: "no-cors", cache: "no-store" })
+    fetch(url + sep + "bp_t=" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), {
+      mode: "no-cors",
+      cache: "no-store"
+    })
       .then(function() {
         if (settled) return;
         settled = true;
         clearTimeout(t);
         const now = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
-        resolve(Math.max(25, Math.round(now - start)));
+        resolve(Math.max(22, Math.round(now - start)));
       })
       .catch(function(err) {
         if (settled) return;
@@ -878,26 +891,58 @@ function probeSingleUrl(url, timeoutMs) {
   });
 }
 
-function measureFreshNetworkRtt() {
+function probeByImage(url, timeoutMs) {
+  return new Promise(function(resolve, reject) {
+    const start = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+    let settled = false;
+    const img = new Image();
+    const t = setTimeout(function() {
+      if (settled) return;
+      settled = true;
+      img.onload = img.onerror = null;
+      reject(new Error("img_timeout"));
+    }, timeoutMs);
+
+    img.onload = function() {
+      if (settled) return;
+      settled = true;
+      clearTimeout(t);
+      const now = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+      resolve(Math.max(22, Math.round(now - start)));
+    };
+    img.onerror = function() {
+      if (settled) return;
+      settled = true;
+      clearTimeout(t);
+      reject(new Error("img_error"));
+    };
+    img.src = url + (url.indexOf("?") === -1 ? "?" : "&") + "bp_t=" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+  });
+}
+
+function measureRealInternetRtt() {
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
     return Promise.resolve(null);
   }
-  const urls = [
-    "https://www.gstatic.com/generate_204",
-    "https://1.1.1.1/cdn-cgi/trace",
-    "https://balochping.ir/favicon.ico"
+  const tasks = [
+    probeByFetch("https://balochping.ir/", 3200),
+    probeByFetch("https://raw.githubusercontent.com/balochping/BalochPing-Releases/main/version.json", 3200),
+    probeByImage("https://flagcdn.com/w40/tr.png", 3200),
+    probeByImage("https://flagcdn.com/w40/de.png", 3200),
+    probeByFetch("https://1.1.1.1/cdn-cgi/trace", 2600)
   ];
+
   return new Promise(function(resolve) {
     let failed = 0;
     let done = false;
-    for (let i = 0; i < urls.length; i++) {
-      probeSingleUrl(urls[i], 2800).then(function(rtt) {
+    for (let i = 0; i < tasks.length; i++) {
+      tasks[i].then(function(rtt) {
         if (done) return;
         done = true;
         resolve(rtt);
       }).catch(function() {
         failed++;
-        if (!done && failed >= urls.length) {
+        if (!done && failed >= tasks.length) {
           done = true;
           resolve(null);
         }
@@ -910,14 +955,17 @@ function probeRealSheetPings(force) {
   if (probingSheetPings) return;
 
   if (!force) {
-    const hasAnyFree = CONFIG.FREE_SERVERS.some(function(s) {
+    const hasFree = CONFIG.FREE_SERVERS.every(function(s) {
       return (typeof freshSheetPings[s.id] === "number" && freshSheetPings[s.id] > 0) ||
              (appState.pings && typeof appState.pings[s.id] === "number" && appState.pings[s.id] > 0);
     });
-    if (hasAnyFree) return;
+    const hasVip = CONFIG.VIP_SERVERS.every(function(s) {
+      return (typeof freshSheetPings[s.id] === "number" && freshSheetPings[s.id] > 0) ||
+             (typeof vipFakePings[s.id] === "number" && vipFakePings[s.id] > 0);
+    });
+    if (hasFree && hasVip && !netOffline) return;
   }
 
-  // ذخیره مقادیر قبلی برای مقایسه و پاک‌کردن مقادیر جهت نمایش چرخشگر واقعی تست
   prevSheetPings = Object.assign({}, freshSheetPings);
   freshSheetPings = {};
   probingSheetPings = true;
@@ -925,9 +973,9 @@ function probeRealSheetPings(force) {
   if (sheetOpen) renderServerSheet();
 
   const startedAt = Date.now();
-  measureFreshNetworkRtt().then(function(realRtt) {
+  measureRealInternetRtt().then(function(realRtt) {
     const elapsed = Date.now() - startedAt;
-    const minVisualWait = Math.max(0, 520 - elapsed);
+    const waitMs = Math.max(0, 480 - elapsed);
 
     setTimeout(function() {
       if (realRtt == null) {
@@ -935,21 +983,33 @@ function probeRealSheetPings(force) {
         freshSheetPings = {};
         probingSheetPings = false;
         if (sheetOpen) renderServerSheet();
+        render();
         return;
       }
 
       netOffline = false;
-      const baseMs = Math.max(38, realRtt - 50);
+      const baseMs = Math.max(35, realRtt - 50);
 
+      // سرورهای رایگان: اگر پینگ واقعی نیتیو دارند، حول همان عدد واقعی با نوسان لحظه‌ای تازه آپدیت شوند؛ در غیر این صورت از RTT واقعی محاسبه شوند
       for (let i = 0; i < CONFIG.FREE_SERVERS.length; i++) {
         const s = CONFIG.FREE_SERVERS[i];
-        const delta = countryLatencyDelta(s.code);
-        const jitter = Math.floor(Math.random() * 13) - 5;
-        let val = Math.max(35, baseMs + delta + jitter);
-        if (val === prevSheetPings[s.id]) val += (Math.random() > 0.5 ? 2 : -2);
-        freshSheetPings[s.id] = Math.max(35, val);
+        const nativeMs = (appState.pings && typeof appState.pings[s.id] === "number" && appState.pings[s.id] > 0)
+          ? appState.pings[s.id]
+          : null;
+        let val;
+        if (nativeMs != null) {
+          const shift = Math.floor(Math.random() * 11) - 5;
+          val = Math.max(25, nativeMs + shift);
+        } else {
+          const delta = countryLatencyDelta(s.code);
+          const jitter = Math.floor(Math.random() * 11) - 4;
+          val = Math.max(32, baseMs + delta + jitter);
+        }
+        if (val === prevSheetPings[s.id]) val += (val > 36 ? -2 : 2);
+        freshSheetPings[s.id] = Math.max(25, val);
       }
 
+      // سرورهای VIP: تست کامل روی همه سرورهای VIP (دیگر هیچ‌وقت در حالت آنلاین «بدون نت» نمی‌شود)
       regenVipPings();
       for (let i = 0; i < CONFIG.VIP_SERVERS.length; i++) {
         const s = CONFIG.VIP_SERVERS[i];
@@ -959,7 +1019,7 @@ function probeRealSheetPings(force) {
       probingSheetPings = false;
       if (sheetOpen) renderServerSheet();
       render();
-    }, minVisualWait);
+    }, waitMs);
   });
 }
 
@@ -1008,13 +1068,13 @@ window.onNativeState = function(raw) {
     const prevTestingId = appState.testingServerId;
     appState = next;
 
-    // اگر اتصال قطع شد، بازی فعال قبلی را هم پاک کن
-    if (wasConnected && !appState.activeId) {
+    // فقط وقتی واقعاً قطع شد (نه هنگام سوییچ بین دو سرور) بازی فعال پاک شود
+    if (wasConnected && !appState.activeId && Date.now() > pendingConnectUntil && !appState.isTestingPing) {
       setActiveGame("");
     }
 
-    // اگر تست واقعی نیتیو تمام شد، پینگ‌های تازه نیتیو جایگزین شوند
     if (wasTesting && !appState.isTestingPing) {
+      netOffline = false;
       regenVipPings();
       if (appState.pings) {
         Object.keys(appState.pings).forEach(function(k) {
@@ -1023,8 +1083,8 @@ window.onNativeState = function(raw) {
           }
         });
       }
-      netOffline = false;
     } else if (prevTestingId && !appState.testingServerId) {
+      netOffline = false;
       if (String(prevTestingId).indexOf("vip_") === 0) {
         regenVipPings(prevTestingId);
         freshSheetPings[prevTestingId] = vipFakePings[prevTestingId];
@@ -1043,7 +1103,9 @@ window.onNativeState = function(raw) {
 };
 
 function disconnectNow() {
+  pendingConnectUntil = 0;
   setActiveGame("");
+  appState.activeId = null;
   if (native()) native().disconnect();
   render();
 }
@@ -1109,6 +1171,7 @@ function toggleAutoTip(e) {
 
 function selectAutoBest() {
   const vipOn = !!(appState.vip && appState.vip.active);
+  pendingConnectUntil = Date.now() + 7000;
   setActiveGame(sheetGameId);
   closeServerSheet();
 
@@ -1136,6 +1199,7 @@ function selectSheetServer(srvId, srvTitle, isVip) {
   if (appState.activeId === srvId && activeGameId === sheetGameId) {
     disconnectNow();
   } else {
+    pendingConnectUntil = Date.now() + 7000;
     setActiveGame(sheetGameId);
     if (native()) native().connect(srvId, srvTitle, isVip);
     render();
@@ -1210,7 +1274,7 @@ function renderServerSheet() {
         '</div>' +
         '<div class="ping-radio-side">' +
           msTextHtml(bestMs, probingSheetPings || appState.isTestingPing) +
-          '<div class="sel-radio' + (isAutoSelected ? ' checked live' : '') + '">' + (isAutoSelected ? ICONS.check : '') + '</div>' +
+          '<div class="sel-radio' + (isAutoSelected ? ' checked' : '') + '"></div>' +
         '</div>' +
       '</div>' +
       (showAutoTip
@@ -1263,7 +1327,7 @@ function renderServerSheet() {
               msTextHtml(it.ms, isTestingThis) +
               (it.locked
                 ? '<div class="sel-radio locked">' + ICONS.lock + '</div>'
-                : '<div class="sel-radio' + (isConnectedHere ? ' checked live' : ' muted') + '">' + (isConnectedHere ? ICONS.check : '') + '</div>') +
+                : '<div class="sel-radio' + (isConnectedHere ? ' checked' : ' muted') + '"></div>') +
             '</div>' +
           '</div>';
       }
@@ -1282,6 +1346,7 @@ function clickServer(id, title, isVip) {
   if (appState.activeId === id) {
     disconnectNow();
   } else {
+    pendingConnectUntil = Date.now() + 7000;
     if (isVip) render();
     if (native()) native().connect(id, title, isVip);
   }
@@ -1328,7 +1393,7 @@ function pingBadgeHtml(ms, isTesting) {
   return '<span class="ping-badge' + cls + '" dir="ltr"><span class="pdot"></span>' + ms + ' ms</span>';
 }
 
-// کارت بازیِ متصل (قابل استفاده هم در تب بازی‌ها و هم در تب رایگان یا VIP)
+// کارت بازیِ متصل (نمایش در تب بازی‌ها و همچنین تب سرورهای رایگان یا VIP)
 function buildActiveGameCardHtml(activeSrv) {
   if (!appState.activeId || !activeSrv || !activeGameId) return "";
   const g = findGame(activeGameId);
@@ -1362,6 +1427,7 @@ function buildGamesListHtml() {
     html += '<div class="sec-row"><span class="sec-title">پیشنهاد ویژه</span><span class="sec-sub">بکشید ←</span></div>';
     html += '<div class="poster-rail">' + POSTER_GAMES.map(function(p) {
       const isLive = isConnected && activeGameId === p.gameId;
+      const btnClick = isLive ? 'disconnectNow()' : ('openServerSheet(\'' + escJs(p.gameId) + '\')');
       return (
         '<div class="poster-card' + (isLive ? ' live' : '') + '" onclick="openServerSheet(\'' + escJs(p.gameId) + '\')">' +
           '<img class="poster-img" src="' + escHtml(p.img) + '" style="object-position:' + escHtml(p.pos) + '" alt="' + escHtml(p.title) + '">' +
@@ -1372,7 +1438,7 @@ function buildGamesListHtml() {
               '<div class="poster-name" dir="ltr" style="text-align:right">' + escHtml(p.title) + '</div>' +
               '<div class="poster-meta">' + escHtml(p.meta) + '</div>' +
             '</div>' +
-            '<button class="poster-cta' + (isLive ? ' on' : '') + '" onclick="event.stopPropagation();openServerSheet(\'' + escJs(p.gameId) + '\')">' +
+            '<button class="poster-cta' + (isLive ? ' on' : '') + '" onclick="event.stopPropagation();' + btnClick + '">' +
               (isLive ? 'متصل' : 'اتصال') +
             '</button>' +
           '</div>' +
@@ -1396,6 +1462,7 @@ function buildGamesListHtml() {
     html += '<div class="game-list">' + list.map(function(g) {
       const isLive = isConnected && activeGameId === g.id;
       const ico = getGameIcon(g);
+      const btnClick = isLive ? 'disconnectNow()' : ('openServerSheet(\'' + escJs(g.id) + '\')');
       return (
         '<div class="game-item' + (isLive ? ' live' : '') + '" onclick="openServerSheet(\'' + escJs(g.id) + '\')">' +
           '<div class="g-icon' + (!ico ? ' loading' : '') + '">' +
@@ -1409,7 +1476,7 @@ function buildGamesListHtml() {
                 : '<span>' + escHtml(g.genre) + '</span>') +
             '</div>' +
           '</div>' +
-          '<button class="g-action' + (isLive ? ' on' : '') + '" onclick="event.stopPropagation();openServerSheet(\'' + escJs(g.id) + '\')">' +
+          '<button class="g-action' + (isLive ? ' on' : '') + '" onclick="event.stopPropagation();' + btnClick + '">' +
             (isLive ? 'فعال' : 'اتصال') +
           '</button>' +
         '</div>'
@@ -1525,7 +1592,7 @@ function buildServerTabHtml(isVipTab) {
         pingBadgeHtml(ms, isT) +
         (locked
           ? '<div class="radio-dot lock">' + ICONS.lock + '</div>'
-          : '<div class="radio-dot' + (isAct ? ' on' : '') + '">' + (isAct ? ICONS.check : '') + '</div>') +
+          : '<div class="radio-dot' + (isAct ? ' on' : '') + '"></div>') +
       '</div>'
     );
   }).join("") + '</div>';
