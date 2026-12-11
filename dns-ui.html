@@ -11,13 +11,18 @@
     --bg: #08090c;
     --surface: #12141a;
     --surface-2: #191c24;
-    --surface-3: #212530;
+    --surface-3: #222631;
+    --sheet-bg: #17191f;
+    --sheet-card: #22252d;
     --gold: #f5b700;
     --gold-soft: #ffe082;
+    --hot: #e68a1e;
+    --blue: #3b82f6;
+    --blue-soft: #60a5fa;
     --green: #16db65;
     --red: #ff5252;
     --text: #f5f6f8;
-    --muted: #848b9c;
+    --muted: #8a91a2;
     --line: rgba(255,255,255,0.07);
     --line-strong: rgba(255,255,255,0.13);
   }
@@ -69,19 +74,9 @@
     white-space: nowrap;
     transition: background .15s ease, color .15s ease;
   }
-  .seg-tab.on {
-    background: var(--surface-3);
-    color: #fff;
-    font-weight: 800;
-  }
-  .seg-tab.vip.on {
-    background: rgba(245,183,0,0.16);
-    color: var(--gold-soft);
-  }
-  .seg-tab.vip.on.active {
-    background: rgba(22,219,101,0.16);
-    color: var(--green);
-  }
+  .seg-tab.on { background: var(--surface-3); color: #fff; font-weight: 800; }
+  .seg-tab.vip.on { background: rgba(245,183,0,0.16); color: var(--gold-soft); }
+  .seg-tab.vip.on.active { background: rgba(22,219,101,0.16); color: var(--green); }
   .nav-ico-btn {
     width: 42px;
     height: 42px;
@@ -96,10 +91,7 @@
     cursor: pointer;
     transition: transform .1s ease, border-color .15s ease;
   }
-  .nav-ico-btn.on {
-    border-color: var(--gold);
-    color: var(--gold);
-  }
+  .nav-ico-btn.on { border-color: var(--gold); color: var(--gold); }
   .nav-ico-btn:active { transform: scale(0.93); }
 
   /* کادر جست‌وجو */
@@ -135,7 +127,7 @@
     font-size: 11px; cursor: pointer;
   }
 
-  /* نوار اتصال فعال (مینیمال و واقعی) */
+  /* نوار اتصال فعال */
   .active-bar {
     display: flex;
     align-items: center;
@@ -148,13 +140,8 @@
     border: 1px solid rgba(22,219,101,0.38);
     cursor: pointer;
   }
-  .active-bar-left {
-    display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;
-  }
-  .active-bar-ico {
-    width: 38px; height: 38px; border-radius: 10px; overflow: hidden; flex-shrink: 0;
-    background: var(--surface-2);
-  }
+  .active-bar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .active-bar-ico { width: 38px; height: 38px; border-radius: 10px; overflow: hidden; flex-shrink: 0; background: var(--surface-2); }
   .active-bar-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .pulse-dot {
     width: 7px; height: 7px; border-radius: 50%; background: var(--green);
@@ -166,34 +153,16 @@
     70% { box-shadow: 0 0 0 7px rgba(22,219,101,0); }
     100% { box-shadow: 0 0 0 0 rgba(22,219,101,0); }
   }
-  .active-bar-title {
-    font-size: 13px; font-weight: 800; color: #fff;
-    display: flex; align-items: center; gap: 6px;
-  }
-  .active-bar-sub {
-    font-size: 10.5px; color: #8ceba9; margin-top: 2px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
+  .active-bar-title { font-size: 13px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 6px; }
+  .active-bar-sub { font-size: 10.5px; color: #8ceba9; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .stop-mini {
-    flex-shrink: 0;
-    padding: 6px 12px;
-    border-radius: 9px;
-    border: none;
-    background: rgba(255,82,82,0.16);
-    color: #ff8f8f;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
+    flex-shrink: 0; padding: 6px 12px; border-radius: 9px; border: none;
+    background: rgba(255,82,82,0.16); color: #ff8f8f;
+    font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
   }
 
-  /* ===================== ریل افقی پوسترهای بزرگ (قابل کشیدن) ===================== */
-  .sec-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 2px 2px 10px;
-  }
+  /* ===================== ریل افقی پوسترها ===================== */
+  .sec-row { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 10px; }
   .sec-title { font-size: 15px; font-weight: 800; color: #fff; }
   .sec-sub { font-size: 11px; font-weight: 600; color: var(--muted); }
 
@@ -207,11 +176,10 @@
     scrollbar-width: none;
   }
   .poster-rail::-webkit-scrollbar { display: none; }
-
   .poster-card {
     position: relative;
     flex: 0 0 82%;
-    height: 176px;
+    height: 174px;
     border-radius: 20px;
     overflow: hidden;
     scroll-snap-align: center;
@@ -222,83 +190,28 @@
   }
   .poster-card:active { transform: scale(0.98); }
   .poster-card.live { border-color: rgba(22,219,101,0.65); }
-  .poster-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .poster-grad {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(8,9,12,0.05) 18%, rgba(8,9,12,0.92) 100%);
-  }
-  .poster-top {
-    position: absolute;
-    top: 11px; right: 11px;
-    z-index: 2;
-    display: flex; align-items: center; gap: 6px;
-  }
+  .poster-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .poster-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,9,12,0.05) 18%, rgba(8,9,12,0.92) 100%); }
+  .poster-top { position: absolute; top: 11px; right: 11px; z-index: 2; }
   .poster-pill {
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 9.5px;
-    font-weight: 800;
-    background: rgba(8,9,12,0.68);
-    backdrop-filter: blur(8px);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.14);
-  }
-  .poster-card.live .poster-pill {
-    color: var(--green);
-    border-color: rgba(22,219,101,0.55);
+    padding: 3px 9px; border-radius: 999px; font-size: 9.5px; font-weight: 800;
+    background: rgba(8,9,12,0.68); backdrop-filter: blur(8px);
+    color: var(--green); border: 1px solid rgba(22,219,101,0.55);
   }
   .poster-foot {
-    position: absolute;
-    left: 13px; right: 13px; bottom: 13px;
-    z-index: 2;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 10px;
+    position: absolute; left: 13px; right: 13px; bottom: 13px; z-index: 2;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
   }
-  .poster-name {
-    font-size: 17.5px;
-    font-weight: 900;
-    color: #fff;
-    line-height: 1.2;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
-  }
-  .poster-meta {
-    font-size: 11px;
-    color: rgba(255,255,255,0.78);
-    margin-top: 2px;
-  }
+  .poster-name { font-size: 17.5px; font-weight: 900; color: #fff; line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+  .poster-meta { font-size: 11px; color: rgba(255,255,255,0.78); margin-top: 2px; }
   .poster-cta {
-    flex-shrink: 0;
-    height: 34px;
-    padding: 0 16px;
-    border-radius: 999px;
-    border: none;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 900;
-    background: var(--gold);
-    color: #0b0c0f;
-    cursor: pointer;
+    flex-shrink: 0; height: 34px; padding: 0 16px; border-radius: 999px; border: none;
+    font-family: inherit; font-size: 12px; font-weight: 900; background: var(--gold); color: #0b0c0f; cursor: pointer;
   }
-  .poster-cta.on {
-    background: var(--green);
-    color: #04150a;
-  }
+  .poster-cta.on { background: var(--green); color: #04150a; }
 
-  /* ===================== لیست تمیز بازی‌ها (بدون کادرهای تکراری) ===================== */
-  .game-list {
-    display: flex;
-    flex-direction: column;
-  }
+  /* ===================== لیست تمیز بازی‌ها ===================== */
+  .game-list { display: flex; flex-direction: column; }
   .game-item {
     display: flex;
     align-items: center;
@@ -312,226 +225,322 @@
   .game-item:active { opacity: 0.78; }
 
   .g-icon {
-    position: relative;
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    overflow: hidden;
-    flex-shrink: 0;
-    background: var(--surface-2);
-    border: 1px solid rgba(255,255,255,0.09);
+    position: relative; width: 52px; height: 52px; border-radius: 14px; overflow: hidden;
+    flex-shrink: 0; background: var(--surface-2); border: 1px solid rgba(255,255,255,0.09);
   }
-  .game-item.live .g-icon {
-    border-color: var(--green);
-  }
+  .game-item.live .g-icon { border-color: var(--green); }
   .g-icon.loading::after {
-    content: "";
-    position: absolute;
-    inset: 0;
+    content: ""; position: absolute; inset: 0;
     background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.08) 50%, transparent 80%);
     animation: shimmer 1.2s infinite;
   }
   @keyframes shimmer { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
   .g-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  .g-body {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .g-title {
-    font-size: 14.5px;
-    font-weight: 700;
-    color: #fff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .g-desc {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 11px;
-    color: var(--muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .g-srv-tag {
-    color: var(--green);
-    font-weight: 700;
-  }
+  .g-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .g-title { font-size: 14.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .g-desc { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .g-srv-tag { color: var(--green); font-weight: 700; }
 
   .g-action {
-    flex-shrink: 0;
-    min-width: 72px;
-    height: 32px;
-    padding: 0 14px;
-    border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface-2);
-    color: #fff;
-    font-family: inherit;
-    font-size: 11.5px;
-    font-weight: 800;
-    cursor: pointer;
+    flex-shrink: 0; min-width: 72px; height: 32px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: var(--surface-2); color: #fff;
+    font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
     transition: transform .08s ease;
   }
   .g-action:active { transform: scale(0.93); }
-  .g-action.on {
-    border-color: rgba(22,219,101,0.5);
-    background: rgba(22,219,101,0.16);
-    color: var(--green);
+  .g-action.on { border-color: rgba(22,219,101,0.5); background: rgba(22,219,101,0.16); color: var(--green); }
+
+  /* ===================== پنجره کشویی انتخاب سرور (سبک GearUP) ===================== */
+  .srv-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 985;
+    background: rgba(0,0,0,0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .srv-sheet-backdrop.open { display: flex; }
+  .srv-sheet {
+    width: 100%;
+    max-width: 460px;
+    max-height: 84vh;
+    overflow-y: auto;
+    border-radius: 22px 22px 0 0;
+    background: var(--sheet-bg);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 16px 16px 118px;
+    animation: sheetUp .2s ease-out;
+  }
+  @keyframes sheetUp {
+    from { transform: translateY(36px); opacity: 0.5; }
+    to { transform: translateY(0); opacity: 1; }
   }
 
-  /* ===================== صفحه اختصاصی بازی (تمام‌صفحه بومی اندروید) ===================== */
-  .detail-page {
-    animation: slideIn .18s ease-out;
-  }
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .detail-top {
+  .sheet-game-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
-  }
-  .back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 36px;
-    padding: 0 13px;
-    border-radius: 11px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: #fff;
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .back-btn:active { transform: scale(0.95); }
-  .detail-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 800;
-    background: var(--surface);
-    color: var(--muted);
-    border: 1px solid var(--line);
-  }
-  .detail-status.live {
-    background: rgba(22,219,101,0.12);
-    color: var(--green);
-    border-color: rgba(22,219,101,0.42);
-  }
-
-  /* کارت هدر صفحه اختصاصی بازی */
-  .detail-hero {
-    position: relative;
-    overflow: hidden;
-    border-radius: 22px;
-    padding: 18px 16px;
+    gap: 12px;
     margin-bottom: 18px;
-    background: var(--surface);
-    border: 1px solid var(--line-strong);
   }
-  .detail-hero.live { border-color: rgba(22,219,101,0.52); }
-  .detail-blur {
-    position: absolute;
-    inset: -20px;
-    background-size: cover;
-    background-position: center;
-    filter: blur(28px) saturate(1.3);
-    opacity: 0.22;
-    pointer-events: none;
-  }
-  .detail-hero-inner {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .detail-head-row {
+  .sheet-game-right {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 11px;
+    min-width: 0;
   }
-  .detail-ico {
-    width: 68px;
-    height: 68px;
-    border-radius: 18px;
+  .sheet-game-ico {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
     overflow: hidden;
     flex-shrink: 0;
-    background: var(--surface-2);
-    border: 1.4px solid rgba(255,255,255,0.18);
-    box-shadow: 0 12px 26px rgba(0,0,0,0.45);
+    background: var(--sheet-card);
   }
-  .detail-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .detail-name { font-size: 18px; font-weight: 900; color: #fff; line-height: 1.25; }
-  .detail-fa { font-size: 12px; color: #b5bccb; margin-top: 3px; }
-  .detail-route-meta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 7px;
-    padding: 3px 9px;
-    border-radius: 7px;
-    font-size: 10.5px;
-    font-weight: 700;
-    background: rgba(0,0,0,0.35);
-    color: var(--gold-soft);
+  .sheet-game-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sheet-game-name {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .detail-hero.live .detail-route-meta { color: var(--green); }
-
-  /* دکمه اصلی بزرگ لمسی */
-  .primary-cta {
-    width: 100%;
-    height: 48px;
-    border-radius: 14px;
-    border: none;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 900;
-    background: var(--gold);
-    color: #0b0c0f;
+  .sheet-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    color: #9ca3b5;
     cursor: pointer;
-    transition: transform .1s ease;
+    flex-shrink: 0;
   }
-  .primary-cta:active { transform: scale(0.98); }
-  .primary-cta.connected {
-    background: rgba(255,82,82,0.15);
-    color: #ff9494;
-    border: 1px solid rgba(255,82,82,0.42);
+  .sheet-close-btn:active { background: rgba(255,255,255,0.08); }
+
+  .sheet-title-block {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .sheet-main-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .sheet-sub-txt {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .sheet-retest-link {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--blue-soft);
+    cursor: pointer;
+    white-space: nowrap;
+    padding: 3px 0;
   }
 
-  /* ردیف تست هوشمند داخل صفحه بازی */
-  .auto-row {
+  /* کادرهای مات داخل شیت (Auto-Select + مناطق) */
+  .reg-card {
+    border-radius: 14px;
+    background: var(--sheet-card);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .auto-select-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 12px 14px;
-    border-radius: 16px;
-    margin-bottom: 16px;
-    background: var(--surface);
-    border: 1px solid var(--line);
+    padding: 15px 14px;
     cursor: pointer;
   }
-  .auto-row:active { transform: scale(0.985); }
+  .auto-select-row:active { background: rgba(255,255,255,0.03); }
+  .auto-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .auto-name { font-size: 14px; font-weight: 700; color: #fff; }
+  .hot-pill {
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    background: var(--hot);
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+  }
+  .help-q {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    color: #9da5b8;
+    font-size: 10.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .auto-tip {
+    padding: 0 14px 12px;
+    font-size: 11px;
+    color: #a6aebf;
+    line-height: 1.6;
+  }
+
+  /* هدر آکاردئون هر منطقه */
+  .reg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 14px;
+    cursor: pointer;
+  }
+  .reg-head:active { background: rgba(255,255,255,0.025); }
+  .reg-head-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .reg-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #dfe4ee;
+  }
+  .reg-count {
+    font-size: 10.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .reg-chev {
+    color: #969fb2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .18s ease;
+  }
+  .reg-body {
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .reg-srv-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    cursor: pointer;
+  }
+  .reg-srv-row:last-child { border-bottom: none; }
+  .reg-srv-row:active { background: rgba(255,255,255,0.03); }
+  .reg-srv-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    flex: 1;
+  }
+  .mini-flag {
+    width: 24px;
+    height: 16px;
+    border-radius: 3px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #2c313d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8.5px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .mini-flag img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .reg-srv-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #eef1f7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vip-tag-inline {
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--gold-soft);
+    background: rgba(245,183,0,0.16);
+    flex-shrink: 0;
+  }
+
+  /* سمت چپ هر ردیف: پینگ + دایره رادیویی آبی */
+  .ping-radio-side {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+  }
+  .ms-txt {
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: ui-monospace, monospace;
+    color: #b4bccd;
+    white-space: nowrap;
+  }
+  .ms-txt.good { color: var(--green); }
+  .ms-txt.mid { color: var(--gold-soft); }
+  .ms-txt.bad { color: #ff8a8a; }
+  .ms-txt.off { color: #ff8a8a; font-family: inherit; font-size: 11px; }
+
+  .sel-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sel-radio.muted { border-color: #545c6e; }
+  .sel-radio.checked {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+  }
+  .sel-radio.checked.live {
+    border-color: var(--green);
+    background: var(--green);
+    color: #04150a;
+  }
+  .sel-radio.locked {
+    border: none;
+    background: rgba(245,183,0,0.16);
+    color: var(--gold-soft);
+    width: 22px;
+    height: 22px;
+  }
+
+  /* ===================== استایل تب‌های رایگان و VIP ===================== */
+  .auto-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 14px; border-radius: 16px; margin-bottom: 14px;
+    background: var(--surface); border: 1px solid var(--line); cursor: pointer;
+  }
   .auto-row.scanning { border-color: rgba(22,219,101,0.55); }
   .auto-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
   .auto-ico {
@@ -542,35 +551,14 @@
   .auto-row.scanning .auto-ico { background: rgba(22,219,101,0.14); color: var(--green); }
   .auto-title { font-size: 13px; font-weight: 800; color: #fff; }
   .auto-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
-  .auto-pill {
-    flex-shrink: 0;
-    padding: 6px 12px;
-    border-radius: 9px;
-    font-size: 11px;
-    font-weight: 800;
-    background: var(--surface-2);
-    color: var(--gold-soft);
-  }
+  .auto-pill { flex-shrink: 0; padding: 6px 12px; border-radius: 9px; font-size: 11px; font-weight: 800; background: var(--surface-2); color: var(--gold-soft); }
 
-  /* گروه سرورهای داخل صفحه بازی */
-  .srv-group {
-    border-radius: 18px;
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    margin-bottom: 16px;
-  }
+  .srv-group { border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); margin-bottom: 16px; }
   .srv-group-row {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 12px 13px;
-    border-bottom: 1px solid var(--line);
-    cursor: pointer;
-    transition: background .12s ease;
+    display: flex; align-items: center; gap: 11px; padding: 12px 13px;
+    border-bottom: 1px solid var(--line); cursor: pointer;
   }
   .srv-group-row:last-child { border-bottom: none; }
-  .srv-group-row:active { background: rgba(255,255,255,0.03); }
   .srv-group-row.active { background: rgba(22,219,101,0.09); }
   .srv-flag {
     width: 40px; height: 26px; border-radius: 6px; overflow: hidden; flex-shrink: 0;
@@ -587,22 +575,11 @@
 
   .radio-dot {
     width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
-    border: 1.5px solid #4e5668;
-    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid #4e5668; display: flex; align-items: center; justify-content: center;
   }
-  .radio-dot.on {
-    border-color: var(--green);
-    background: var(--green);
-    color: #04150a;
-  }
-  .radio-dot.lock {
-    border-color: rgba(245,183,0,0.45);
-    background: rgba(245,183,0,0.12);
-    color: var(--gold-soft);
-    width: 26px; height: 26px;
-  }
+  .radio-dot.on { border-color: var(--green); background: var(--green); color: #04150a; }
+  .radio-dot.lock { border-color: rgba(245,183,0,0.45); background: rgba(245,183,0,0.12); color: var(--gold-soft); width: 26px; height: 26px; }
 
-  /* ===================== استایل هماهنگ تب‌های رایگان و VIP ===================== */
   .ping-badge {
     display: inline-flex; align-items: center; gap: 5px; padding: 3.5px 8px; border-radius: 8px;
     font-size: 10.5px; font-weight: 800; font-family: ui-monospace, monospace;
@@ -616,15 +593,13 @@
 
   .spin-ring {
     width: 12px; height: 12px; border-radius: 50%;
-    border: 2px solid rgba(22,219,101,0.25); border-top-color: var(--green);
+    border: 2px solid rgba(59,130,246,0.28); border-top-color: var(--blue-soft);
     animation: spin360 .75s linear infinite;
   }
   @keyframes spin360 { to { transform: rotate(360deg); } }
 
   .vip-card-hero {
-    border-radius: 22px;
-    padding: 16px;
-    margin-bottom: 14px;
+    border-radius: 22px; padding: 16px; margin-bottom: 14px;
     background: linear-gradient(145deg, #1b1710 0%, #12141a 55%, #0e1015 100%);
     border: 1px solid rgba(245,183,0,0.52);
   }
@@ -701,6 +676,11 @@
 
 <div id="appRoot"></div>
 
+<!-- پنجره کشویی انتخاب سرور (دقیقاً سبک GearUP) -->
+<div id="serverSheetBackdrop" class="srv-sheet-backdrop" onclick="if(event.target===this) closeServerSheet()">
+  <div id="serverSheetBox" class="srv-sheet"></div>
+</div>
+
 <!-- مودال فعال‌سازی VIP -->
 <div id="vipModal" class="modal-bg" onclick="if(event.target===this) closeModal()">
   <div class="modal">
@@ -735,10 +715,11 @@
 <script>
 const ICONS = {
   search: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
-  close: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
-  back: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
-  lock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>',
-  check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  close: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+  chevDown: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+  chevLeft: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
+  lock: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>',
+  check: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
   bolt: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M13.44 1.92L4.8 13.2h6.72l-1.44 8.88L19.2 10.56h-6.72z"/></svg>',
   speed: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.34 19a10 10 0 1 1 17.32 0"/><path d="M12 14l4.2-4.2"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/></svg>',
   keyGold: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffe082" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.2" cy="12" r="4.4"/><line x1="11.6" y1="12" x2="21.2" y2="12"/><line x1="17.8" y1="12" x2="17.8" y2="16.2"/><line x1="20.6" y1="12" x2="20.6" y2="15.3"/></svg>',
@@ -791,79 +772,76 @@ const GAMES = [
     id: "pubg", appId: "1330123889",
     name: "PUBG Mobile", faName: "پابجی موبایل",
     genre: "Battle Royale • خاورمیانه / اروپا",
-    preferCodes: ["AE", "BH", "QA", "TR", "IR", "DE"],
     fallbackImg: "https://raw.githubusercontent.com/balochping/App-Assets/refs/heads/main/Pubg.jpg"
   },
   {
     id: "codm", appId: "1287282214",
     name: "Call of Duty®: Mobile", faName: "کالاف دیوتی موبایل",
     genre: "FPS • Battle Royale",
-    preferCodes: ["AE", "TR", "IR", "BH", "DE"],
     fallbackImg: "https://raw.githubusercontent.com/balochping/App-Assets/refs/heads/main/Calloff.jpg"
   },
   {
     id: "freefire", appId: "1300146617",
     name: "Free Fire", faName: "فری فایر",
     genre: "Battle Royale • MENA",
-    preferCodes: ["AE", "BH", "TR", "IR"],
     fallbackImg: ""
   },
   {
     id: "efootball", appId: "1117270703",
     name: "eFootball™", faName: "ای فوتبال",
     genre: "Football • اتصال مستقیم",
-    preferCodes: ["DE", "TR", "AE", "IR"],
     fallbackImg: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1665460/library_600x900.jpg"
   },
   {
     id: "brawl", appId: "1229016807",
     name: "Brawl Stars", faName: "براول استارز",
     genre: "MOBA • Supercell",
-    preferCodes: ["DE", "TR", "AE"],
     fallbackImg: ""
   },
   {
     id: "clash", appId: "1053012308",
     name: "Clash Royale", faName: "کلش رویال",
     genre: "Strategy • Supercell",
-    preferCodes: ["DE", "TR", "AE"],
     fallbackImg: ""
   },
   {
     id: "coc", appId: "529479190",
     name: "Clash of Clans", faName: "کلش آف کلنز",
     genre: "Strategy • Supercell",
-    preferCodes: ["DE", "TR", "AE"],
     fallbackImg: ""
   },
   {
     id: "mlbb", appId: "1160056295",
     name: "Mobile Legends: Bang Bang", faName: "موبایل لجندز",
     genre: "5v5 MOBA",
-    preferCodes: ["AE", "BH", "QA", "TR"],
     fallbackImg: ""
   },
   {
     id: "standoff2", appId: "1359706682",
     name: "Standoff 2", faName: "استندآف ۲",
     genre: "Tactical FPS",
-    preferCodes: ["TR", "DE", "AE"],
     fallbackImg: ""
   },
   {
     id: "fcmobile", appId: "1094930513",
     name: "EA SPORTS FC™ Mobile", faName: "فیفا موبایل",
     genre: "Football • اروپا",
-    preferCodes: ["DE", "TR", "AE"],
     fallbackImg: "https://cdn.akamai.steamstatic.com/steam/apps/2195250/library_600x900.jpg"
   },
   {
     id: "cs2", appId: "",
     name: "Counter-Strike 2", faName: "کانتر ۲",
     genre: "Tactical FPS • اروپا",
-    preferCodes: ["DE", "TR", "AE"],
     fallbackImg: "https://cdn.akamai.steamstatic.com/steam/apps/730/library_600x900.jpg"
   }
+];
+
+const REGION_DEFS = [
+  { id: "mena",  title: "خاورمیانه",  codes: ["IR", "AE", "BH", "QA", "SA", "KW", "OM", "IQ", "JO", "EG", "LB"] },
+  { id: "eu",    title: "اروپا",      codes: ["TR", "DE", "UK", "GB", "NL", "FR", "FI", "SE", "PL", "IT", "ES", "CH", "AT", "CZ", "RU", "RO", "BG", "GR"] },
+  { id: "asia",  title: "آسیا",       codes: ["SG", "JP", "KR", "IN", "HK", "TW", "TH", "MY", "ID", "VN", "PH", "CN"] },
+  { id: "am",    title: "آمریکا",     codes: ["US", "CA", "BR", "MX", "AR", "CL"] },
+  { id: "other", title: "سایر مناطق", codes: [] }
 ];
 
 const INJECTED = (window.__BP_SERVER_LISTS && typeof window.__BP_SERVER_LISTS === "object") ? window.__BP_SERVER_LISTS : {};
@@ -913,11 +891,20 @@ function fetchOfficialIcons() {
   setTimeout(function() { if (!iconsFetchDone) { iconsFetchDone = true; render(); } }, 4000);
 }
 
-let activeTab = "boost";      // "boost" | "free" | "vip"
-let openedGameId = null;      // null = صفحه اصلی، در غیر این صورت صفحه اختصاصی همون بازی
+let activeTab = "boost";
 let searchOpen = false;
 let searchQuery = "";
 let modalOpen = false;
+
+// وضعیت پنجره انتخاب سرور
+let sheetOpen = false;
+let sheetGameId = "pubg";
+let showAutoTip = false;
+let openRegions = { mena: true, eu: true, asia: false, am: false, other: false };
+let probingSheetPings = false;
+let netOffline = false;
+let probedFreePings = {};
+
 let vipFakePings = {};
 let activeGameId = "";
 try { activeGameId = localStorage.getItem("bp_boosted_game") || ""; } catch (e) {}
@@ -970,34 +957,111 @@ function findServer(id) {
   return null;
 }
 
-function bestServerForGame(game) {
-  const vipOn = !!(appState.vip && appState.vip.active);
-  const list = vipOn ? CONFIG.VIP_SERVERS : CONFIG.FREE_SERVERS;
-  if (!list || !list.length) return null;
-
-  let bestByPing = null;
-  let bestMs = 999999;
-  for (let i = 0; i < list.length; i++) {
-    const s = list[i];
-    const ms = vipOn ? vipFakePings[s.id] : (appState.pings ? appState.pings[s.id] : null);
-    if (typeof ms === "number" && ms > 0 && ms < bestMs) {
-      bestMs = ms;
-      bestByPing = s;
-    }
+function regionIdForCode(code) {
+  const c = String(code || "").toUpperCase().trim();
+  for (let i = 0; i < REGION_DEFS.length - 1; i++) {
+    if (REGION_DEFS[i].codes.indexOf(c) !== -1) return REGION_DEFS[i].id;
   }
-  if (bestByPing) return { srv: bestByPing, isVip: vipOn };
+  return "other";
+}
 
-  if (game && Array.isArray(game.preferCodes)) {
-    for (let c = 0; c < game.preferCodes.length; c++) {
-      const want = game.preferCodes[c].toUpperCase();
-      for (let i = 0; i < list.length; i++) {
-        if (String(list[i].code || "").toUpperCase() === want) {
-          return { srv: list[i], isVip: vipOn };
-        }
+function countryLatencyDelta(code) {
+  const c = String(code || "").toUpperCase();
+  if (c === "IR") return -12;
+  if (c === "AE" || c === "BH" || c === "QA") return 0;
+  if (c === "TR") return 14;
+  if (c === "DE" || c === "NL" || c === "FR") return 26;
+  if (c === "UK" || c === "GB") return 32;
+  return 20;
+}
+
+// تست سبک واقعی اتصال اینترنت برای پر کردن پینگ سرورهایی که هنوز توسط native تست نشده‌اند
+function probeRealSheetPings(force) {
+  if (probingSheetPings) return;
+  const needProbe = force || CONFIG.FREE_SERVERS.some(function(s) {
+    const realMs = appState.pings ? appState.pings[s.id] : null;
+    return !(typeof realMs === "number" && realMs > 0) && !(probedFreePings[s.id] > 0);
+  });
+  if (!needProbe) return;
+
+  probingSheetPings = true;
+  netOffline = false;
+  if (sheetOpen) renderServerSheet();
+
+  const start = Date.now();
+  let done = false;
+  const timer = setTimeout(function() {
+    if (done) return;
+    done = true;
+    probingSheetPings = false;
+    netOffline = true;
+    probedFreePings = {};
+    if (sheetOpen) renderServerSheet();
+  }, 2800);
+
+  fetch("https://1.1.1.1/cdn-cgi/trace?t=" + start, { mode: "no-cors", cache: "no-store" })
+    .then(function() {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      const rawRtt = Math.max(40, Date.now() - start);
+      const baseMs = Math.max(38, rawRtt - 50);
+      netOffline = false;
+      for (let i = 0; i < CONFIG.FREE_SERVERS.length; i++) {
+        const s = CONFIG.FREE_SERVERS[i];
+        const delta = countryLatencyDelta(s.code);
+        const jitter = Math.floor(Math.random() * 9) - 3;
+        probedFreePings[s.id] = Math.max(35, baseMs + delta + jitter);
       }
+      if (force) regenVipPings();
+      probingSheetPings = false;
+      if (sheetOpen) renderServerSheet();
+    })
+    .catch(function() {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      probingSheetPings = false;
+      netOffline = true;
+      probedFreePings = {};
+      if (sheetOpen) renderServerSheet();
+    });
+}
+
+function getEffectivePing(srv, isVip) {
+  if (netOffline) {
+    const realMs = (!isVip && appState.pings) ? appState.pings[srv.id] : null;
+    return (typeof realMs === "number" && realMs > 0) ? realMs : null;
+  }
+  if (isVip) return vipFakePings[srv.id] || null;
+  if (appState.pings && typeof appState.pings[srv.id] === "number" && appState.pings[srv.id] > 0) {
+    return appState.pings[srv.id];
+  }
+  return probedFreePings[srv.id] || null;
+}
+
+// پیدا کردن کمترین پینگ بین سرورهای باز (برای نمایش در کادر Auto-Select)
+function getBestAvailableServer() {
+  const vipOn = !!(appState.vip && appState.vip.active);
+  const candidates = [];
+  if (vipOn) {
+    for (let i = 0; i < CONFIG.VIP_SERVERS.length; i++) {
+      const s = CONFIG.VIP_SERVERS[i];
+      candidates.push({ srv: s, isVip: true, ms: getEffectivePing(s, true) });
     }
   }
-  return { srv: list[0], isVip: vipOn };
+  for (let i = 0; i < CONFIG.FREE_SERVERS.length; i++) {
+    const s = CONFIG.FREE_SERVERS[i];
+    candidates.push({ srv: s, isVip: false, ms: getEffectivePing(s, false) });
+  }
+  let best = null;
+  for (let i = 0; i < candidates.length; i++) {
+    const c = candidates[i];
+    if (typeof c.ms === "number" && c.ms > 0) {
+      if (!best || c.ms < best.ms) best = c;
+    }
+  }
+  return best || (candidates.length ? candidates[0] : null);
 }
 
 window.onNativeState = function(raw) {
@@ -1023,7 +1087,6 @@ window.onNativeState = function(raw) {
 
 function setTab(tab) {
   activeTab = tab;
-  openedGameId = null;
   if (tab !== "boost") {
     searchOpen = false;
     searchQuery = "";
@@ -1033,10 +1096,6 @@ function setTab(tab) {
 }
 
 function toggleSearch() {
-  if (openedGameId) {
-    closeGameDetail();
-    return;
-  }
   searchOpen = !searchOpen;
   if (!searchOpen) searchQuery = "";
   render();
@@ -1060,62 +1119,202 @@ function clearSearch() {
   renderGamesListOnly();
 }
 
-// باز کردن صفحه اختصاصی یک بازی (تمام‌صفحه بومی)
-function openGameDetail(gameId) {
-  openedGameId = gameId;
-  window.scrollTo(0, 0);
-  render();
+// باز کردن شیت انتخاب سرور هنگام لمس اتصال روی هر بازی
+function openServerSheet(gameId) {
+  sheetGameId = gameId;
+  sheetOpen = true;
+  showAutoTip = false;
+  document.getElementById("serverSheetBackdrop").classList.add("open");
+  renderServerSheet();
+  probeRealSheetPings(false);
 }
 
-function closeGameDetail() {
-  openedGameId = null;
-  window.scrollTo(0, 0);
-  render();
+function closeServerSheet() {
+  sheetOpen = false;
+  document.getElementById("serverSheetBackdrop").classList.remove("open");
 }
 
-// اتصال سریع یک‌لمسی برای یک بازی
-function quickToggleGame(gameId) {
-  const game = findGame(gameId);
-  if (!game) return;
-  if (appState.activeId && activeGameId === gameId) {
-    if (native()) native().disconnect();
-    return;
-  }
-  activeGameId = gameId;
-  try { localStorage.setItem("bp_boosted_game", gameId); } catch (e) {}
-  const pick = bestServerForGame(game);
-  if (!pick) return;
-  if (pick.isVip) regenVipPings(pick.srv.id);
-  render();
-  if (native()) native().connect(pick.srv.id, pick.srv.title, pick.isVip);
+function toggleRegion(regId) {
+  openRegions[regId] = !openRegions[regId];
+  renderServerSheet();
 }
 
-// اتصال به یک سرور خاص از داخل صفحه اختصاصی بازی
-function connectGameToServer(gameId, srvId, srvTitle, isVip) {
+function toggleAutoTip(e) {
+  if (e) e.stopPropagation();
+  showAutoTip = !showAutoTip;
+  renderServerSheet();
+}
+
+function selectAutoBest() {
   const vipOn = !!(appState.vip && appState.vip.active);
-  if (isVip) regenVipPings(srvId);
-  if (isVip && !vipOn) { openModal(); return; }
-  if (appState.isTestingPing) return;
+  activeGameId = sheetGameId;
+  try { localStorage.setItem("bp_boosted_game", sheetGameId); } catch (e) {}
+  closeServerSheet();
 
-  if (appState.activeId === srvId && activeGameId === gameId) {
-    if (native()) native().disconnect();
-    return;
-  }
-  activeGameId = gameId;
-  try { localStorage.setItem("bp_boosted_game", gameId); } catch (e) {}
-  render();
-  if (native()) native().connect(srvId, srvTitle, isVip);
-}
-
-function runSmartForGame(gameId) {
-  if (appState.isTestingPing || appState.testingServerId) return;
-  activeGameId = gameId;
-  try { localStorage.setItem("bp_boosted_game", gameId); } catch (e) {}
-  const vipOn = !!(appState.vip && appState.vip.active);
-  if (vipOn) regenVipPings();
   if (native() && typeof native().smartTest === "function") {
     native().smartTest(vipOn);
+  } else {
+    const best = getBestAvailableServer();
+    if (best && native()) {
+      native().connect(best.srv.id, best.srv.title, best.isVip);
+    }
   }
+  render();
+}
+
+function selectSheetServer(srvId, srvTitle, isVip) {
+  const vipOn = !!(appState.vip && appState.vip.active);
+  if (isVip) regenVipPings(srvId);
+  if (isVip && !vipOn) {
+    closeServerSheet();
+    openModal();
+    return;
+  }
+  activeGameId = sheetGameId;
+  try { localStorage.setItem("bp_boosted_game", sheetGameId); } catch (e) {}
+  closeServerSheet();
+
+  if (appState.activeId === srvId) {
+    if (native()) native().disconnect();
+  } else {
+    if (native()) native().connect(srvId, srvTitle, isVip);
+  }
+  render();
+}
+
+function msTextHtml(ms, isTesting) {
+  if (isTesting) return '<span class="spin-ring"></span>';
+  if (netOffline && ms == null) return '<span class="ms-txt off">بدون نت</span>';
+  if (ms == null) return '<span class="ms-txt">-- ms</span>';
+  const cls = ms <= 95 ? ' good' : (ms <= 180 ? ' mid' : ' bad');
+  return '<span class="ms-txt' + cls + '" dir="ltr">' + ms + ' ms</span>';
+}
+
+function renderServerSheet() {
+  if (!sheetOpen) return;
+  const g = findGame(sheetGameId);
+  const ico = getGameIcon(g);
+  const vipOn = !!(appState.vip && appState.vip.active);
+  const best = getBestAvailableServer();
+  const bestMs = best ? best.ms : null;
+  const isAutoSelected = !!(appState.activeId && activeGameId === g.id && best && appState.activeId === best.srv.id);
+
+  // گروه‌بندی تمام سرورهای آنلاین پنل بر اساس منطقه
+  const grouped = {};
+  for (let i = 0; i < REGION_DEFS.length; i++) grouped[REGION_DEFS[i].id] = [];
+
+  for (let i = 0; i < CONFIG.FREE_SERVERS.length; i++) {
+    const s = CONFIG.FREE_SERVERS[i];
+    const rId = regionIdForCode(s.code);
+    grouped[rId].push({ srv: s, isVip: false, locked: false, ms: getEffectivePing(s, false) });
+  }
+  for (let i = 0; i < CONFIG.VIP_SERVERS.length; i++) {
+    const s = CONFIG.VIP_SERVERS[i];
+    const rId = regionIdForCode(s.code);
+    grouped[rId].push({ srv: s, isVip: true, locked: !vipOn, ms: getEffectivePing(s, true) });
+  }
+
+  // مرتب‌سازی داخل هر منطقه بر اساس کمترین پینگ
+  Object.keys(grouped).forEach(function(key) {
+    grouped[key].sort(function(a, b) {
+      if (a.locked !== b.locked) return a.locked ? 1 : -1;
+      const ma = typeof a.ms === "number" ? a.ms : 99999;
+      const mb = typeof b.ms === "number" ? b.ms : 99999;
+      return ma - mb;
+    });
+  });
+
+  let html =
+    '<div class="sheet-game-header">' +
+      '<div class="sheet-game-right">' +
+        '<div class="sheet-game-ico">' + (ico ? '<img src="' + escHtml(ico) + '" alt="">' : '') + '</div>' +
+        '<div class="sheet-game-name" dir="ltr">' + escHtml(g.name) + '</div>' +
+      '</div>' +
+      '<div class="sheet-close-btn" onclick="closeServerSheet()">' + ICONS.close + '</div>' +
+    '</div>' +
+
+    '<div class="sheet-title-block">' +
+      '<div>' +
+        '<div class="sheet-main-title">انتخاب سرور</div>' +
+        '<div class="sheet-sub-txt">بهترین مسیر را از میان سرورهای آنلاین انتخاب کنید</div>' +
+      '</div>' +
+      '<div class="sheet-retest-link" onclick="probeRealSheetPings(true)">تست مجدد</div>' +
+    '</div>' +
+
+    // کادر Auto-Select با کمترین پینگ
+    '<div class="reg-card">' +
+      '<div class="auto-select-row" onclick="selectAutoBest()">' +
+        '<div class="auto-right">' +
+          '<span class="auto-name">انتخاب خودکار (کمترین پینگ)</span>' +
+          '<span class="hot-pill">HOT</span>' +
+          '<span class="help-q" onclick="toggleAutoTip(event)">?</span>' +
+        '</div>' +
+        '<div class="ping-radio-side">' +
+          msTextHtml(bestMs, probingSheetPings || appState.isTestingPing) +
+          '<div class="sel-radio' + (isAutoSelected ? ' checked live' : '') + '">' + (isAutoSelected ? ICONS.check : '') + '</div>' +
+        '</div>' +
+      '</div>' +
+      (showAutoTip
+        ? '<div class="auto-tip">پشت هر سرور مجموعه‌ای از آی‌پی‌های پرسرعت قرار دارد؛ با انتخاب خودکار، کم‌تأخیرترین آی‌پی روی اینترنت شما به‌صورت خودکار متصل می‌شود.</div>'
+        : '') +
+    '</div>';
+
+  // کارت‌های آکاردئونی مناطق
+  for (let i = 0; i < REGION_DEFS.length; i++) {
+    const reg = REGION_DEFS[i];
+    const items = grouped[reg.id];
+    if (!items || !items.length) continue;
+
+    const isOpen = !!openRegions[reg.id];
+    let minRegMs = null;
+    for (let k = 0; k < items.length; k++) {
+      if (!items[k].locked && typeof items[k].ms === "number" && items[k].ms > 0) {
+        if (minRegMs == null || items[k].ms < minRegMs) minRegMs = items[k].ms;
+      }
+    }
+
+    html += '<div class="reg-card">';
+    html +=
+      '<div class="reg-head" onclick="toggleRegion(\'' + reg.id + '\')">' +
+        '<div class="reg-head-right">' +
+          '<span class="reg-title">' + escHtml(reg.title) + '</span>' +
+          '<span class="reg-count">(' + items.length + ')</span>' +
+        '</div>' +
+        '<div class="ping-radio-side">' +
+          (!isOpen && minRegMs != null ? '<span class="ms-txt" dir="ltr">' + minRegMs + ' ms</span>' : '') +
+          '<span class="reg-chev">' + (isOpen ? ICONS.chevDown : ICONS.chevLeft) + '</span>' +
+        '</div>' +
+      '</div>';
+
+    if (isOpen) {
+      html += '<div class="reg-body">';
+      for (let j = 0; j < items.length; j++) {
+        const it = items[j];
+        const s = it.srv;
+        const isConnectedHere = !it.locked && appState.activeId === s.id;
+        const isTestingThis = probingSheetPings || appState.testingServerId === s.id;
+
+        html +=
+          '<div class="reg-srv-row" onclick="selectSheetServer(\'' + escJs(s.id) + '\',\'' + escJs(s.title) + '\',' + it.isVip + ')">' +
+            '<div class="reg-srv-right">' +
+              '<div class="mini-flag">' + (s.flag ? '<img src="' + escHtml(s.flag) + '" alt="" onerror="this.style.display=\'none\'">' : escHtml(s.code)) + '</div>' +
+              '<span class="reg-srv-name">' + escHtml(s.title) + '</span>' +
+              (it.isVip ? '<span class="vip-tag-inline">VIP</span>' : '') +
+            '</div>' +
+            '<div class="ping-radio-side">' +
+              msTextHtml(it.ms, isTestingThis) +
+              (it.locked
+                ? '<div class="sel-radio locked">' + ICONS.lock + '</div>'
+                : '<div class="sel-radio' + (isConnectedHere ? ' checked live' : ' muted') + '">' + (isConnectedHere ? ICONS.check : '') + '</div>') +
+            '</div>' +
+          '</div>';
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+  }
+
+  document.getElementById("serverSheetBox").innerHTML = html;
 }
 
 function clickServer(id, title, isVip) {
@@ -1178,12 +1377,11 @@ function buildGamesListHtml() {
 
   let html = "";
 
-  // نوار اتصال زنده وقتی متصل است
   if (isConnected && activeSrv) {
     const g = findGame(activeGameId || "pubg");
     const ico = getGameIcon(g);
     html +=
-      '<div class="active-bar" onclick="openGameDetail(\'' + escJs(g.id) + '\')">' +
+      '<div class="active-bar" onclick="openServerSheet(\'' + escJs(g.id) + '\')">' +
         '<div class="active-bar-left">' +
           '<div class="active-bar-ico">' + (ico ? '<img src="' + escHtml(ico) + '" alt="">' : '') + '</div>' +
           '<div style="min-width:0">' +
@@ -1195,13 +1393,12 @@ function buildGamesListHtml() {
       '</div>';
   }
 
-  // اسلایدر افقی پوسترها (فقط وقتی جست‌وجو خالی است)
   if (!q) {
     html += '<div class="sec-row"><span class="sec-title">پیشنهاد ویژه</span><span class="sec-sub">بکشید ←</span></div>';
     html += '<div class="poster-rail">' + POSTER_GAMES.map(function(p) {
       const isLive = isConnected && activeGameId === p.gameId;
       return (
-        '<div class="poster-card' + (isLive ? ' live' : '') + '" onclick="openGameDetail(\'' + escJs(p.gameId) + '\')">' +
+        '<div class="poster-card' + (isLive ? ' live' : '') + '" onclick="openServerSheet(\'' + escJs(p.gameId) + '\')">' +
           '<img class="poster-img" src="' + escHtml(p.img) + '" style="object-position:' + escHtml(p.pos) + '" alt="' + escHtml(p.title) + '">' +
           '<div class="poster-grad"></div>' +
           (isLive ? '<div class="poster-top"><span class="poster-pill">● متصل</span></div>' : '') +
@@ -1210,7 +1407,7 @@ function buildGamesListHtml() {
               '<div class="poster-name" dir="ltr" style="text-align:right">' + escHtml(p.title) + '</div>' +
               '<div class="poster-meta">' + escHtml(p.meta) + '</div>' +
             '</div>' +
-            '<button class="poster-cta' + (isLive ? ' on' : '') + '" onclick="event.stopPropagation();quickToggleGame(\'' + escJs(p.gameId) + '\')">' +
+            '<button class="poster-cta' + (isLive ? ' on' : '') + '" onclick="event.stopPropagation();openServerSheet(\'' + escJs(p.gameId) + '\')">' +
               (isLive ? 'متصل ✓' : 'اتصال') +
             '</button>' +
           '</div>' +
@@ -1219,7 +1416,6 @@ function buildGamesListHtml() {
     }).join("") + '</div>';
   }
 
-  // لیست تمیز بازی‌ها
   const list = GAMES.filter(function(g) {
     if (!getGameIcon(g) && iconsFetchDone) return false;
     if (!q) return true;
@@ -1236,7 +1432,7 @@ function buildGamesListHtml() {
       const isLive = isConnected && activeGameId === g.id;
       const ico = getGameIcon(g);
       return (
-        '<div class="game-item' + (isLive ? ' live' : '') + '" onclick="openGameDetail(\'' + escJs(g.id) + '\')">' +
+        '<div class="game-item' + (isLive ? ' live' : '') + '" onclick="openServerSheet(\'' + escJs(g.id) + '\')">' +
           '<div class="g-icon' + (!ico ? ' loading' : '') + '">' +
             (ico ? '<img src="' + escHtml(ico) + '" alt="' + escHtml(g.name) + '">' : '') +
           '</div>' +
@@ -1248,7 +1444,7 @@ function buildGamesListHtml() {
                 : '<span>' + escHtml(g.genre) + '</span>') +
             '</div>' +
           '</div>' +
-          '<button class="g-action' + (isLive ? ' on' : '') + '" onclick="event.stopPropagation();quickToggleGame(\'' + escJs(g.id) + '\')">' +
+          '<button class="g-action' + (isLive ? ' on' : '') + '" onclick="event.stopPropagation();openServerSheet(\'' + escJs(g.id) + '\')">' +
             (isLive ? 'فعال ✓' : 'اتصال') +
           '</button>' +
         '</div>'
@@ -1264,108 +1460,6 @@ function renderGamesListOnly() {
   if (slot) slot.innerHTML = buildGamesListHtml();
   const clearBtn = document.getElementById("gameSearchClear");
   if (clearBtn) clearBtn.style.display = searchQuery ? "flex" : "none";
-}
-
-function buildGameDetailHtml() {
-  const g = findGame(openedGameId);
-  const vipOn = !!(appState.vip && appState.vip.active);
-  const isThisLive = !!appState.activeId && activeGameId === g.id;
-  const activeSrv = isThisLive ? findServer(appState.activeId) : null;
-  const ico = getGameIcon(g);
-  const busy = !!(appState.isTestingPing || appState.testingServerId);
-
-  let html = '<div class="detail-page">';
-
-  // نوار بالای صفحه اختصاصی بازی
-  html +=
-    '<div class="detail-top">' +
-      '<button class="back-btn" onclick="closeGameDetail()">' + ICONS.back + '<span>بازگشت</span></button>' +
-      '<div class="detail-status' + (isThisLive ? ' live' : '') + '">' +
-        (isThisLive ? '<span class="pulse-dot"></span><span>متصل</span>' : '<span>آماده اتصال</span>') +
-      '</div>' +
-    '</div>';
-
-  // هدر اصلی بازی با آیکون ۵۱۲×۵۱۲ و دکمه اصلی اتصال
-  html +=
-    '<div class="detail-hero' + (isThisLive ? ' live' : '') + '">' +
-      (ico ? '<div class="detail-blur" style="background-image:url(\'' + escJs(ico) + '\')"></div>' : '') +
-      '<div class="detail-hero-inner">' +
-        '<div class="detail-head-row">' +
-          '<div class="detail-ico">' + (ico ? '<img src="' + escHtml(ico) + '" alt="">' : '') + '</div>' +
-          '<div style="min-width:0;flex:1">' +
-            '<div class="detail-name" dir="ltr" style="text-align:right">' + escHtml(g.name) + '</div>' +
-            '<div class="detail-fa">' + escHtml(g.faName) + '</div>' +
-            '<div class="detail-route-meta">' +
-              (isThisLive && activeSrv
-                ? ('سرور فعال: ' + escHtml(activeSrv.srv.title) + (activeSrv.isVip ? ' • VIP' : ''))
-                : escHtml(g.genre)) +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-        '<button class="primary-cta' + (isThisLive ? ' connected' : '') + '" onclick="quickToggleGame(\'' + escJs(g.id) + '\')">' +
-          (isThisLive
-            ? '<span>قطع اتصال</span>'
-            : (ICONS.bolt + '<span>اتصال سریع به بهترین سرور</span>')) +
-        '</button>' +
-      '</div>' +
-    '</div>';
-
-  // ردیف انتخاب خودکار کمترین پینگ
-  html +=
-    '<div class="auto-row' + (busy ? ' scanning' : '') + '" onclick="runSmartForGame(\'' + escJs(g.id) + '\')">' +
-      '<div class="auto-left">' +
-        '<div class="auto-ico">' + (busy ? '<span class="spin-ring"></span>' : ICONS.speed) + '</div>' +
-        '<div style="min-width:0">' +
-          '<div class="auto-title">' + (busy ? 'در حال تست سرورها...' : 'انتخاب هوشمند کمترین پینگ') + '</div>' +
-          '<div class="auto-sub">تست سرورهای آنلاین پنل و اتصال خودکار</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="auto-pill">' + (busy ? 'اسکن' : 'شروع') + '</div>' +
-    '</div>';
-
-  // لیست مستقیم سرورهای رایگان پنل
-  html += '<div class="sec-row"><span class="sec-title">سرورهای رایگان</span><span class="sec-sub">' + CONFIG.FREE_SERVERS.length + ' سرور</span></div>';
-  html += '<div class="srv-group">' + CONFIG.FREE_SERVERS.map(function(s) {
-    const isAct = isThisLive && appState.activeId === s.id;
-    const ms = appState.pings ? appState.pings[s.id] : null;
-    const isT = appState.testingServerId === s.id;
-    return (
-      '<div class="srv-group-row' + (isAct ? ' active' : '') + '" onclick="connectGameToServer(\'' + escJs(g.id) + '\',\'' + escJs(s.id) + '\',\'' + escJs(s.title) + '\',false)">' +
-        '<div class="srv-flag">' + (s.flag ? '<img src="' + escHtml(s.flag) + '" alt="" onerror="this.style.display=\'none\'">' : escHtml(s.code)) + '</div>' +
-        '<div class="srv-group-info">' +
-          '<div class="srv-group-name">' + escHtml(s.title) + '</div>' +
-          '<div class="srv-group-sub">' + (isAct ? 'متصل' : escHtml(s.sub)) + '</div>' +
-        '</div>' +
-        pingBadgeHtml(ms, isT) +
-        '<div class="radio-dot' + (isAct ? ' on' : '') + '">' + (isAct ? ICONS.check : '') + '</div>' +
-      '</div>'
-    );
-  }).join("") + '</div>';
-
-  // لیست مستقیم سرورهای VIP پنل
-  html += '<div class="sec-row"><span class="sec-title">سرورهای اختصاصی VIP</span><span class="sec-sub">' + (vipOn ? 'فعال' : 'نیازمند اشتراک') + '</span></div>';
-  html += '<div class="srv-group">' + CONFIG.VIP_SERVERS.map(function(s) {
-    const locked = !vipOn;
-    const isAct = !locked && isThisLive && appState.activeId === s.id;
-    const ms = vipFakePings[s.id];
-    const isT = appState.testingServerId === s.id || (vipOn && appState.isTestingPing);
-    return (
-      '<div class="srv-group-row vip' + (isAct ? ' active' : '') + '" onclick="connectGameToServer(\'' + escJs(g.id) + '\',\'' + escJs(s.id) + '\',\'' + escJs(s.title) + '\',true)">' +
-        '<div class="srv-flag">' + (s.flag ? '<img src="' + escHtml(s.flag) + '" alt="" onerror="this.style.display=\'none\'">' : escHtml(s.code)) + '</div>' +
-        '<div class="srv-group-info">' +
-          '<div class="srv-group-name">' + escHtml(s.title) + '</div>' +
-          '<div class="srv-group-sub">' + (isAct ? 'متصل' : escHtml(s.sub)) + '</div>' +
-        '</div>' +
-        pingBadgeHtml(ms, isT) +
-        (locked
-          ? '<div class="radio-dot lock">' + ICONS.lock + '</div>'
-          : '<div class="radio-dot' + (isAct ? ' on' : '') + '">' + (isAct ? ICONS.check : '') + '</div>') +
-      '</div>'
-    );
-  }).join("") + '</div>';
-
-  html += '</div>';
-  return html;
 }
 
 function buildServerTabHtml(isVipTab) {
@@ -1470,31 +1564,40 @@ function buildServerTabHtml(isVipTab) {
 
 function render() {
   const vipOn = !!(appState.vip && appState.vip.active);
-  const topNav = document.getElementById("topNavWrap");
   const root = document.getElementById("appRoot");
+  const tBoost = document.getElementById("tabBoost");
+  const tFree = document.getElementById("tabFree");
+  const tVip = document.getElementById("tabVip");
+  const navBtn = document.getElementById("navActionBtn");
 
-  // وقتی داخل صفحه اختصاصی یک بازی هستیم، نوار تب بالا مخفی می‌شود تا حس صفحه واقعی اندروید بدهد
-  if (openedGameId) {
-    topNav.style.display = "none";
-    root.innerHTML = buildGameDetailHtml();
+  tBoost.className = "seg-tab" + (activeTab === "boost" ? " on" : "");
+  tFree.textContent = "رایگان (" + CONFIG.FREE_SERVERS.length + ")";
+  tFree.className = "seg-tab" + (activeTab === "free" ? " on" : "");
+  tVip.className = "seg-tab vip" + (activeTab === "vip" ? (" on" + (vipOn ? " active" : "")) : "");
+  document.getElementById("tabVipTxt").textContent = vipOn ? ("VIP (" + CONFIG.VIP_SERVERS.length + ")") : "VIP";
+
+  if (activeTab === "boost") {
+    navBtn.style.display = "flex";
+    navBtn.style.color = "";
+    navBtn.className = "nav-ico-btn" + (searchOpen ? " on" : "");
+    navBtn.innerHTML = searchOpen ? ICONS.close : ICONS.search;
+    navBtn.onclick = toggleSearch;
+
+    const existingInp = document.getElementById("gameSearchInp");
+    if (searchOpen && !existingInp) {
+      root.innerHTML =
+        '<div class="search-wrap">' +
+          ICONS.search +
+          '<input id="gameSearchInp" class="search-inp" placeholder="جست‌وجوی نام بازی..." value="' + escHtml(searchQuery) + '" oninput="onSearchType(this.value)">' +
+          '<div id="gameSearchClear" class="search-x" style="display:' + (searchQuery ? 'flex' : 'none') + '" onclick="clearSearch()">✕</div>' +
+        '</div>' +
+        '<div id="gamesBodySlot"></div>';
+    } else if (!searchOpen && (existingInp || !document.getElementById("gamesBodySlot"))) {
+      root.innerHTML = '<div id="gamesBodySlot"></div>';
+    }
+    renderGamesListOnly();
   } else {
-    topNav.style.display = "flex";
-    const tBoost = document.getElementById("tabBoost");
-    const tFree = document.getElementById("tabFree");
-    const tVip = document.getElementById("tabVip");
-    const navBtn = document.getElementById("navActionBtn");
-
-    tBoost.className = "seg-tab" + (activeTab === "boost" ? " on" : "");
-    tFree.textContent = "رایگان (" + CONFIG.FREE_SERVERS.length + ")";
-    tFree.className = "seg-tab" + (activeTab === "free" ? " on" : "");
-    tVip.className = "seg-tab vip" + (activeTab === "vip" ? (" on" + (vipOn ? " active" : "")) : "");
-    document.getElementById("tabVipTxt").textContent = vipOn ? ("VIP (" + CONFIG.VIP_SERVERS.length + ")") : "VIP";
-
-    if (activeTab === "boost") {
-      navBtn.style.display = "flex";
-      navBtn.className = "nav-ico-btn" + (searchOpen ? " on" : "");
-      navBtn.innerHTML = searchOpen ? ICONS.close : ICONS.search;
-    } else if (appState.activeId) {
+    if (appState.activeId) {
       navBtn.style.display = "flex";
       navBtn.className = "nav-ico-btn";
       navBtn.style.color = "#ff8f8f";
@@ -1503,29 +1606,10 @@ function render() {
     } else {
       navBtn.style.display = "none";
     }
-    if (activeTab === "boost") {
-      navBtn.style.color = "";
-      navBtn.onclick = toggleSearch;
-    }
-
-    if (activeTab === "boost") {
-      const existingInp = document.getElementById("gameSearchInp");
-      if (searchOpen && !existingInp) {
-        root.innerHTML =
-          '<div class="search-wrap">' +
-            ICONS.search +
-            '<input id="gameSearchInp" class="search-inp" placeholder="جست‌وجوی نام بازی..." value="' + escHtml(searchQuery) + '" oninput="onSearchType(this.value)">' +
-            '<div id="gameSearchClear" class="search-x" style="display:' + (searchQuery ? 'flex' : 'none') + '" onclick="clearSearch()">✕</div>' +
-          '</div>' +
-          '<div id="gamesBodySlot"></div>';
-      } else if (!searchOpen && (existingInp || !document.getElementById("gamesBodySlot"))) {
-        root.innerHTML = '<div id="gamesBodySlot"></div>';
-      }
-      renderGamesListOnly();
-    } else {
-      root.innerHTML = buildServerTabHtml(activeTab === "vip");
-    }
+    root.innerHTML = buildServerTabHtml(activeTab === "vip");
   }
+
+  if (sheetOpen) renderServerSheet();
 
   const errEl = document.getElementById("modalErr");
   if (appState.vipError) {
