@@ -42,333 +42,358 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* ===================== ویجت کپسول دوتایی + کارت پشته‌ای گیمینگ ===================== */
-  .gw-wrap {
-    margin: 2px 0 14px;
-    position: relative;
+  /* ===================== ویجت تایم‌لاین دقیقاً سبک ویدیو ===================== */
+  .el-wrap {
+    margin: 4px 0 16px;
   }
-  .gw-bar {
+
+  /* حالت بسته: دو کپسول مشکی با نور لبه بالایی + دکمه وسط */
+  .el-closed {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: center;
+    gap: 7px;
+    animation: elFadeIn .26s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .gw-cap {
+  .el-pill {
     flex: 1;
     min-width: 0;
     height: 44px;
-    padding: 0 11px;
+    padding: 0 14px;
     border-radius: 999px;
-    background: linear-gradient(180deg, #13161e 0%, #090b0f 100%);
-    border: 1px solid rgba(255,255,255,0.11);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.07);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    transition: transform .12s ease, border-color .22s ease;
-  }
-  .gw-cap:active { transform: scale(0.96); }
-  .gw-cap.live { border-color: rgba(22,219,101,0.38); }
-  .gw-cap-ico {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
+    background: #050608;
+    border: 1px solid rgba(255,255,255,0.10);
+    position: relative;
     overflow: hidden;
-    flex-shrink: 0;
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.14);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold);
-    font-size: 9px;
-    font-weight: 900;
-  }
-  .gw-cap-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .gw-cap-txt {
-    min-width: 0;
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.65);
+    transition: transform .12s ease, border-color .22s ease;
   }
-  .gw-cap-lbl {
+  .el-pill::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 18%;
+    right: 18%;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(245,183,0,0.52) 0%, transparent 72%);
+    pointer-events: none;
+  }
+  .el-pill.live::before {
+    background: radial-gradient(ellipse, rgba(22,219,101,0.55) 0%, transparent 72%);
+  }
+  .el-pill:active { transform: scale(0.96); }
+  .el-pill-lbl {
     font-size: 9px;
-    color: var(--muted);
+    font-weight: 600;
+    color: #7c8396;
     line-height: 1.1;
   }
-  .gw-cap-val {
-    font-size: 11.5px;
+  .el-pill-val {
+    font-size: 12px;
     font-weight: 800;
-    color: #fff;
+    color: #f3f5fa;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    line-height: 1.3;
+    line-height: 1.35;
   }
 
-  /* دکمه گرد مرکزی GO! / پینگ زنده */
-  .gw-go {
+  .el-go {
     flex-shrink: 0;
-    min-width: 56px;
+    min-width: 58px;
     height: 44px;
-    padding: 0 13px;
+    padding: 0 14px;
     border-radius: 999px;
-    border: 1px solid rgba(245,183,0,0.65);
-    background: radial-gradient(circle at 50% 20%, #ffd54f 0%, #f5b700 65%, #c98e00 100%);
-    color: #0b0c0f;
+    border: 1px solid rgba(255,224,130,0.45);
+    background: radial-gradient(circle at 50% 15%, #ffe082 0%, #f5b700 58%, #9c6e00 100%);
+    color: #090a0d;
     font-family: ui-monospace, "Vazirmatn", sans-serif;
     font-size: 13px;
     font-weight: 900;
-    letter-spacing: 0.4px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
-    box-shadow: 0 0 22px rgba(245,183,0,0.34), inset 0 1px 0 rgba(255,255,255,0.55);
-    transition: transform .15s cubic-bezier(0.22,1.2,0.36,1), background .25s ease, box-shadow .25s ease, border-color .25s ease;
+    box-shadow: 0 6px 20px rgba(245,183,0,0.32), inset 0 1px 1px rgba(255,255,255,0.55);
+    transition: transform .14s cubic-bezier(0.22,1.2,0.36,1);
   }
-  .gw-go:active { transform: scale(0.92); }
-  .gw-go.scanning {
-    background: linear-gradient(180deg, #1b170b 0%, #0d0b05 100%);
-    color: var(--gold-soft);
-    border-color: rgba(245,183,0,0.6);
-    box-shadow: 0 0 20px rgba(245,183,0,0.22);
-  }
-  .gw-go.live {
-    background: linear-gradient(180deg, #0d2416 0%, #07140c 100%);
-    color: var(--green);
-    border-color: rgba(22,219,101,0.58);
-    box-shadow: 0 0 22px rgba(22,219,101,0.24), inset 0 1px 0 rgba(22,219,101,0.25);
+  .el-go:active { transform: scale(0.92); }
+  .el-go.live {
+    background: radial-gradient(circle at 50% 15%, #4ef08e 0%, #16db65 55%, #0a6e32 100%);
+    border-color: rgba(110,245,164,0.55);
+    color: #031509;
+    box-shadow: 0 6px 22px rgba(22,219,101,0.35), inset 0 1px 1px rgba(255,255,255,0.45);
     font-size: 12px;
   }
-  .gw-go-dot {
-    width: 6.5px;
-    height: 6.5px;
-    border-radius: 50%;
-    background: var(--green);
-    animation: livePulse 1.5s infinite;
-  }
 
-  /* کانتینر کارت‌های پشته‌ای (Stacked Cards) */
-  .gw-stack-shell {
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    margin-top: 0;
-    transition: max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, margin-top 0.32s ease;
-  }
-  .gw-stack-shell.open {
-    max-height: 280px;
-    opacity: 1;
-    margin-top: 10px;
-  }
-  .gw-stack {
-    position: relative;
-    height: 214px;
-    padding-top: 18px;
-  }
-  .gw-card {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 18px;
-    height: 192px;
-    border-radius: 24px;
-    padding: 15px 16px 14px;
-    background: linear-gradient(180deg, #12151d 0%, #080a0e 100%);
-    border: 1px solid rgba(255,255,255,0.11);
-    box-shadow: 0 16px 36px rgba(0,0,0,0.68);
-    overflow: hidden;
+  /* حالت باز: کپسول‌های کوچیک شناور بالا و پایین + کارت اصلی وسط */
+  .el-open {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    transition:
-      transform 0.46s cubic-bezier(0.22, 1.12, 0.36, 1),
-      opacity 0.34s ease,
-      border-color 0.28s ease,
-      filter 0.34s ease;
+    align-items: center;
+    gap: 7px;
+    animation: elCardMorph .34s cubic-bezier(0.22, 1.06, 0.36, 1);
   }
-  /* نورپردازی لطیف بالای کارت (الهام از ویدیو) */
-  .gw-card::before {
-    content: "";
-    position: absolute;
-    top: -34px;
-    left: 16%;
-    right: 16%;
-    height: 64px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(245,183,0,0.34) 0%, transparent 72%);
-    pointer-events: none;
-    transition: background 0.3s ease;
+  @keyframes elCardMorph {
+    from { opacity: 0; transform: scale(0.93) translateY(-6px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
   }
-  .gw-card.live-glow::before {
-    background: radial-gradient(circle, rgba(22,219,101,0.34) 0%, transparent 72%);
-  }
-  .gw-card.pos-0 {
-    z-index: 3;
-    transform: translateY(0) scale(1);
-    opacity: 1;
-    border-color: rgba(245,183,0,0.34);
-  }
-  .gw-card.live-glow.pos-0 {
-    border-color: rgba(22,219,101,0.42);
-  }
-  .gw-card.pos-1 {
-    z-index: 2;
-    transform: translateY(-10px) scale(0.955);
-    opacity: 0.68;
-    cursor: pointer;
-  }
-  .gw-card.pos-2 {
-    z-index: 1;
-    transform: translateY(-19px) scale(0.91);
-    opacity: 0.38;
-    cursor: pointer;
+  @keyframes elFadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
   }
 
-  .gw-c-head {
+  /* کپسول‌های کوچیک شناور (مثل Walking / Driving / Flight توی ویدیو) */
+  .el-mini {
+    height: 30px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: #060709;
+    border: 1px solid rgba(255,255,255,0.09);
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.55);
+    transition: transform .12s ease, opacity .2s ease;
+  }
+  .el-mini::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 22%;
+    right: 22%;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(245,183,0,0.35) 0%, transparent 72%);
+    pointer-events: none;
+  }
+  .el-mini.live::before {
+    background: radial-gradient(ellipse, rgba(22,219,101,0.38) 0%, transparent 72%);
+  }
+  .el-mini:active { transform: scale(0.96); }
+  .el-mini.w-near { width: 76%; }
+  .el-mini.w-far { width: 58%; opacity: 0.78; }
+  .el-mini-r {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #d6dbe6;
+    white-space: nowrap;
+  }
+  .el-mini-l {
+    font-size: 10px;
+    font-weight: 700;
+    font-family: ui-monospace, "Vazirmatn", sans-serif;
+    color: #8b92a5;
+    white-space: nowrap;
+  }
+
+  /* کارت اصلی مشکی خالص با هاله نور از لبه بالا */
+  .el-card {
+    width: 100%;
+    border-radius: 26px;
+    padding: 15px 16px 15px;
+    background: #050608;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 20px 44px rgba(0,0,0,0.78), inset 0 1px 0 rgba(255,255,255,0.14);
+    position: relative;
+    overflow: hidden;
+  }
+  .el-card::before {
+    content: "";
+    position: absolute;
+    top: -42px;
+    left: 14%;
+    right: 14%;
+    height: 92px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(245,183,0,0.44) 0%, rgba(245,183,0,0.10) 45%, transparent 75%);
+    pointer-events: none;
+    transition: background .35s ease;
+  }
+  .el-card.live::before {
+    background: radial-gradient(ellipse, rgba(22,219,101,0.46) 0%, rgba(22,219,101,0.10) 45%, transparent 75%);
+  }
+
+  /* هدر سه‌تایی کارت: عنوان + دایره درصد وسط + دکمه مرحله بعد */
+  .el-head {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
     gap: 8px;
     position: relative;
     z-index: 1;
+    margin-bottom: 12px;
   }
-  .gw-c-step {
-    display: inline-flex;
+  .el-stage {
+    display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--gold-soft);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #d8dde9;
+    white-space: nowrap;
   }
-  .gw-card.live-glow .gw-c-step { color: var(--green); }
-  .gw-c-close {
-    width: 26px;
-    height: 26px;
+  .el-pct {
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.07);
-    color: #a6aebf;
+    border: 1.5px solid rgba(255,224,130,0.52);
+    background: rgba(245,183,0,0.10);
+    color: #fff;
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 800;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
+    box-shadow: 0 0 14px rgba(245,183,0,0.28);
   }
-  .gw-c-title {
-    font-size: 14.5px;
+  .el-card.live .el-pct {
+    border-color: rgba(110,245,164,0.62);
+    background: rgba(22,219,101,0.14);
+    box-shadow: 0 0 16px rgba(22,219,101,0.34);
+  }
+  .el-next-wrap {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .el-next-btn {
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.06);
+    color: #eef1f7;
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .el-next-btn:active { transform: scale(0.94); }
+
+  /* ردیف عددهای درشت (مثل 2 miles / ~40 minutes در ویدیو) */
+  .el-stats {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 14px;
+  }
+  .el-stat-lbl {
+    font-size: 9.5px;
+    color: #7c8396;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .el-stat-val {
+    font-size: 20px;
     font-weight: 900;
     color: #fff;
-    margin-top: 2px;
-  }
-  .gw-c-sub {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 2px;
+    line-height: 1.1;
+    letter-spacing: -0.3px;
   }
 
-  /* نوار پیشرفت درخشان کارت ۱ */
-  .gw-prog-track {
+  /* ویژوال کارت ۱: نوار پیشرفت افقی با گوی نورانی */
+  .el-bar-track {
+    position: relative;
     width: 100%;
-    height: 7px;
+    height: 10px;
     border-radius: 999px;
     background: rgba(255,255,255,0.08);
-    overflow: hidden;
-    margin: 12px 0 6px;
+    margin: 4px 0 10px;
   }
-  .gw-prog-fill {
+  .el-bar-fill {
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #f5b700, #ffe082);
-    box-shadow: 0 0 12px rgba(245,183,0,0.65);
-    transition: width 0.4s ease;
+    background: linear-gradient(90deg, rgba(245,183,0,0.35), #f5b700);
+    position: relative;
+    transition: width .45s ease;
   }
-  .gw-prog-fill.done {
-    background: linear-gradient(90deg, #16db65, #6ef5a4);
-    box-shadow: 0 0 12px rgba(22,219,101,0.65);
+  .el-card.live .el-bar-fill {
+    background: linear-gradient(90deg, rgba(22,219,101,0.35), #16db65);
+  }
+  .el-bar-orb {
+    position: absolute;
+    left: -7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 14px 3px rgba(245,183,0,0.85);
+  }
+  .el-card.live .el-bar-orb {
+    box-shadow: 0 0 14px 3px rgba(22,219,101,0.85);
   }
 
-  /* قوس مسیر اتصال (الهام از کارت هواپیمای ویدیو) */
-  .gw-arc-box {
-    position: relative;
-    padding: 4px 2px 0;
-  }
-  .gw-arc-svg {
-    width: 100%;
-    height: 54px;
-    display: block;
-    overflow: visible;
-  }
-  .gw-arc-labels {
+  /* ویژوال کارت ۲: جاده سه‌بعدی با پیکان نورانی وسط */
+  .el-road-box {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11px;
-    font-weight: 800;
-    color: #e6ebf5;
-    margin-top: -2px;
+    gap: 10px;
+    margin: 2px 0 4px;
   }
-  .gw-arc-ping {
-    font-family: ui-monospace, monospace;
-    font-size: 13px;
-    font-weight: 900;
-    color: var(--green);
+  .el-road-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 10.5px;
+    color: #8e96a8;
+    min-width: 0;
+  }
+  .el-road-meta strong { color: #eef1f7; font-weight: 800; }
+  .el-road-svg {
+    width: 108px;
+    height: 62px;
+    flex-shrink: 0;
   }
 
-  /* دکمه‌ها و نقاط سوییچ پایین کارت */
-  .gw-c-foot {
+  /* ویژوال کارت ۳: قوس نقطه‌چین با گوی درخشان (مثل کارت Flight) */
+  .el-arc-svg {
+    width: 100%;
+    height: 62px;
+    display: block;
+    overflow: visible;
+    margin: 2px 0 0;
+  }
+  .el-bottom-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    position: relative;
-    z-index: 1;
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: #8b92a5;
   }
-  .gw-step-dots {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    direction: ltr;
-  }
-  .gw-sdot {
-    width: 6px;
-    height: 6px;
+  .el-bottom-row strong { color: #e8ecf5; font-weight: 800; }
+  .el-action-link {
+    padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(255,255,255,0.22);
-    cursor: pointer;
-    transition: width 0.25s ease, background 0.25s ease;
-  }
-  .gw-sdot.on {
-    width: 18px;
-    background: var(--gold);
-  }
-  .gw-card.live-glow .gw-sdot.on {
-    background: var(--green);
-  }
-  .gw-foot-btns {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .gw-fbtn {
-    height: 30px;
-    padding: 0 12px;
-    border-radius: 999px;
-    border: none;
-    font-family: inherit;
-    font-size: 11px;
+    background: rgba(255,82,82,0.16);
+    color: #ff8f8f;
+    font-size: 10.5px;
     font-weight: 800;
     cursor: pointer;
-  }
-  .gw-fbtn:active { transform: scale(0.95); }
-  .gw-fbtn-soft { background: rgba(255,255,255,0.09); color: #e6ebf5; }
-  .gw-fbtn-red { background: rgba(255,82,82,0.16); color: #ff8f8f; }
-  .gw-fbtn-gold { background: var(--gold); color: #0b0c0f; }
-
-  .gw-big-spark {
-    width: 100%;
-    height: 44px;
-    display: block;
+    border: none;
+    font-family: inherit;
   }
 
   /* ===================== نوار تب‌های شیشه‌ای بالای صفحه ===================== */
@@ -467,12 +492,6 @@
     background: rgba(255,255,255,0.08); color: #cbd5e1;
     display: flex; align-items: center; justify-content: center;
     font-size: 11px; cursor: pointer;
-  }
-
-  @keyframes livePulse {
-    0% { box-shadow: 0 0 0 0 rgba(22,219,101,0.7); }
-    70% { box-shadow: 0 0 0 7px rgba(22,219,101,0); }
-    100% { box-shadow: 0 0 0 0 rgba(22,219,101,0); }
   }
 
   /* ===================== اسلایدر خودکار پوسترها ===================== */
@@ -790,8 +809,8 @@
 </head>
 <body>
 
-<!-- ویجت کپسول دوتایی + کارت پشته‌ای گیمینگ -->
-<div id="gamingWidget" class="gw-wrap"></div>
+<!-- ویجت تایم‌لاین سبک ویدیو -->
+<div id="elWidget" class="el-wrap"></div>
 
 <!-- نوار تب‌های شیشه‌ای -->
 <div id="topNavWrap" class="top-nav">
@@ -854,13 +873,13 @@ const ICONS = {
   chevDown: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
   chevLeft: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
   lock: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>',
-  bolt: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.44 1.92L4.8 13.2h6.72l-1.44 8.88L19.2 10.56h-6.72z"/></svg>',
-  speed: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.34 19a10 10 0 1 1 17.32 0"/><path d="M12 14l4.2-4.2"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/></svg>',
+  bolt: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13.44 1.92L4.8 13.2h6.72l-1.44 8.88L19.2 10.56h-6.72z"/></svg>',
+  speed: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.34 19a10 10 0 1 1 17.32 0"/><path d="M12 14l4.2-4.2"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/></svg>',
   keyGold: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffe082" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.2" cy="12" r="4.4"/><line x1="11.6" y1="12" x2="21.2" y2="12"/><line x1="17.8" y1="12" x2="17.8" y2="16.2"/><line x1="20.6" y1="12" x2="20.6" y2="15.3"/></svg>',
   crown: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#ffe082"><path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/><rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/></svg>',
   refresh: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
-  globe: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
-  gamepad: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/></svg>'
+  route: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>',
+  globe: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
 };
 
 const DEFAULT_FREE = [
@@ -959,126 +978,43 @@ let searchOpen = false;
 let searchQuery = "";
 let modalOpen = false;
 
-// ===================== وضعیت ویجت کپسول + کارت پشته‌ای =====================
-let gwOpen = false;
-let gwStep = 2; // 0: اسکن پینگ، 1: نمودار زنده، 2: قوس مسیر سرور
-let gwStepTimers = [];
-let sparkSamples = [];
-let sparkTimer = null;
+// ===================== وضعیت ویجت تایم‌لاین (دقیقاً سبک ویدیو) =====================
+let elExpanded = false;
+let elStep = 0; // 0: اسکن پینگ، 1: مسیریابی هوشمند، 2: مسیر مستقیم
+let elTimers = [];
 
-function clearGwTimers() {
-  for (let i = 0; i < gwStepTimers.length; i++) clearTimeout(gwStepTimers[i]);
-  gwStepTimers = [];
+function clearElTimers() {
+  for (let i = 0; i < elTimers.length; i++) clearTimeout(elTimers[i]);
+  elTimers = [];
 }
 
-function seedSpark(baseMs) {
-  const b = Math.max(18, baseMs || 45);
-  sparkSamples = [];
-  for (let i = 0; i < 12; i++) {
-    sparkSamples.push(Math.max(16, b + Math.floor(Math.random() * 7) - 3));
-  }
+function setElStep(idx) {
+  clearElTimers();
+  elStep = ((idx % 3) + 3) % 3;
+  renderElWidget();
 }
 
-function ensureSparkLoop() {
+function closeElWidget() {
+  clearElTimers();
+  elExpanded = false;
+  renderElWidget();
+}
+
+function onElGoTap() {
   const activeSrv = findServer(appState.activeId);
   if (activeSrv) {
-    const base = getEffectivePing(activeSrv.srv, activeSrv.isVip) || 46;
-    if (!sparkSamples.length) seedSpark(base);
-    if (!sparkTimer) {
-      sparkTimer = setInterval(function() {
-        const srv = findServer(appState.activeId);
-        if (!srv) return;
-        const b = getEffectivePing(srv.srv, srv.isVip) || 46;
-        const last = sparkSamples.length ? sparkSamples[sparkSamples.length - 1] : b;
-        const nextVal = Math.max(16, Math.round((last * 0.55) + (b * 0.45) + (Math.floor(Math.random() * 7) - 3)));
-        sparkSamples.push(nextVal);
-        if (sparkSamples.length > 14) sparkSamples.shift();
-        renderGamingWidget();
-      }, 2200);
-    }
-  } else {
-    sparkSamples = [];
-    if (sparkTimer) {
-      clearInterval(sparkTimer);
-      sparkTimer = null;
-    }
-  }
-}
-
-// نمودار خطی نرم (منحنی Bezier)
-function buildSmoothSparkSvg(samples, color, fillId) {
-  const arr = samples && samples.length >= 2 ? samples : [44, 42, 46, 41, 43, 40, 42];
-  const w = 280, h = 44;
-  const min = Math.min.apply(null, arr) - 6;
-  const max = Math.max.apply(null, arr) + 6;
-  const span = Math.max(10, max - min);
-  const stepX = w / (arr.length - 1);
-
-  const pts = arr.map(function(v, i) {
-    return {
-      x: i * stepX,
-      y: h - 4 - ((v - min) / span) * (h - 10)
-    };
-  });
-
-  let d = "M " + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i];
-    const p1 = pts[i + 1];
-    const cx = ((p0.x + p1.x) / 2).toFixed(1);
-    d += " C " + cx + " " + p0.y.toFixed(1) + ", " + cx + " " + p1.y.toFixed(1) + ", " + p1.x.toFixed(1) + " " + p1.y.toFixed(1);
-  }
-  const areaD = d + " L " + w + " " + h + " L 0 " + h + " Z";
-  return (
-    '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" class="gw-big-spark">' +
-      '<defs>' +
-        '<linearGradient id="' + fillId + '" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0%" stop-color="' + color + '" stop-opacity="0.32"/>' +
-          '<stop offset="100%" stop-color="' + color + '" stop-opacity="0"/>' +
-        '</linearGradient>' +
-      '</defs>' +
-      '<path d="' + areaD + '" fill="url(#' + fillId + ')"/>' +
-      '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.2" stroke-linecap="round"/>' +
-    '</svg>'
-  );
-}
-
-function setGwStep(stepIdx) {
-  gwStep = ((stepIdx % 3) + 3) % 3;
-  renderGamingWidget();
-}
-
-function closeGwStack() {
-  clearGwTimers();
-  gwOpen = false;
-  renderGamingWidget();
-}
-
-function onGwGoClick() {
-  const activeSrv = findServer(appState.activeId);
-  if (activeSrv) {
-    gwOpen = !gwOpen;
-    if (gwOpen) gwStep = 2;
-    renderGamingWidget();
+    elExpanded = true;
+    elStep = 2;
+    renderElWidget();
     return;
   }
-  if (appState.isTestingPing || appState.testingServerId) {
-    gwOpen = true;
-    renderGamingWidget();
-    return;
-  }
-  // شروع انیمیشن ۳ مرحله‌ای هم‌زمان با اتصال واقعی
-  clearGwTimers();
-  gwOpen = true;
-  gwStep = 0;
-  renderGamingWidget();
+  clearElTimers();
+  elExpanded = true;
+  elStep = 0;
+  renderElWidget();
 
-  gwStepTimers.push(setTimeout(function() {
-    if (gwOpen) { gwStep = 1; renderGamingWidget(); }
-  }, 650));
-  gwStepTimers.push(setTimeout(function() {
-    if (gwOpen) { gwStep = 2; renderGamingWidget(); }
-  }, 1350));
+  elTimers.push(setTimeout(function() { if (elExpanded) { elStep = 1; renderElWidget(); } }, 700));
+  elTimers.push(setTimeout(function() { if (elExpanded) { elStep = 2; renderElWidget(); } }, 1450));
 
   const vipOn = !!(appState.vip && appState.vip.active);
   pendingConnectUntil = Date.now() + 7000;
@@ -1092,135 +1028,146 @@ function onGwGoClick() {
   }
 }
 
-function renderGamingWidget() {
-  const root = document.getElementById("gamingWidget");
+function renderElWidget() {
+  const root = document.getElementById("elWidget");
   if (!root) return;
 
   const isScanning = !!(appState.isTestingPing || appState.testingServerId);
   const activeSrv = findServer(appState.activeId);
   const isConnected = !!activeSrv;
   const g = findGame(activeGameId || "pubg");
-  const gIco = getGameIcon(g);
-
+  const srvTitle = isConnected ? activeSrv.srv.title : "خودکار";
   const rawMs = isConnected ? getEffectivePing(activeSrv.srv, activeSrv.isVip) : null;
-  const liveMs = rawMs || (sparkSamples.length ? sparkSamples[sparkSamples.length - 1] : 42);
-  const msColor = liveMs <= 95 ? "#16db65" : (liveMs <= 180 ? "#f5b700" : "#ff5252");
+  const msStr = rawMs ? (rawMs + " ms") : (isConnected ? "آنلاین" : "آماده");
+  const liveCls = isConnected ? " live" : "";
+  const accent = isConnected ? "#16db65" : "#f5b700";
 
-  const srvLabel = isConnected ? activeSrv.srv.title : "انتخاب خودکار";
-  const srvFlag = isConnected ? (activeSrv.srv.flag || "") : "";
-  const srvCode = isConnected ? activeSrv.srv.code : "";
-
-  const goCls = isScanning ? "gw-go scanning" : (isConnected ? "gw-go live" : "gw-go");
-  const goInner = isScanning
-    ? '<span class="spin-ring"></span>'
-    : (isConnected
-        ? ('<span class="gw-go-dot"></span><span dir="ltr">' + liveMs + ' ms</span>')
-        : '<span>GO!</span>');
-
-  // ترتیب ۳ کارت پشته‌ای بر اساس کارت فعال (gwStep)
-  const pos0 = (0 - gwStep + 3) % 3;
-  const pos1 = (1 - gwStep + 3) % 3;
-  const pos2 = (2 - gwStep + 3) % 3;
-
-  const glowCls = isConnected ? " live-glow" : "";
-  const progPct = isConnected ? 100 : (isScanning ? (gwStep === 0 ? 42 : (gwStep === 1 ? 78 : 94)) : 18);
-
-  const dotsHtml =
-    '<div class="gw-step-dots">' +
-      '<div class="gw-sdot' + (gwStep === 0 ? ' on' : '') + '" onclick="event.stopPropagation();setGwStep(0)"></div>' +
-      '<div class="gw-sdot' + (gwStep === 1 ? ' on' : '') + '" onclick="event.stopPropagation();setGwStep(1)"></div>' +
-      '<div class="gw-sdot' + (gwStep === 2 ? ' on' : '') + '" onclick="event.stopPropagation();setGwStep(2)"></div>' +
-    '</div>';
-
-  const footBtns = isConnected
-    ? ('<div class="gw-foot-btns">' +
-         '<button class="gw-fbtn gw-fbtn-soft" onclick="event.stopPropagation();openServerSheet(\'' + escJs(g.id) + '\')">تغییر سرور</button>' +
-         '<button class="gw-fbtn gw-fbtn-red" onclick="event.stopPropagation();disconnectNow()">قطع اتصال</button>' +
-       '</div>')
-    : ('<div class="gw-foot-btns">' +
-         '<button class="gw-fbtn gw-fbtn-gold" onclick="event.stopPropagation();setGwStep(' + ((gwStep + 1) % 3) + ')">مرحله بعد</button>' +
-       '</div>');
-
-  // کارت ۰: اسکن پینگ و آی‌پی‌ها
-  const card0 =
-    '<div class="gw-card' + glowCls + ' pos-' + pos0 + '" onclick="' + (pos0 !== 0 ? 'setGwStep(0)' : '') + '">' +
-      '<div>' +
-        '<div class="gw-c-head">' +
-          '<span class="gw-c-step">' + ICONS.bolt + '<span>مرحله ۱ • اسکن هوشمند پینگ</span></span>' +
-          '<div class="gw-c-close" onclick="event.stopPropagation();closeGwStack()">' + ICONS.close + '</div>' +
+  // ۱. حالت بسته (دو کپسول باریک مشکی + دکمه وسط GO! یا پینگ زنده)
+  if (!elExpanded) {
+    root.innerHTML =
+      '<div class="el-closed">' +
+        '<div class="el-pill' + liveCls + '" onclick="openServerSheet(\'' + escJs(g.id) + '\')">' +
+          '<span class="el-pill-lbl">بازی</span>' +
+          '<span class="el-pill-val" dir="ltr" style="text-align:right">' + escHtml(g.name) + '</span>' +
         '</div>' +
-        '<div class="gw-c-title">' + (isConnected ? 'کم‌تأخیرترین آی‌پی متصل شد' : 'در حال یافتن بهترین مسیر...') + '</div>' +
-        '<div class="gw-c-sub">' + (isConnected ? ('سرور ' + escHtml(srvLabel) + ' • پایداری ۹۹٪') : 'بررسی هم‌زمان آی‌پی‌های پرسرعت روی اینترنت شما') + '</div>' +
-        '<div class="gw-prog-track"><div class="gw-prog-fill' + (isConnected ? ' done' : '') + '" style="width:' + progPct + '%"></div></div>' +
+        '<button class="el-go' + liveCls + '" type="button" onclick="onElGoTap()">' +
+          (isScanning ? '<span class="spin-ring" style="border-top-color:#090a0d"></span>' : (isConnected ? ('<span dir="ltr">' + escHtml(msStr) + '</span>') : '<span>Go!</span>')) +
+        '</button>' +
+        '<div class="el-pill' + liveCls + '" onclick="openServerSheet(\'' + escJs(g.id) + '\')">' +
+          '<span class="el-pill-lbl">به سرور</span>' +
+          '<span class="el-pill-val" dir="ltr" style="text-align:right">' + escHtml(srvTitle) + '</span>' +
+        '</div>' +
+      '</div>';
+    return;
+  }
+
+  // ۲. حالت باز (کپسول‌های بالا و پایین + کارت اصلی وسط، دقیقاً مثل ویدیو)
+  const mini0 = function(cls) {
+    return '<div class="el-mini ' + cls + liveCls + '" onclick="setElStep(0)">' +
+      '<span class="el-mini-r">' + ICONS.bolt + '<span>اسکن پینگ</span></span>' +
+      '<span class="el-mini-l" dir="ltr">' + (isConnected ? msStr : 'مرحله ۱') + '</span>' +
+    '</div>';
+  };
+  const mini1 = function(cls) {
+    return '<div class="el-mini ' + cls + liveCls + '" onclick="setElStep(1)">' +
+      '<span class="el-mini-r">' + ICONS.route + '<span>مسیریابی</span></span>' +
+      '<span class="el-mini-l">بهینه‌سازی IP</span>' +
+    '</div>';
+  };
+  const mini2 = function(cls) {
+    return '<div class="el-mini ' + cls + liveCls + '" onclick="setElStep(2)">' +
+      '<span class="el-mini-r">' + ICONS.globe + '<span>مسیر مستقیم</span></span>' +
+      '<span class="el-mini-l" dir="ltr">' + escHtml(srvTitle) + '</span>' +
+    '</div>';
+  };
+
+  let topMinis = "", bottomMinis = "", cardInner = "";
+
+  if (elStep === 0) {
+    // مثل ثانیه 00:03 ویدیو: دو کپسول کوچیک بالای کارت
+    topMinis = mini2("w-far") + mini1("w-near");
+    const pct = isConnected ? "100%" : (isScanning ? "32%" : "12%");
+    const fillW = isConnected ? "92%" : (isScanning ? "48%" : "24%");
+    cardInner =
+      '<div class="el-head">' +
+        '<span class="el-stage">' + ICONS.bolt + '<span>اسکن پینگ</span></span>' +
+        '<div class="el-pct">' + pct + '</div>' +
+        '<div class="el-next-wrap"><button class="el-next-btn" onclick="setElStep(1)">مرحله بعد</button></div>' +
       '</div>' +
-      '<div class="gw-c-foot">' + dotsHtml + footBtns + '</div>' +
-    '</div>';
-
-  // کارت ۱: نمودار موج‌دار پینگ زنده
-  const card1 =
-    '<div class="gw-card' + glowCls + ' pos-' + pos1 + '" onclick="' + (pos1 !== 0 ? 'setGwStep(1)' : '') + '">' +
-      '<div>' +
-        '<div class="gw-c-head">' +
-          '<span class="gw-c-step">' + ICONS.speed + '<span>مرحله ۲ • پایش زنده تاخیر</span></span>' +
-          '<div class="gw-c-close" onclick="event.stopPropagation();closeGwStack()">' + ICONS.close + '</div>' +
-        '</div>' +
-        '<div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:4px">' +
-          '<div class="gw-c-title" dir="ltr">' + escHtml(g.name) + '</div>' +
-          '<div class="gw-arc-ping" dir="ltr" style="color:' + msColor + '">' + (isConnected ? (liveMs + ' ms') : '---') + '</div>' +
-        '</div>' +
-        '<div dir="ltr" style="margin-top:6px">' + buildSmoothSparkSvg(sparkSamples, isConnected ? msColor : "#f5b700", "gwSparkG") + '</div>' +
+      '<div class="el-stats">' +
+        '<div><div class="el-stat-lbl">تاخیر فعلی</div><div class="el-stat-val" dir="ltr">' + escHtml(msStr) + '</div></div>' +
+        '<div style="text-align:left"><div class="el-stat-lbl">وضعیت شبکه</div><div class="el-stat-val" style="font-size:17px">' + (isConnected ? 'بهینه شد' : 'در حال تست') + '</div></div>' +
       '</div>' +
-      '<div class="gw-c-foot">' + dotsHtml + footBtns + '</div>' +
-    '</div>';
-
-  // کارت ۲: قوس مسیر مستقیم تا سرور (الهام از کارت هواپیما)
-  const arcColor = isConnected ? msColor : "#f5b700";
-  const card2 =
-    '<div class="gw-card' + glowCls + ' pos-' + pos2 + '" onclick="' + (pos2 !== 0 ? 'setGwStep(2)' : '') + '">' +
-      '<div>' +
-        '<div class="gw-c-head">' +
-          '<span class="gw-c-step">' + ICONS.globe + '<span>مرحله ۳ • مسیر مستقیم بازی</span></span>' +
-          '<div class="gw-c-close" onclick="event.stopPropagation();closeGwStack()">' + ICONS.close + '</div>' +
-        '</div>' +
-        '<div class="gw-arc-box">' +
-          '<svg class="gw-arc-svg" viewBox="0 0 280 54">' +
-            '<path d="M 18 46 Q 140 -6 262 46" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="4 5"/>' +
-            '<path d="M 18 46 Q 140 -6 262 46" fill="none" stroke="' + arcColor + '" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>' +
-            '<circle cx="18" cy="46" r="4.5" fill="' + arcColor + '"/>' +
-            '<circle cx="262" cy="46" r="4.5" fill="' + arcColor + '"/>' +
-            '<circle cx="140" cy="20" r="6" fill="' + arcColor + '" opacity="0.22"/>' +
-            '<circle cx="140" cy="20" r="3" fill="#fff"/>' +
-          '</svg>' +
-          '<div class="gw-arc-labels">' +
-            '<span>اینترنت شما</span>' +
-            '<span class="gw-arc-ping" dir="ltr" style="color:' + arcColor + '">' + (isConnected ? (liveMs + ' ms') : 'آماده') + '</span>' +
-            '<span dir="ltr">' + escHtml(srvLabel) + '</span>' +
-          '</div>' +
-        '</div>' +
+      '<div class="el-bar-track"><div class="el-bar-fill" style="width:' + fillW + '"><div class="el-bar-orb"></div></div></div>' +
+      '<div class="el-bottom-row">' +
+        '<span>بازی: <strong dir="ltr">' + escHtml(g.name) + '</strong></span>' +
+        '<span>سرور: <strong dir="ltr">' + escHtml(srvTitle) + '</strong></span>' +
+      '</div>';
+  } else if (elStep === 1) {
+    // مثل ثانیه 00:05 ویدیو: یک کپسول بالا، یک کپسول پایین + جاده سه‌بعدی با پیکان
+    topMinis = mini2("w-near");
+    bottomMinis = mini0("w-near");
+    const pct = isConnected ? "100%" : (isScanning ? "68%" : "50%");
+    cardInner =
+      '<div class="el-head">' +
+        '<span class="el-stage">' + ICONS.route + '<span>مسیریابی</span></span>' +
+        '<div class="el-pct">' + pct + '</div>' +
+        '<div class="el-next-wrap"><button class="el-next-btn" onclick="setElStep(2)">مرحله بعد</button></div>' +
       '</div>' +
-      '<div class="gw-c-foot">' + dotsHtml + footBtns + '</div>' +
-    '</div>';
+      '<div class="el-stats">' +
+        '<div><div class="el-stat-lbl">آی‌پی بهینه</div><div class="el-stat-val" style="font-size:18px" dir="ltr">' + escHtml(srvTitle) + '</div></div>' +
+        '<div style="text-align:left"><div class="el-stat-lbl">پایداری مسیر</div><div class="el-stat-val" dir="ltr">' + (isConnected ? '99%' : '~96%') + '</div></div>' +
+      '</div>' +
+      '<div class="el-road-box">' +
+        '<div class="el-road-meta">' +
+          '<div>مبدا: <strong>اینترنت شما</strong></div>' +
+          '<div>مقصد: <strong dir="ltr">' + escHtml(srvTitle) + '</strong></div>' +
+          '<div>پینگ: <strong dir="ltr" style="color:' + accent + '">' + escHtml(msStr) + '</strong></div>' +
+        '</div>' +
+        '<svg class="el-road-svg" viewBox="0 0 110 64">' +
+          '<defs><linearGradient id="roadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + accent + '" stop-opacity="0.06"/><stop offset="100%" stop-color="' + accent + '" stop-opacity="0.28"/></linearGradient></defs>' +
+          '<polygon points="38,4 72,4 102,60 8,60" fill="url(#roadG)"/>' +
+          '<line x1="38" y1="4" x2="8" y2="60" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<line x1="72" y1="4" x2="102" y2="60" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<path d="M55 24 L67 48 L55 42 L43 48 Z" fill="' + accent + '"/>' +
+        '</svg>' +
+      '</div>';
+  } else {
+    // مثل ثانیه 00:07 ویدیو: کارت بالا و دو کپسول کوچیک زیرش + قوس نقطه‌چین
+    bottomMinis = mini1("w-near") + mini0("w-far");
+    const pct = isConnected ? "100%" : "92%";
+    cardInner =
+      '<div class="el-head">' +
+        '<span class="el-stage">' + ICONS.globe + '<span>مسیر مستقیم</span></span>' +
+        '<div class="el-pct">' + pct + '</div>' +
+        '<div class="el-next-wrap"><button class="el-next-btn" onclick="closeElWidget()">بستن</button></div>' +
+      '</div>' +
+      '<div class="el-stats">' +
+        '<div><div class="el-stat-lbl">پینگ زنده</div><div class="el-stat-val" dir="ltr" style="color:' + accent + '">' + escHtml(msStr) + '</div></div>' +
+        '<div style="text-align:left"><div class="el-stat-lbl">سرور فعال</div><div class="el-stat-val" style="font-size:17px" dir="ltr">' + escHtml(srvTitle) + '</div></div>' +
+      '</div>' +
+      '<svg class="el-arc-svg" viewBox="0 0 280 62">' +
+        '<path d="M 16 52 Q 140 -6 264 52" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.8" stroke-dasharray="3 5"/>' +
+        '<path d="M 16 52 Q 100 10 176 26" fill="none" stroke="' + accent + '" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<circle cx="16" cy="52" r="3.5" fill="' + accent + '"/>' +
+        '<circle cx="264" cy="52" r="3.5" fill="rgba(255,255,255,0.45)"/>' +
+        '<circle cx="176" cy="26" r="9" fill="' + accent + '" opacity="0.22"/>' +
+        '<circle cx="176" cy="26" r="4" fill="#fff"/>' +
+      '</svg>' +
+      '<div class="el-bottom-row">' +
+        '<span>اینترنت شما</span>' +
+        (isConnected
+          ? '<button class="el-action-link" onclick="disconnectNow()">قطع اتصال</button>'
+          : '<span dir="ltr">' + escHtml(g.name) + '</span>') +
+        '<span dir="ltr"><strong>' + escHtml(srvTitle) + '</strong></span>' +
+      '</div>';
+  }
 
   root.innerHTML =
-    '<div class="gw-bar">' +
-      '<div class="gw-cap' + (isConnected ? ' live' : '') + '" onclick="openServerSheet(\'' + escJs(g.id) + '\')">' +
-        '<div class="gw-cap-ico">' + (gIco ? '<img src="' + escHtml(gIco) + '" alt="">' : ICONS.gamepad) + '</div>' +
-        '<div class="gw-cap-txt">' +
-          '<span class="gw-cap-lbl">بازی فعال</span>' +
-          '<span class="gw-cap-val" dir="ltr">' + escHtml(g.name) + '</span>' +
-        '</div>' +
-      '</div>' +
-      '<button class="' + goCls + '" type="button" onclick="onGwGoClick()">' + goInner + '</button>' +
-      '<div class="gw-cap' + (isConnected ? ' live' : '') + '" onclick="openServerSheet(\'' + escJs(g.id) + '\')">' +
-        '<div class="gw-cap-ico">' + (srvFlag ? '<img src="' + escHtml(srvFlag) + '" alt="">' : (srvCode ? escHtml(srvCode) : ICONS.globe)) + '</div>' +
-        '<div class="gw-cap-txt">' +
-          '<span class="gw-cap-lbl">سرور مقصد</span>' +
-          '<span class="gw-cap-val">' + escHtml(srvLabel) + '</span>' +
-        '</div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="gw-stack-shell' + (gwOpen ? ' open' : '') + '">' +
-      '<div class="gw-stack">' + card0 + card1 + card2 + '</div>' +
+    '<div class="el-open">' +
+      topMinis +
+      '<div class="el-card' + liveCls + '">' + cardInner + '</div>' +
+      bottomMinis +
     '</div>';
 }
 
@@ -1550,10 +1497,8 @@ window.onNativeState = function(raw) {
     if (wasConnected && !appState.activeId && Date.now() > pendingConnectUntil && !appState.isTestingPing) {
       setActiveGame("");
     }
-    if (!wasConnected && appState.activeId) {
-      const srv = findServer(appState.activeId);
-      if (srv) seedSpark(getEffectivePing(srv.srv, srv.isVip) || 44);
-      if (gwOpen) gwStep = 2;
+    if (!wasConnected && appState.activeId && elExpanded) {
+      elStep = 2;
     }
     if (wasTesting && !appState.isTestingPing) {
       netOffline = false;
@@ -1577,19 +1522,16 @@ window.onNativeState = function(raw) {
       regenVipPings();
       document.getElementById("vipModal").classList.remove("open");
     }
-
-    ensureSparkLoop();
     render();
   } catch (e) {}
 };
 
 function disconnectNow() {
   pendingConnectUntil = 0;
-  clearGwTimers();
-  gwOpen = false;
+  clearElTimers();
+  elExpanded = false;
   setActiveGame("");
   appState.activeId = null;
-  ensureSparkLoop();
   if (native()) native().disconnect();
   render();
 }
@@ -1648,11 +1590,11 @@ function selectAutoBest() {
   setActiveGame(sheetGameId);
   closeServerSheet();
 
-  clearGwTimers();
-  gwOpen = true;
-  gwStep = 0;
-  gwStepTimers.push(setTimeout(function() { if (gwOpen) { gwStep = 1; renderGamingWidget(); } }, 600));
-  gwStepTimers.push(setTimeout(function() { if (gwOpen) { gwStep = 2; renderGamingWidget(); } }, 1250));
+  clearElTimers();
+  elExpanded = true;
+  elStep = 0;
+  elTimers.push(setTimeout(function() { if (elExpanded) { elStep = 1; renderElWidget(); } }, 650));
+  elTimers.push(setTimeout(function() { if (elExpanded) { elStep = 2; renderElWidget(); } }, 1350));
 
   if (native() && typeof native().smartTest === "function") native().smartTest(vipOn);
   else {
@@ -1958,7 +1900,7 @@ function buildServerTabHtml(isVipTab) {
 }
 
 function render() {
-  renderGamingWidget();
+  renderElWidget();
 
   const vipOn = !!(appState.vip && appState.vip.active);
   const root = document.getElementById("appRoot");
