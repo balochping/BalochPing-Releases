@@ -1,5 +1,11 @@
 {
   "id": "uae_update_1",
   "enabled": true,
-  "html_url": "https://balochping.ir/v1/promo-ui"
+  "html_url": "https://balochping.ir/v1/promo-ui",
+  "title": "سرور امارات بروزرسانی شد",
+  "message": "سرور امارات برای کاهش پینگ، ثبات بیشتر و بهبود کیفیت اتصال در بازی‌ها به‌روزرسانی شد. هم‌اکنون می‌تونید وارد بخش DNS بشید و نسخه جدید رو تست کنید.",
+  "tag": "بروزرسانی سرور",
+  "date": "۱۴۰۵/۰۹/۲۰",
+  "url": "https://t.me/Balochping_ir",
+  "button_text": "اخبار و گزارش در تلگرام"
 }
