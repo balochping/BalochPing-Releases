@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08090c;
+    --surface: #12141a;
+    --surface-2: #191c24;
+    --gold: #f5b700;
+    --gold-soft: #ffe082;
+    --green: #16db65;
+    --red: #ff5252;
+    --text: #f5f6f8;
+    --muted: #848b9c;
+    --line: rgba(255,255,255,0.07);
+    --line-strong: rgba(255,255,255,0.13);
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body {
+    margin: 0;
+    padding: 14px 16px 135px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* هدر صفحه */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .h-title {
+    font-size: 21px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.25;
+  }
+  .h-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .h-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ico-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform .1s ease;
+  }
+  .ico-btn:active { transform: scale(0.93); }
+  .ico-btn.danger {
+    background: rgba(255,82,82,0.12);
+    border-color: rgba(255,82,82,0.25);
+    color: #ff8a8a;
+  }
+  .spin {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(245,183,0,0.24);
+    border-top-color: var(--gold);
+    animation: spin360 .75s linear infinite;
+  }
+  @keyframes spin360 { to { transform: rotate(360deg); } }
+
+  /* لیست کارت‌های اعلان */
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .card {
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    transition: border-color .15s ease;
+  }
+  .card.unread {
+    border-color: rgba(245,183,0,0.45);
+  }
+  .card-img {
+    width: 100%;
+    max-height: 185px;
+    object-fit: cover;
+    display: block;
+    background: var(--surface-2);
+  }
+  .card-inner {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .tag {
+    padding: 2.5px 9px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    background: rgba(245,183,0,0.15);
+    color: var(--gold-soft);
+    white-space: nowrap;
+  }
+  .date {
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .del-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6e7588;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .del-btn:active {
+    background: rgba(255,255,255,0.06);
+    color: #ff8a8a;
+  }
+  .c-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.4;
+  }
+  .c-body {
+    font-size: 12.5px;
+    color: #c2c8d6;
+    line-height: 1.75;
+    white-space: pre-line;
+  }
+  .c-foot {
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+  }
+  .c-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 15px;
+    border-radius: 11px;
+    border: none;
+    background: var(--gold);
+    color: #0b0c0f;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .c-link:active { transform: scale(0.96); }
+
+  /* حالت خالی */
+  .empty {
+    margin-top: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 0 20px;
+  }
+  .empty-ico {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid rgba(245,183,0,0.28);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .empty-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .empty-sub {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* مودال تایید پاک کردن همه */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 340px;
+    border-radius: 20px;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .m-title { font-size: 15px; font-weight: 800; color: #fff; }
+  .m-text { font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .m-row { display: flex; gap: 8px; margin-top: 4px; }
+  .m-btn {
+    flex: 1;
+    height: 40px;
+    border-radius: 11px;
+    border: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .m-cancel { background: var(--surface-2); color: #dce1ec; }
+  .m-confirm { background: rgba(255,82,82,0.18); color: #ff8a8a; }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<div id="clearModal" class="modal-bg" onclick="if(event.target===this) closeClearModal()">
+  <div class="modal">
+    <div class="m-title">پاک کردن همه اعلانات؟</div>
+    <div class="m-text">تمام اطلاعیه‌های ذخیره‌شده از این لیست حذف می‌شوند.</div>
+    <div class="m-row">
+      <button class="m-btn m-confirm" onclick="confirmClearAll()">پاک کردن همه</button>
+      <button class="m-btn m-cancel" onclick="closeClearModal()">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ICONS = {
+  refresh: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
+  trash: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+  close: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+  bell: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+  link: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
+};
+
+let state = { items: [], unreadCount: 0, isRefreshing: false };
+
+function bridge() { return window.BPNotif || null; }
+
+function escHtml(v) {
+  return String(v == null ? "" : v)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+function escJs(v) {
+  return String(v == null ? "" : v).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+
+window.onNotifState = function(raw) {
+  try {
+    state = (typeof raw === "string") ? JSON.parse(raw) : (raw || state);
+    render();
+  } catch (e) {}
+};
+
+function doRefresh() {
+  if (state.isRefreshing) return;
+  if (bridge() && bridge().refresh) bridge().refresh();
+}
+
+function doDelete(id) {
+  if (bridge() && bridge().deleteItem) bridge().deleteItem(id);
+}
+
+function openClearModal() {
+  document.getElementById("clearModal").classList.add("open");
+}
+function closeClearModal() {
+  document.getElementById("clearModal").classList.remove("open");
+}
+function confirmClearAll() {
+  closeClearModal();
+  if (bridge() && bridge().clearAll) bridge().clearAll();
+}
+
+function openLink(url) {
+  if (bridge() && bridge().openUrl) bridge().openUrl(url);
+}
+
+function render() {
+  const items = Array.isArray(state.items) ? state.items : [];
+  let html =
+    '<div class="header">' +
+      '<div>' +
+        '<div class="h-title">اعلانات</div>' +
+        '<div class="h-sub">' + (items.length ? (items.length + ' اطلاعیه ذخیره‌شده') : 'آرشیو اطلاعیه‌ها و اخبار سرورها') + '</div>' +
+      '</div>' +
+      '<div class="h-actions">' +
+        '<div class="ico-btn" onclick="doRefresh()">' + (state.isRefreshing ? '<span class="spin"></span>' : ICONS.refresh) + '</div>' +
+        (items.length ? '<div class="ico-btn danger" onclick="openClearModal()">' + ICONS.trash + '</div>' : '') +
+      '</div>' +
+    '</div>';
+
+  if (!items.length) {
+    html +=
+      '<div class="empty">' +
+        '<div class="empty-ico">' + ICONS.bell + '</div>' +
+        '<div class="empty-title">هنوز اعلانی دریافت نشده</div>' +
+        '<div class="empty-sub">هر اطلاعیه، آپدیت سرور یا پیام جدیدی که ارسال شود<br>به‌صورت خودکار اینجا ذخیره می‌شود.</div>' +
+      '</div>';
+  } else {
+    html += '<div class="list">' + items.map(function(it) {
+      const tag = it.tag || 'اطلاعیه';
+      return (
+        '<div class="card' + (!it.isRead ? ' unread' : '') + '">' +
+          (it.imageUrl ? '<img class="card-img" src="' + escHtml(it.imageUrl) + '" alt="" onerror="this.style.display=\'none\'">' : '') +
+          '<div class="card-inner">' +
+            '<div class="card-top">' +
+              '<div class="card-meta">' +
+                '<span class="tag">' + escHtml(tag) + '</span>' +
+                (it.dateText ? '<span class="date">' + escHtml(it.dateText) + '</span>' : '') +
+              '</div>' +
+              '<div class="del-btn" onclick="doDelete(\'' + escJs(it.id) + '\')">' + ICONS.close + '</div>' +
+            '</div>' +
+            '<div class="c-title">' + escHtml(it.title || 'اطلاعیه') + '</div>' +
+            (it.body ? '<div class="c-body">' + escHtml(it.body) + '</div>' : '') +
+            (it.url
+              ? '<div class="c-foot"><button class="c-link" onclick="openLink(\'' + escJs(it.url) + '\')"><span>' + escHtml(it.urlLabel || 'مشاهده') + '</span>' + ICONS.link + '</button></div>'
+              : '') +
+          '</div>' +
+        '</div>'
+      );
+    }).join("") + '</div>';
+  }
+
+  document.getElementById("app").innerHTML = html;
+}
+
+render();
+if (bridge() && bridge().getState) {
+  window.onNotifState(bridge().getState());
+}
+</script>
+</body>
+</html>
