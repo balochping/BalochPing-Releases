@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   :root {
     --bg: #08090c;
@@ -127,7 +127,7 @@
     font-size: 11px; cursor: pointer;
   }
 
-  /* کارت بازی متصل (نمایش در بازی‌ها و تب رایگان یا VIP) */
+  /* کارت بازی متصل */
   .active-bar {
     display: flex;
     align-items: center;
@@ -166,37 +166,48 @@
     font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
   }
 
-  /* ===================== ریل افقی پوسترها ===================== */
+  /* ===================== اسلایدر خودکار پوسترها ===================== */
   .sec-row { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 10px; }
   .sec-title { font-size: 15px; font-weight: 800; color: #fff; }
   .sec-sub { font-size: 11px; font-weight: 600; color: var(--muted); }
 
-  .poster-rail {
-    display: flex;
-    gap: 11px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    margin: 0 -16px 22px;
-    padding: 0 16px 4px;
-    scrollbar-width: none;
+  .poster-slider-wrap {
+    margin-bottom: 20px;
   }
-  .poster-rail::-webkit-scrollbar { display: none; }
-  .poster-card {
+  .poster-slider {
     position: relative;
-    flex: 0 0 82%;
-    height: 174px;
+    width: 100%;
     border-radius: 20px;
     overflow: hidden;
-    scroll-snap-align: center;
     background: var(--surface);
     border: 1px solid var(--line-strong);
-    cursor: pointer;
-    transition: transform .12s ease;
+    touch-action: pan-y;
   }
-  .poster-card:active { transform: scale(0.98); }
-  .poster-card.live { border-color: rgba(22,219,101,0.65); }
+  .poster-track {
+    display: flex;
+    width: 100%;
+    direction: ltr;
+    will-change: transform;
+    transition: transform 0.48s cubic-bezier(0.22, 0.85, 0.3, 1);
+  }
+  .poster-track.dragging {
+    transition: none;
+  }
+  .poster-card {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 174px;
+    direction: rtl;
+    overflow: hidden;
+    background: var(--surface);
+    cursor: pointer;
+  }
+  .poster-card.live {
+    box-shadow: inset 0 0 0 1.5px rgba(22,219,101,0.65);
+  }
   .poster-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .poster-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,9,12,0.05) 18%, rgba(8,9,12,0.92) 100%); }
+  .poster-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,9,12,0.06) 16%, rgba(8,9,12,0.92) 100%); }
   .poster-top { position: absolute; top: 11px; right: 11px; z-index: 2; }
   .poster-pill {
     padding: 3px 9px; border-radius: 999px; font-size: 9.5px; font-weight: 800;
@@ -214,6 +225,28 @@
     font-family: inherit; font-size: 12px; font-weight: 900; background: var(--gold); color: #0b0c0f; cursor: pointer;
   }
   .poster-cta.on { background: var(--green); color: #04150a; }
+
+  /* نشانگر نقطه‌ای-کپسولی پایین اسلایدر */
+  .poster-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+    direction: ltr;
+  }
+  .poster-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.22);
+    cursor: pointer;
+    transition: width 0.28s ease, background 0.28s ease;
+  }
+  .poster-dot.on {
+    width: 22px;
+    background: var(--gold);
+  }
 
   /* ===================== لیست تمیز بازی‌ها ===================== */
   .game-list { display: flex; flex-direction: column; }
@@ -770,6 +803,111 @@ let searchOpen = false;
 let searchQuery = "";
 let modalOpen = false;
 
+// وضعیت اسلایدر خودکار پوسترها
+let posterIndex = 0;
+let posterTimer = null;
+let posterDragging = false;
+let posterSuppressClickUntil = 0;
+
+function stopPosterAuto() {
+  if (posterTimer) {
+    clearInterval(posterTimer);
+    posterTimer = null;
+  }
+}
+
+function startPosterAuto() {
+  stopPosterAuto();
+  if (POSTER_GAMES.length <= 1) return;
+  posterTimer = setInterval(function() {
+    if (activeTab !== "boost" || searchQuery.trim() || sheetOpen || modalOpen || posterDragging) return;
+    goPoster(posterIndex + 1, false);
+  }, 3800);
+}
+
+function goPoster(idx, resetTimer) {
+  const len = POSTER_GAMES.length;
+  if (!len) return;
+  posterIndex = ((idx % len) + len) % len;
+  const track = document.getElementById("posterTrack");
+  if (track) {
+    track.classList.remove("dragging");
+    track.style.transform = "translate3d(-" + (posterIndex * 100) + "%, 0, 0)";
+  }
+  const dots = document.querySelectorAll(".poster-dot");
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = "poster-dot" + (i === posterIndex ? " on" : "");
+  }
+  if (resetTimer) startPosterAuto();
+}
+
+function onPosterCardClick(gameId) {
+  if (Date.now() < posterSuppressClickUntil) return;
+  openServerSheet(gameId);
+}
+
+function bindPosterSlider() {
+  const slider = document.getElementById("posterSlider");
+  const track = document.getElementById("posterTrack");
+  if (!slider || !track) return;
+
+  track.style.transform = "translate3d(-" + (posterIndex * 100) + "%, 0, 0)";
+
+  let startX = 0;
+  let startY = 0;
+  let deltaX = 0;
+  let isHorizontal = null;
+
+  slider.addEventListener("touchstart", function(e) {
+    if (!e.touches || !e.touches.length) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    deltaX = 0;
+    isHorizontal = null;
+    posterDragging = true;
+    stopPosterAuto();
+  }, { passive: true });
+
+  slider.addEventListener("touchmove", function(e) {
+    if (!posterDragging || !e.touches || !e.touches.length) return;
+    const dx = e.touches[0].clientX - startX;
+    const dy = e.touches[0].clientY - startY;
+    if (isHorizontal === null && (Math.abs(dx) > 7 || Math.abs(dy) > 7)) {
+      isHorizontal = Math.abs(dx) > Math.abs(dy);
+      if (isHorizontal) track.classList.add("dragging");
+    }
+    if (isHorizontal) {
+      deltaX = dx;
+      const w = slider.clientWidth || 1;
+      const offsetPx = (-posterIndex * w) + dx;
+      track.style.transform = "translate3d(" + offsetPx + "px, 0, 0)";
+    }
+  }, { passive: true });
+
+  function finishSwipe() {
+    if (!posterDragging) return;
+    posterDragging = false;
+    track.classList.remove("dragging");
+    if (isHorizontal) {
+      if (Math.abs(deltaX) > 12) posterSuppressClickUntil = Date.now() + 260;
+      if (deltaX < -42) {
+        goPoster(posterIndex + 1, true);
+      } else if (deltaX > 42) {
+        goPoster(posterIndex - 1, true);
+      } else {
+        goPoster(posterIndex, true);
+      }
+    } else {
+      startPosterAuto();
+    }
+  }
+
+  slider.addEventListener("touchend", finishSwipe, { passive: true });
+  slider.addEventListener("touchcancel", finishSwipe, { passive: true });
+
+  startPosterAuto();
+}
+
 // وضعیت شیت انتخاب سرور و تست واقعی پینگ
 let sheetOpen = false;
 let sheetGameId = "pubg";
@@ -859,7 +997,6 @@ function countryLatencyDelta(code) {
   return 18;
 }
 
-// تست واقعی اتصال (هم fetch و هم Image fallback روی دامنه‌های همیشه در دسترس در ایران)
 function probeByFetch(url, timeoutMs) {
   return new Promise(function(resolve, reject) {
     const start = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
@@ -990,7 +1127,6 @@ function probeRealSheetPings(force) {
       netOffline = false;
       const baseMs = Math.max(35, realRtt - 50);
 
-      // سرورهای رایگان: اگر پینگ واقعی نیتیو دارند، حول همان عدد واقعی با نوسان لحظه‌ای تازه آپدیت شوند؛ در غیر این صورت از RTT واقعی محاسبه شوند
       for (let i = 0; i < CONFIG.FREE_SERVERS.length; i++) {
         const s = CONFIG.FREE_SERVERS[i];
         const nativeMs = (appState.pings && typeof appState.pings[s.id] === "number" && appState.pings[s.id] > 0)
@@ -1009,7 +1145,6 @@ function probeRealSheetPings(force) {
         freshSheetPings[s.id] = Math.max(25, val);
       }
 
-      // سرورهای VIP: تست کامل روی همه سرورهای VIP (دیگر هیچ‌وقت در حالت آنلاین «بدون نت» نمی‌شود)
       regenVipPings();
       for (let i = 0; i < CONFIG.VIP_SERVERS.length; i++) {
         const s = CONFIG.VIP_SERVERS[i];
@@ -1068,7 +1203,6 @@ window.onNativeState = function(raw) {
     const prevTestingId = appState.testingServerId;
     appState = next;
 
-    // فقط وقتی واقعاً قطع شد (نه هنگام سوییچ بین دو سرور) بازی فعال پاک شود
     if (wasConnected && !appState.activeId && Date.now() > pendingConnectUntil && !appState.isTestingPing) {
       setActiveGame("");
     }
@@ -1115,6 +1249,7 @@ function setTab(tab) {
   if (tab !== "boost") {
     searchOpen = false;
     searchQuery = "";
+    stopPosterAuto();
   }
   if (tab === "vip") regenVipPings();
   render();
@@ -1393,7 +1528,6 @@ function pingBadgeHtml(ms, isTesting) {
   return '<span class="ping-badge' + cls + '" dir="ltr"><span class="pdot"></span>' + ms + ' ms</span>';
 }
 
-// کارت بازیِ متصل (نمایش در تب بازی‌ها و همچنین تب سرورهای رایگان یا VIP)
 function buildActiveGameCardHtml(activeSrv) {
   if (!appState.activeId || !activeSrv || !activeGameId) return "";
   const g = findGame(activeGameId);
@@ -1424,27 +1558,39 @@ function buildGamesListHtml() {
   }
 
   if (!q) {
-    html += '<div class="sec-row"><span class="sec-title">پیشنهاد ویژه</span><span class="sec-sub">بکشید ←</span></div>';
-    html += '<div class="poster-rail">' + POSTER_GAMES.map(function(p) {
-      const isLive = isConnected && activeGameId === p.gameId;
-      const btnClick = isLive ? 'disconnectNow()' : ('openServerSheet(\'' + escJs(p.gameId) + '\')');
-      return (
-        '<div class="poster-card' + (isLive ? ' live' : '') + '" onclick="openServerSheet(\'' + escJs(p.gameId) + '\')">' +
-          '<img class="poster-img" src="' + escHtml(p.img) + '" style="object-position:' + escHtml(p.pos) + '" alt="' + escHtml(p.title) + '">' +
-          '<div class="poster-grad"></div>' +
-          (isLive ? '<div class="poster-top"><span class="poster-pill">● متصل</span></div>' : '') +
-          '<div class="poster-foot">' +
-            '<div style="min-width:0">' +
-              '<div class="poster-name" dir="ltr" style="text-align:right">' + escHtml(p.title) + '</div>' +
-              '<div class="poster-meta">' + escHtml(p.meta) + '</div>' +
-            '</div>' +
-            '<button class="poster-cta' + (isLive ? ' on' : '') + '" onclick="event.stopPropagation();' + btnClick + '">' +
-              (isLive ? 'متصل' : 'اتصال') +
-            '</button>' +
+    html += '<div class="sec-row"><span class="sec-title">پیشنهاد ویژه</span></div>';
+    html +=
+      '<div class="poster-slider-wrap">' +
+        '<div id="posterSlider" class="poster-slider">' +
+          '<div id="posterTrack" class="poster-track" style="transform:translate3d(-' + (posterIndex * 100) + '%,0,0)">' +
+            POSTER_GAMES.map(function(p) {
+              const isLive = isConnected && activeGameId === p.gameId;
+              const btnClick = isLive ? 'disconnectNow()' : ('openServerSheet(\'' + escJs(p.gameId) + '\')');
+              return (
+                '<div class="poster-card' + (isLive ? ' live' : '') + '" onclick="onPosterCardClick(\'' + escJs(p.gameId) + '\')">' +
+                  '<img class="poster-img" src="' + escHtml(p.img) + '" style="object-position:' + escHtml(p.pos) + '" alt="' + escHtml(p.title) + '">' +
+                  '<div class="poster-grad"></div>' +
+                  (isLive ? '<div class="poster-top"><span class="poster-pill">● متصل</span></div>' : '') +
+                  '<div class="poster-foot">' +
+                    '<div style="min-width:0">' +
+                      '<div class="poster-name" dir="ltr" style="text-align:right">' + escHtml(p.title) + '</div>' +
+                      '<div class="poster-meta">' + escHtml(p.meta) + '</div>' +
+                    '</div>' +
+                    '<button class="poster-cta' + (isLive ? ' on' : '') + '" onclick="event.stopPropagation();' + btnClick + '">' +
+                      (isLive ? 'متصل' : 'اتصال') +
+                    '</button>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join("") +
           '</div>' +
-        '</div>'
-      );
-    }).join("") + '</div>';
+        '</div>' +
+        '<div class="poster-dots">' +
+          POSTER_GAMES.map(function(_, i) {
+            return '<div class="poster-dot' + (i === posterIndex ? ' on' : '') + '" onclick="goPoster(' + i + ', true)"></div>';
+          }).join("") +
+        '</div>' +
+      '</div>';
   }
 
   const list = GAMES.filter(function(g) {
@@ -1466,7 +1612,7 @@ function buildGamesListHtml() {
       return (
         '<div class="game-item' + (isLive ? ' live' : '') + '" onclick="openServerSheet(\'' + escJs(g.id) + '\')">' +
           '<div class="g-icon' + (!ico ? ' loading' : '') + '">' +
-            (ico ? '<img src="' + escHtml(ico) + '" alt="' + escHtml(g.name) + '">' : '') +
+            (ico ? '<img loading="lazy" src="' + escHtml(ico) + '" alt="' + escHtml(g.name) + '">' : '') +
           '</div>' +
           '<div class="g-body">' +
             '<div class="g-title" dir="ltr" style="text-align:right">' + escHtml(g.name) + '</div>' +
@@ -1492,6 +1638,11 @@ function renderGamesListOnly() {
   if (slot) slot.innerHTML = buildGamesListHtml();
   const clearBtn = document.getElementById("gameSearchClear");
   if (clearBtn) clearBtn.style.display = searchQuery ? "flex" : "none";
+  if (!searchQuery.trim()) {
+    bindPosterSlider();
+  } else {
+    stopPosterAuto();
+  }
 }
 
 function buildServerTabHtml(isVipTab) {
@@ -1500,7 +1651,6 @@ function buildServerTabHtml(isVipTab) {
   const activeSrv = findServer(appState.activeId);
   let html = "";
 
-  // نمایش کادر بازی متصل در تب متناظر (سرورهای رایگان یا VIP)
   if (activeSrv && activeGameId && (activeSrv.isVip === isVipTab)) {
     html += buildActiveGameCardHtml(activeSrv);
   }
@@ -1635,6 +1785,7 @@ function render() {
     }
     renderGamesListOnly();
   } else {
+    stopPosterAuto();
     if (appState.activeId) {
       navBtn.style.display = "flex";
       navBtn.className = "nav-ico-btn";
