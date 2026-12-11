@@ -3,19 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0b10;
-    --card: #131520;
-    --vip-card: #14121b;
+    --bg: #08090c;
+    --surface: #12141a;
+    --surface-2: #191c24;
+    --surface-3: #212530;
     --gold: #f5b700;
-    --gold-light: #ffe082;
-    --emerald: #10e870;
-    --cyan: #00e5ff;
-    --danger: #ff5252;
-    --primary: #9b87f5;
-    --muted: #8b93a7;
-    --border: rgba(255,255,255,0.08);
+    --gold-soft: #ffe082;
+    --green: #16db65;
+    --red: #ff5252;
+    --text: #f5f6f8;
+    --muted: #848b9c;
+    --line: rgba(255,255,255,0.07);
+    --line-strong: rgba(255,255,255,0.13);
   }
   * {
     box-sizing: border-box;
@@ -25,528 +29,841 @@
   }
   body {
     margin: 0;
-    padding: 12px 16px 145px;
+    padding: 12px 16px 150px;
     background: var(--bg);
-    color: #fff;
-    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    color: var(--text);
+    font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
   }
-  .header {
+
+  /* ===================== نوار بالای صفحه ===================== */
+  .top-nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
-  .title { font-size: 20px; font-weight: 800; margin: 0; }
-  .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .subtitle.vip-active { color: var(--emerald); }
-  .subtitle.vip-idle { color: var(--gold-light); }
-  .subtitle.err { color: var(--danger); }
-  .pill-btn {
-    border-radius: 999px;
-    padding: 6px 13px;
-    font-size: 12px;
-    font-weight: 700;
-    border: 1px solid var(--primary);
-    background: rgba(155,135,245,0.18);
-    color: #fff;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .tabs {
+  .seg-tabs {
+    flex: 1;
     display: flex;
-    gap: 6px;
-    padding: 4px;
-    border-radius: 16px;
-    background: #0e0f15;
-    border: 1px solid #232634;
-    margin-bottom: 12px;
+    gap: 3px;
+    padding: 3.5px;
+    border-radius: 13px;
+    background: var(--surface);
+    border: 1px solid var(--line);
   }
-  .tab {
+  .seg-tab {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 9px 6px;
-    border-radius: 12px;
-    font-size: 12.5px;
+    gap: 5px;
+    height: 35px;
+    border-radius: 10px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--muted);
-    border: 1px solid transparent;
     cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s ease, color .15s ease;
   }
-  .tab.free-on {
-    background: rgba(155,135,245,0.18);
-    border-color: rgba(155,135,245,0.65);
+  .seg-tab.on {
+    background: var(--surface-3);
     color: #fff;
+    font-weight: 800;
   }
-  .tab.vip-on {
-    background: rgba(245,183,0,0.18);
-    border-color: rgba(245,183,0,0.75);
-    color: #fff;
+  .seg-tab.vip.on {
+    background: rgba(245,183,0,0.16);
+    color: var(--gold-soft);
   }
-  .tab.vip-on.active {
-    background: rgba(16,232,112,0.18);
-    border-color: rgba(16,232,112,0.75);
+  .seg-tab.vip.on.active {
+    background: rgba(22,219,101,0.16);
+    color: var(--green);
   }
-
-  .smart-card {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 18px;
-    margin-bottom: 12px;
-    text-align: right;
-    cursor: pointer;
-    background: linear-gradient(135deg, rgba(155,135,245,0.14) 0%, #121420 55%, #0c0d14 100%);
-    border: 1px solid rgba(155,135,245,0.45);
-    box-shadow: 0 8px 22px rgba(0,0,0,0.36);
-    transition: transform .1s ease, border-color .2s ease;
-  }
-  .smart-card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 16%; right: 16%; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(155,135,245,0.65), transparent);
-    pointer-events: none;
-  }
-  .smart-card.vip {
-    background: linear-gradient(135deg, rgba(245,183,0,0.14) 0%, #15131c 52%, #0c0d12 100%);
-    border-color: rgba(245,183,0,0.52);
-  }
-  .smart-card.vip::before {
-    background: linear-gradient(90deg, transparent, rgba(255,224,130,0.65), transparent);
-  }
-  .smart-card:active { transform: scale(0.985); }
-  .smart-card.scanning {
-    pointer-events: none;
-    border-color: rgba(16,232,112,0.6);
-  }
-  .smart-card.scanning::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,0.07) 50%, transparent 75%);
-    animation: smartSweep 1.3s linear infinite;
-    pointer-events: none;
-  }
-  @keyframes smartSweep {
-    0% { transform: translateX(100%); }
-    100% { transform: translateX(-100%); }
-  }
-  .smart-left {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-width: 0;
-    flex: 1;
-  }
-  .smart-ico {
-    position: relative;
-    width: 40px;
-    height: 40px;
+  .nav-ico-btn {
+    width: 42px;
+    height: 42px;
     border-radius: 13px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(155,135,245,0.16);
-    border: 1px solid rgba(155,135,245,0.45);
-    color: #c4b5fd;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: #d6dbe6;
+    cursor: pointer;
+    transition: transform .1s ease, border-color .15s ease;
   }
-  .smart-card.vip .smart-ico {
-    background: linear-gradient(135deg, rgba(245,183,0,0.22), rgba(20,16,8,0.85));
-    border-color: rgba(245,183,0,0.6);
-    color: var(--gold-light);
+  .nav-ico-btn.on {
+    border-color: var(--gold);
+    color: var(--gold);
   }
-  .smart-card.scanning .smart-ico {
-    background: rgba(16,232,112,0.16);
-    border-color: rgba(16,232,112,0.65);
-    color: var(--emerald);
-  }
-  .smart-pulse {
-    position: absolute;
-    inset: -3px;
-    border-radius: 15px;
-    border: 1.5px solid var(--emerald);
-    opacity: 0;
-    animation: radarPulse 1.2s ease-out infinite;
-  }
-  @keyframes radarPulse {
-    0% { transform: scale(0.88); opacity: 0.85; }
-    100% { transform: scale(1.22); opacity: 0; }
-  }
-  .smart-txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-  .smart-title {
-    font-size: 13px;
-    font-weight: 800;
-    color: #fff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .smart-sub {
-    font-size: 10.5px;
-    color: #9ba3b8;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .smart-card.vip .smart-sub { color: rgba(255,224,130,0.74); }
-  .smart-card.scanning .smart-sub { color: var(--emerald); }
-  .smart-pill {
-    flex-shrink: 0;
-    display: inline-flex;
+  .nav-ico-btn:active { transform: scale(0.93); }
+
+  /* کادر جست‌وجو */
+  .search-wrap {
+    display: flex;
     align-items: center;
-    gap: 5px;
-    padding: 7px 12px;
-    border-radius: 12px;
+    gap: 9px;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 13px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    margin-bottom: 14px;
+  }
+  .search-wrap svg { color: var(--muted); flex-shrink: 0; }
+  .search-inp {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .search-inp::placeholder { color: #676e80; }
+  .search-x {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); color: #cbd5e1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; cursor: pointer;
+  }
+
+  /* نوار اتصال فعال (مینیمال و واقعی) */
+  .active-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    background: #0d1a13;
+    border: 1px solid rgba(22,219,101,0.38);
+    cursor: pointer;
+  }
+  .active-bar-left {
+    display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;
+  }
+  .active-bar-ico {
+    width: 38px; height: 38px; border-radius: 10px; overflow: hidden; flex-shrink: 0;
+    background: var(--surface-2);
+  }
+  .active-bar-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pulse-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 0 0 rgba(22,219,101,0.75);
+    animation: livePulse 1.6s infinite; flex-shrink: 0;
+  }
+  @keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(22,219,101,0.7); }
+    70% { box-shadow: 0 0 0 7px rgba(22,219,101,0); }
+    100% { box-shadow: 0 0 0 0 rgba(22,219,101,0); }
+  }
+  .active-bar-title {
+    font-size: 13px; font-weight: 800; color: #fff;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .active-bar-sub {
+    font-size: 10.5px; color: #8ceba9; margin-top: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .stop-mini {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 9px;
+    border: none;
+    background: rgba(255,82,82,0.16);
+    color: #ff8f8f;
+    font-family: inherit;
     font-size: 11px;
     font-weight: 800;
-    color: #fff;
-    background: rgba(155,135,245,0.22);
-    border: 1px solid rgba(155,135,245,0.55);
+    cursor: pointer;
   }
-  .smart-card.vip .smart-pill {
-    color: #140e00;
-    border: none;
-    background: linear-gradient(90deg, #ffe082, #f5b700);
-  }
-  .smart-card.scanning .smart-pill {
-    color: var(--emerald);
-    background: rgba(16,232,112,0.14);
-    border: 1px solid rgba(16,232,112,0.5);
-  }
-  .spin-ring {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    border: 2px solid rgba(16,232,112,0.25);
-    border-top-color: var(--emerald);
-    animation: spin360 .75s linear infinite;
-  }
-  @keyframes spin360 { to { transform: rotate(360deg); } }
 
-  .ping-badge {
-    display: inline-flex;
+  /* ===================== ریل افقی پوسترهای بزرگ (قابل کشیدن) ===================== */
+  .sec-row {
+    display: flex;
     align-items: center;
-    gap: 5px;
-    padding: 4px 8px;
-    border-radius: 10px;
-    font-size: 10.5px;
-    font-weight: 800;
-    font-family: monospace;
-    background: rgba(16,232,112,0.10);
-    color: #10e870;
-    border: 1px solid rgba(16,232,112,0.34);
-    white-space: nowrap;
+    justify-content: space-between;
+    margin: 2px 2px 10px;
   }
-  .ping-badge .pdot {
-    width: 5px; height: 5px; border-radius: 50%; background: #10e870;
-    box-shadow: 0 0 6px #10e870;
-  }
-  .ping-badge.mid { background: rgba(245,183,0,0.10); color: #ffe082; border-color: rgba(245,183,0,0.38); }
-  .ping-badge.mid .pdot { background: #f5b700; box-shadow: 0 0 6px #f5b700; }
-  .ping-badge.bad { background: rgba(255,82,82,0.10); color: #ff8a8a; border-color: rgba(255,82,82,0.38); }
-  .ping-badge.bad .pdot { background: #ff5252; box-shadow: 0 0 6px #ff5252; }
+  .sec-title { font-size: 15px; font-weight: 800; color: #fff; }
+  .sec-sub { font-size: 11px; font-weight: 600; color: var(--muted); }
 
-  .vip-hero {
+  .poster-rail {
+    display: flex;
+    gap: 11px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 -16px 22px;
+    padding: 0 16px 4px;
+    scrollbar-width: none;
+  }
+  .poster-rail::-webkit-scrollbar { display: none; }
+
+  .poster-card {
     position: relative;
+    flex: 0 0 82%;
+    height: 176px;
+    border-radius: 20px;
     overflow: hidden;
-    border-radius: 24px;
-    padding: 16px;
-    margin-bottom: 12px;
-    background: linear-gradient(135deg, #1f170d 0%, #12131c 52%, #08090d 100%);
-    border: 1.25px solid rgba(245,183,0,0.82);
-    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    scroll-snap-align: center;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+    transition: transform .12s ease;
   }
-  .vip-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 88% 15%, rgba(245,183,0,0.22), transparent 58%),
-      radial-gradient(circle at 14% 80%, rgba(16,232,112,0.09), transparent 46%);
-    pointer-events: none;
-  }
-  .vip-hero::after {
-    content: "";
-    position: absolute;
-    top: 0; left: 12%; right: 12%; height: 1.5px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.34), transparent);
-    pointer-events: none;
-  }
-  .vip-radar {
+  .poster-card:active { transform: scale(0.98); }
+  .poster-card.live { border-color: rgba(22,219,101,0.65); }
+  .poster-img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .poster-grad {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8,9,12,0.05) 18%, rgba(8,9,12,0.92) 100%);
+  }
+  .poster-top {
+    position: absolute;
+    top: 11px; right: 11px;
+    z-index: 2;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .poster-pill {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 800;
+    background: rgba(8,9,12,0.68);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .poster-card.live .poster-pill {
+    color: var(--green);
+    border-color: rgba(22,219,101,0.55);
+  }
+  .poster-foot {
+    position: absolute;
+    left: 13px; right: 13px; bottom: 13px;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .poster-name {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+  }
+  .poster-meta {
+    font-size: 11px;
+    color: rgba(255,255,255,0.78);
+    margin-top: 2px;
+  }
+  .poster-cta {
+    flex-shrink: 0;
+    height: 34px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    background: var(--gold);
+    color: #0b0c0f;
+    cursor: pointer;
+  }
+  .poster-cta.on {
+    background: var(--green);
+    color: #04150a;
+  }
+
+  /* ===================== لیست تمیز بازی‌ها (بدون کادرهای تکراری) ===================== */
+  .game-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .game-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 11px 2px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: opacity .1s ease;
+  }
+  .game-item:last-child { border-bottom: none; }
+  .game-item:active { opacity: 0.78; }
+
+  .g-icon {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--surface-2);
+    border: 1px solid rgba(255,255,255,0.09);
+  }
+  .game-item.live .g-icon {
+    border-color: var(--green);
+  }
+  .g-icon.loading::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.08) 50%, transparent 80%);
+    animation: shimmer 1.2s infinite;
+  }
+  @keyframes shimmer { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+  .g-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .g-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .g-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .g-desc {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .g-srv-tag {
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .g-action {
+    flex-shrink: 0;
+    min-width: 72px;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    color: #fff;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .08s ease;
+  }
+  .g-action:active { transform: scale(0.93); }
+  .g-action.on {
+    border-color: rgba(22,219,101,0.5);
+    background: rgba(22,219,101,0.16);
+    color: var(--green);
+  }
+
+  /* ===================== صفحه اختصاصی بازی (تمام‌صفحه بومی اندروید) ===================== */
+  .detail-page {
+    animation: slideIn .18s ease-out;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .detail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 11px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .back-btn:active { transform: scale(0.95); }
+  .detail-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--line);
+  }
+  .detail-status.live {
+    background: rgba(22,219,101,0.12);
+    color: var(--green);
+    border-color: rgba(22,219,101,0.42);
+  }
+
+  /* کارت هدر صفحه اختصاصی بازی */
+  .detail-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 18px 16px;
+    margin-bottom: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+  }
+  .detail-hero.live { border-color: rgba(22,219,101,0.52); }
+  .detail-blur {
+    position: absolute;
+    inset: -20px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(28px) saturate(1.3);
+    opacity: 0.22;
     pointer-events: none;
   }
-  .vip-inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; }
+  .detail-hero-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .detail-head-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .detail-ico {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--surface-2);
+    border: 1.4px solid rgba(255,255,255,0.18);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.45);
+  }
+  .detail-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .detail-name { font-size: 18px; font-weight: 900; color: #fff; line-height: 1.25; }
+  .detail-fa { font-size: 12px; color: #b5bccb; margin-top: 3px; }
+  .detail-route-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(0,0,0,0.35);
+    color: var(--gold-soft);
+  }
+  .detail-hero.live .detail-route-meta { color: var(--green); }
+
+  /* دکمه اصلی بزرگ لمسی */
+  .primary-cta {
+    width: 100%;
+    height: 48px;
+    border-radius: 14px;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    background: var(--gold);
+    color: #0b0c0f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform .1s ease;
+  }
+  .primary-cta:active { transform: scale(0.98); }
+  .primary-cta.connected {
+    background: rgba(255,82,82,0.15);
+    color: #ff9494;
+    border: 1px solid rgba(255,82,82,0.42);
+  }
+
+  /* ردیف تست هوشمند داخل صفحه بازی */
+  .auto-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .auto-row:active { transform: scale(0.985); }
+  .auto-row.scanning { border-color: rgba(22,219,101,0.55); }
+  .auto-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .auto-ico {
+    width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(245,183,0,0.12); color: var(--gold);
+  }
+  .auto-row.scanning .auto-ico { background: rgba(22,219,101,0.14); color: var(--green); }
+  .auto-title { font-size: 13px; font-weight: 800; color: #fff; }
+  .auto-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .auto-pill {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface-2);
+    color: var(--gold-soft);
+  }
+
+  /* گروه سرورهای داخل صفحه بازی */
+  .srv-group {
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .srv-group-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 13px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: background .12s ease;
+  }
+  .srv-group-row:last-child { border-bottom: none; }
+  .srv-group-row:active { background: rgba(255,255,255,0.03); }
+  .srv-group-row.active { background: rgba(22,219,101,0.09); }
+  .srv-flag {
+    width: 40px; height: 26px; border-radius: 6px; overflow: hidden; flex-shrink: 0;
+    background: var(--surface-2); border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; color: var(--gold-soft);
+  }
+  .srv-flag img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .srv-group-info { flex: 1; min-width: 0; }
+  .srv-group-name { font-size: 13.5px; font-weight: 800; color: #fff; }
+  .srv-group-row.vip .srv-group-name { color: var(--gold-soft); }
+  .srv-group-row.active .srv-group-name { color: var(--green); }
+  .srv-group-sub { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+
+  .radio-dot {
+    width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+    border: 1.5px solid #4e5668;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .radio-dot.on {
+    border-color: var(--green);
+    background: var(--green);
+    color: #04150a;
+  }
+  .radio-dot.lock {
+    border-color: rgba(245,183,0,0.45);
+    background: rgba(245,183,0,0.12);
+    color: var(--gold-soft);
+    width: 26px; height: 26px;
+  }
+
+  /* ===================== استایل هماهنگ تب‌های رایگان و VIP ===================== */
+  .ping-badge {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3.5px 8px; border-radius: 8px;
+    font-size: 10.5px; font-weight: 800; font-family: ui-monospace, monospace;
+    background: rgba(22,219,101,0.11); color: var(--green); white-space: nowrap;
+  }
+  .ping-badge .pdot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+  .ping-badge.mid { background: rgba(245,183,0,0.12); color: var(--gold-soft); }
+  .ping-badge.mid .pdot { background: var(--gold); }
+  .ping-badge.bad { background: rgba(255,82,82,0.12); color: #ff8a8a; }
+  .ping-badge.bad .pdot { background: var(--red); }
+
+  .spin-ring {
+    width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid rgba(22,219,101,0.25); border-top-color: var(--green);
+    animation: spin360 .75s linear infinite;
+  }
+  @keyframes spin360 { to { transform: rotate(360deg); } }
+
+  .vip-card-hero {
+    border-radius: 22px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: linear-gradient(145deg, #1b1710 0%, #12141a 55%, #0e1015 100%);
+    border: 1px solid rgba(245,183,0,0.52);
+  }
+  .vip-inner { display: flex; flex-direction: column; gap: 14px; }
   .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .row { display: flex; align-items: center; gap: 8px; }
   .crown-box {
-    width: 44px; height: 44px; border-radius: 14px;
-    background: linear-gradient(135deg, rgba(245,183,0,0.30), #1a1408);
-    border: 1.1px solid rgba(245,183,0,0.75);
-    color: var(--gold-light);
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 42px; height: 42px; border-radius: 13px;
+    background: rgba(245,183,0,0.16); border: 1px solid rgba(245,183,0,0.48);
+    color: var(--gold-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
-  .pass-tag {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 10.5px; font-weight: 900; color: var(--gold-light); letter-spacing: 0.9px;
-  }
-  .hero-title { font-size: 15px; font-weight: 800; color: #fff; margin-top: 2px; }
-  .badge-gold {
-    padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
-    color: var(--gold-light); background: rgba(245,183,0,0.14); border: 1px solid rgba(245,183,0,0.5);
-    white-space: nowrap;
-  }
-  .badge-active {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 900; letter-spacing: 0.8px;
-    color: var(--emerald); background: rgba(16,232,112,0.14); border: 0.9px solid rgba(16,232,112,0.55);
-  }
-  .dot { width: 5.5px; height: 5.5px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .pass-tag { font-size: 10px; font-weight: 800; color: var(--gold-soft); letter-spacing: 0.8px; }
+  .hero-vip-title { font-size: 15px; font-weight: 800; color: #fff; margin-top: 2px; }
+  .badge-gold { padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800; color: var(--gold-soft); background: rgba(245,183,0,0.14); }
+  .badge-active { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; color: var(--green); background: rgba(22,219,101,0.14); }
   .chips { display: flex; gap: 6px; }
   .chip {
     flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;
-    padding: 6px 5px; border-radius: 10px; font-size: 10px; font-weight: 700; color: #e2e8f0;
-    background: rgba(0,0,0,0.36); border: 0.9px solid rgba(255,255,255,0.12);
-    white-space: nowrap;
+    padding: 7px 5px; border-radius: 10px; font-size: 10.5px; font-weight: 700; color: #e2e6f0;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--line); white-space: nowrap;
   }
-  .chip.gold { border-color: rgba(245,183,0,0.38); }
-  .chip.emerald { border-color: rgba(16,232,112,0.38); }
-  .chip.cyan { border-color: rgba(0,229,255,0.38); }
-
-  .btn-row { display: flex; gap: 10px; }
+  .dot { width: 5.5px; height: 5.5px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .btn-row { display: flex; gap: 9px; }
   .btn-gold {
     flex: 1.1; display: flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 11px 10px; border-radius: 14px; border: none; font-size: 12.5px; font-weight: 900;
-    color: #140e00;
-    background: linear-gradient(90deg, #ffe699 0%, #f5b700 52%, #d98a00 100%);
-    cursor: pointer;
+    height: 42px; border-radius: 13px; border: none; font-family: inherit; font-size: 12.5px; font-weight: 900;
+    color: #0b0c0f; background: var(--gold); cursor: pointer;
   }
-  .btn-gold:active { transform: scale(0.985); }
   .btn-outline-gold {
     flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 10.5px 10px; border-radius: 14px; font-size: 12.5px; font-weight: 800;
-    color: var(--gold-light);
-    background: rgba(255,255,255,0.06);
-    border: 1.1px solid rgba(245,183,0,0.65);
-    cursor: pointer;
+    height: 42px; border-radius: 13px; font-family: inherit; font-size: 12.5px; font-weight: 800;
+    color: var(--gold-soft); background: rgba(255,255,255,0.04); border: 1px solid rgba(245,183,0,0.48); cursor: pointer;
   }
-  .btn-outline-gold:active { transform: scale(0.985); }
   .btn-danger {
-    padding: 9px 14px; border-radius: 13px; font-size: 12px; font-weight: 700;
-    color: #ff8a8a; background: rgba(255,82,82,0.10); border: 1px solid rgba(255,82,82,0.35);
-    cursor: pointer;
+    height: 42px; padding: 0 14px; border-radius: 13px; font-family: inherit; font-size: 12px; font-weight: 800;
+    color: #ff8a8a; background: rgba(255,82,82,0.12); border: none; cursor: pointer;
   }
-  .gauge-wrap { position: relative; width: 74px; height: 74px; flex-shrink: 0; }
-  .gauge-text {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-  }
-  .gauge-num { font-size: 21px; font-weight: 900; line-height: 22px; }
-  .gauge-lbl { font-size: 9.5px; font-weight: 700; color: var(--gold-light); }
-  .serial-bar {
-    display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    padding: 4px 8px; border-radius: 8px; font-family: monospace; font-size: 10.5px; font-weight: 700;
-    background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.1); color: var(--gold-light);
-    margin: 5px 0;
-  }
-  .mini-tag {
-    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 700;
-    background: rgba(245,183,0,0.14); border: 1px solid rgba(245,183,0,0.45); color: var(--gold-light);
-  }
-  .mini-tag.gray { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.16); color: #e2e8f0; }
-
-  .list { display: flex; flex-direction: column; gap: 10px; }
-  .srv-card {
-    display: flex; align-items: center; gap: 12px;
-    padding: 12px; border-radius: 18px;
-    background: var(--card); border: 1px solid var(--border);
-    cursor: pointer; transition: transform .08s ease;
-  }
-  .srv-card:active { transform: scale(0.985); }
-  .srv-card.vip { background: var(--vip-card); border-color: rgba(245,183,0,0.35); }
-  .srv-card.vip.unlocked { border: 1.4px solid rgba(245,183,0,0.65); }
-  .srv-card.connected { background: rgba(155,135,245,0.18); border: 1.5px solid var(--primary); }
-  .srv-card.vip.connected { background: #0e241c; border: 1.5px solid var(--emerald); }
-
-  .thumb {
-    position: relative; width: 92px; height: 54px; border-radius: 12px; overflow: hidden;
-    background: #1a1d29; border: 1.2px solid rgba(255,255,255,0.2); flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; position: relative; z-index: 1; }
-  .thumb-code {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 900; letter-spacing: 1px; color: var(--gold-light);
-  }
-  .thumb-badge {
-    position: absolute; top: 4px; right: 4px; z-index: 2;
-    padding: 2px 5px; border-radius: 6px; font-size: 8.5px; font-weight: 900;
-    background: rgba(0,0,0,0.80);
-  }
-  .thumb-badge.free { color: var(--emerald); border: 0.7px solid rgba(16,232,112,0.8); }
-  .thumb-badge.vip { color: var(--gold-light); border: 0.7px solid rgba(245,183,0,0.8); }
-
-  .srv-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-  .srv-pill {
-    align-self: flex-start; display: inline-flex; align-items: center; gap: 5px;
-    padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.4px;
-    background: rgba(255,255,255,0.07); border: 0.7px solid rgba(255,255,255,0.12); color: #cbd5e1;
-  }
-  .srv-card.vip .srv-pill { background: rgba(245,183,0,0.14); border-color: rgba(245,183,0,0.45); color: var(--gold-light); }
-  .srv-card.connected .srv-pill { background: rgba(155,135,245,0.2); border-color: var(--primary); color: var(--primary); }
-  .srv-card.vip.connected .srv-pill { background: rgba(16,232,112,0.16); border-color: var(--emerald); color: var(--emerald); }
-
-  .srv-name { font-size: 14px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .srv-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.3px; }
-  .srv-card.vip .srv-sub { color: rgba(255,224,130,0.80); font-weight: 600; }
-  .srv-card.vip.unlocked .srv-sub { color: #a6b0c3; }
-  .srv-card.connected .srv-sub { color: var(--primary); font-weight: 600; }
-  .srv-card.vip.connected .srv-sub { color: var(--emerald); font-weight: 600; }
-
-  .status-icon {
-    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .status-icon.ring { width: 22px; height: 22px; border: 1.5px solid #64748b; }
-  .status-icon.ring.vip { border-color: rgba(245,183,0,0.7); }
-  .status-icon.lock {
-    background: rgba(245,183,0,0.16);
-    border: 1px solid rgba(245,183,0,0.65);
-    color: var(--gold-light);
-  }
-  .status-icon.check { width: 26px; height: 26px; background: var(--primary); color: #0a0b10; }
-  .status-icon.check.vip { background: var(--emerald); color: #04140b; }
-
-  .modal-bg {
-    position: fixed; inset: 0; z-index: 999;
-    background: rgba(0,0,0,0.74); backdrop-filter: blur(4px);
-    display: none; align-items: center; justify-content: center; padding: 18px;
-  }
-  .modal-bg.open { display: flex; }
-  .modal {
-    width: 100%; max-width: 390px; border-radius: 24px; padding: 18px;
-    background: linear-gradient(180deg, #1a1626, #0b0c11);
-    border: 1.5px solid var(--gold);
-    display: flex; flex-direction: column; gap: 13px;
-  }
-  .code-input {
-    width: 100%; padding: 14px; border-radius: 14px; text-align: center;
-    background: #07080c; border: 1.3px solid rgba(245,183,0,0.65);
-    color: var(--gold-light); font-family: monospace; font-size: 16px; font-weight: 800; letter-spacing: 1.5px;
-    outline: none; user-select: text; -webkit-user-select: text;
-  }
-  .err-box {
-    padding: 8px 10px; border-radius: 10px; font-size: 11.5px; font-weight: 600;
-    background: rgba(255,82,82,0.14); border: 1px solid rgba(255,82,82,0.5); color: #ff8a8a;
-  }
-  .btn-activate {
-    width: 100%; padding: 12px; border-radius: 14px; border: none;
-    font-size: 13px; font-weight: 900; color: #04140b;
-    background: linear-gradient(90deg, #10e870, #00c853); cursor: pointer;
-  }
-  .btn-activate:disabled { background: #262a36; color: #7b8396; }
+  .gauge-wrap { position: relative; width: 70px; height: 70px; flex-shrink: 0; }
+  .gauge-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .gauge-num { font-size: 20px; font-weight: 900; line-height: 21px; }
+  .gauge-lbl { font-size: 9px; font-weight: 700; color: var(--gold-soft); }
+  .serial-bar { display: inline-flex; padding: 4px 8px; border-radius: 8px; font-family: monospace; font-size: 10.5px; font-weight: 700; background: rgba(0,0,0,0.38); color: var(--gold-soft); margin: 5px 0; }
+  .mini-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 700; background: rgba(245,183,0,0.14); color: var(--gold-soft); }
+  .mini-tag.gray { background: rgba(255,255,255,0.06); color: #d6dbe6; }
   .notice { font-size: 11px; color: #ff8a8a; font-weight: 600; }
+
+  /* مودال VIP */
+  .modal-bg { position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.80); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 18px; }
+  .modal-bg.open { display: flex; }
+  .modal { width: 100%; max-width: 390px; border-radius: 22px; padding: 18px; background: var(--surface); border: 1px solid rgba(245,183,0,0.58); display: flex; flex-direction: column; gap: 13px; }
+  .code-input { width: 100%; padding: 14px; border-radius: 13px; text-align: center; background: var(--bg); border: 1px solid rgba(245,183,0,0.55); color: var(--gold-soft); font-family: monospace; font-size: 16px; font-weight: 800; letter-spacing: 1.5px; outline: none; user-select: text; -webkit-user-select: text; }
+  .err-box { padding: 8px 10px; border-radius: 10px; font-size: 11.5px; font-weight: 600; background: rgba(255,82,82,0.14); color: #ff8a8a; }
+  .btn-activate { width: 100%; height: 45px; border-radius: 13px; border: none; font-family: inherit; font-size: 13px; font-weight: 900; color: #04150a; background: var(--green); cursor: pointer; }
+  .btn-activate:disabled { background: var(--surface-2); color: #676e80; }
+  .empty-state { text-align: center; padding: 32px 14px; color: var(--muted); font-size: 12.5px; }
 </style>
 </head>
 <body>
 
-<div class="header">
-  <div>
-    <h1 class="title">DNS Server</h1>
-    <div id="subtitle" class="subtitle">در حال بارگذاری...</div>
+<div id="topNavWrap" class="top-nav">
+  <div class="seg-tabs">
+    <div id="tabBoost" class="seg-tab on" onclick="setTab('boost')">بازی‌ها</div>
+    <div id="tabFree" class="seg-tab" onclick="setTab('free')">رایگان (3)</div>
+    <div id="tabVip" class="seg-tab vip" onclick="setTab('vip')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/>
+        <rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/>
+      </svg>
+      <span id="tabVipTxt">VIP</span>
+    </div>
   </div>
-  <div id="headerAction"></div>
+  <div id="navActionBtn" class="nav-ico-btn" onclick="toggleSearch()"></div>
 </div>
 
-<div class="tabs">
-  <div id="tabFree" class="tab free-on" onclick="setTab(false)">رایگان (3)</div>
-  <div id="tabVip" class="tab" onclick="setTab(true)">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/>
-      <rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/>
-    </svg>
-    <span id="tabVipTxt">سرورهای VIP</span>
-  </div>
-</div>
+<div id="appRoot"></div>
 
-<div id="vipBannerSlot"></div>
-<div id="smartTestSlot"></div>
-<div id="serverList" class="list"></div>
-
+<!-- مودال فعال‌سازی VIP -->
 <div id="vipModal" class="modal-bg" onclick="if(event.target===this) closeModal()">
   <div class="modal">
     <div class="row-between">
       <div class="row">
         <div class="crown-box" style="width:38px;height:38px;border-radius:11px">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffe082">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="#ffe082">
             <path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/>
             <rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/>
           </svg>
         </div>
         <div>
-          <div style="font-size:15.5px;font-weight:800">فعال‌سازی اشتراک VIP</div>
-          <div style="font-size:11px;color:#ffe082">تک‌کاربره • تایید آنلاین و فوری</div>
+          <div style="font-size:15px;font-weight:800">فعال‌سازی اشتراک VIP</div>
+          <div style="font-size:11px;color:#ffe082">تایید آنلاین و فوری</div>
         </div>
       </div>
       <div onclick="closeModal()" style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </div>
     </div>
-    <div style="font-size:12px;color:#b3bacb;line-height:1.6">
-      پس از خرید اشتراک، کد اختصاصی دریافت‌شده را در کادر زیر وارد کنید تا تمام سرورهای VIP بلافاصله برای شما باز شوند.
+    <div style="font-size:12px;color:#a5adbf;line-height:1.65">
+      کد اشتراک دریافت‌شده را وارد کنید تا تمام سرورهای اختصاصی VIP بلافاصله فعال شوند.
     </div>
     <input id="codeInput" class="code-input" dir="ltr" placeholder="مثال: BP-8492-X7" maxlength="32"
       oninput="this.value=this.value.toUpperCase().replace(/\s+/g,''); updateModalBtn()">
     <div id="modalErr" class="err-box" style="display:none"></div>
-    <button id="activateBtn" class="btn-activate" onclick="submitVipCode()">فعال‌سازی و باز کردن سرورهای VIP</button>
-    <button class="btn-outline-gold" style="width:100%" onclick="openBuy()">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="#ffe082"><path d="M13.44 1.92L4.8 13.2h6.72l-1.44 8.88L19.2 10.56h-6.72z"/></svg>
-      <span>هنوز اشتراک ندارید؟ خرید اشتراک</span>
-    </button>
+    <button id="activateBtn" class="btn-activate" onclick="submitVipCode()">فعال‌سازی اشتراک VIP</button>
+    <button class="btn-outline-gold" style="width:100%" onclick="openBuy()">هنوز اشتراک ندارید؟ خرید اشتراک</button>
   </div>
 </div>
 
 <script>
 const ICONS = {
-  lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>',
-  check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-  boltDark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#140e00"><path d="M13.44 1.92L4.8 13.2h6.72l-1.44 8.88L19.2 10.56h-6.72z"/></svg>',
-  boltMini: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13.44 1.92L4.8 13.2h6.72l-1.44 8.88L19.2 10.56h-6.72z"/></svg>',
-  speedIcon: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.34 19a10 10 0 1 1 17.32 0"/><path d="M12 14l4.2-4.2"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/></svg>',
-  keyGold: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffe082" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.2" cy="12" r="4.4"/><line x1="11.6" y1="12" x2="21.2" y2="12"/><line x1="17.8" y1="12" x2="17.8" y2="16.2"/><line x1="20.6" y1="12" x2="20.6" y2="15.3"/></svg>',
-  crownBig: '<svg width="22" height="22" viewBox="0 0 24 24" fill="#ffe082"><path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/><rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/></svg>',
-  crownSmall: '<svg width="15" height="15" viewBox="0 0 24 24" fill="#ffe082"><path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/><rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/></svg>',
-  refresh: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffe082" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
-  radarBg: '<svg class="vip-radar" viewBox="0 0 360 180" preserveAspectRatio="xMaxYMid slice"><circle cx="332" cy="90" r="62" fill="none" stroke="rgba(245,183,0,0.06)" stroke-width="1.2"/><circle cx="332" cy="90" r="124" fill="none" stroke="rgba(245,183,0,0.055)" stroke-width="1.2"/><circle cx="332" cy="90" r="186" fill="none" stroke="rgba(245,183,0,0.045)" stroke-width="1.2"/></svg>'
+  search: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  close: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+  back: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
+  lock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>',
+  check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  bolt: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M13.44 1.92L4.8 13.2h6.72l-1.44 8.88L19.2 10.56h-6.72z"/></svg>',
+  speed: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.34 19a10 10 0 1 1 17.32 0"/><path d="M12 14l4.2-4.2"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/></svg>',
+  keyGold: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffe082" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.2" cy="12" r="4.4"/><line x1="11.6" y1="12" x2="21.2" y2="12"/><line x1="17.8" y1="12" x2="17.8" y2="16.2"/><line x1="20.6" y1="12" x2="20.6" y2="15.3"/></svg>',
+  crown: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#ffe082"><path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/><rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/></svg>',
+  refresh: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffe082" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>'
 };
 
 const DEFAULT_FREE = [
-  { id: "free_tr", code: "TR", title: "TURKIYE", sub: "سرور رایگان ترکیه • اتصال پایدار", tag: "FREE ROUTE", accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png" },
-  { id: "free_ae", code: "AE", title: "UAE",     sub: "سرور رایگان امارات • خاورمیانه",  tag: "FREE ROUTE", accent: "#10e870", flag: "https://flagcdn.com/w160/ae.png" },
-  { id: "free_de", code: "DE", title: "GERMANY", sub: "سرور رایگان آلمان • سرور اروپا",   tag: "FREE ROUTE", accent: "#f5b700", flag: "https://flagcdn.com/w160/de.png" }
+  { id: "free_tr", code: "TR", title: "TURKIYE", sub: "سرور رایگان ترکیه • اتصال پایدار", tag: "FREE", accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png" },
+  { id: "free_ae", code: "AE", title: "UAE",     sub: "سرور رایگان امارات • خاورمیانه",  tag: "FREE", accent: "#16db65", flag: "https://flagcdn.com/w160/ae.png" },
+  { id: "free_de", code: "DE", title: "GERMANY", sub: "سرور رایگان آلمان • سرور اروپا",   tag: "FREE", accent: "#f5b700", flag: "https://flagcdn.com/w160/de.png" }
 ];
 
 const DEFAULT_VIP = [
-  { id: "vip_tr_1", code: "TR", title: "TURKIYE 1", sub: "PRIMARY GAMING ROUTE", tag: "VIP TURBO",    accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png", minMs: 42, maxMs: 76 },
-  { id: "vip_tr_2", code: "TR", title: "TURKIYE 2", sub: "ALTERNATE ROUTE",      tag: "STABLE ROUTE", accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png", minMs: 48, maxMs: 84 },
-  { id: "vip_de_1", code: "DE", title: "GERMANY 1", sub: "EUROPE GATEWAY",       tag: "PRO ROUTE",    accent: "#f5b700", flag: "https://flagcdn.com/w160/de.png", minMs: 52, maxMs: 88 },
-  { id: "vip_ae_1", code: "AE", title: "UAE 1",     sub: "MIDDLE EAST CORE",     tag: "LOW PING",     accent: "#10e870", flag: "https://flagcdn.com/w160/ae.png", minMs: 34, maxMs: 68 },
-  { id: "vip_ae_2", code: "AE", title: "UAE 2",     sub: "BACKUP GATEWAY",       tag: "DIRECT ROUTE", accent: "#00e5ff", flag: "https://flagcdn.com/w160/ae.png", minMs: 38, maxMs: 74 },
-  { id: "vip_qa_1", code: "QA", title: "QATAR 1",   sub: "GULF CONNECT",         tag: "FAST ROUTE",   accent: "#8a1538", flag: "https://flagcdn.com/w160/qa.png", minMs: 36, maxMs: 72 },
-  { id: "vip_bh_1", code: "BH", title: "BAHRAIN 1", sub: "GULF EDGE",            tag: "ESPORTS",      accent: "#ef4444", flag: "https://flagcdn.com/w160/bh.png", minMs: 32, maxMs: 64 }
+  { id: "vip_tr_1", code: "TR", title: "TURKIYE 1", sub: "PRIMARY GAMING ROUTE", tag: "VIP", accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png", minMs: 42, maxMs: 76 },
+  { id: "vip_tr_2", code: "TR", title: "TURKIYE 2", sub: "ALTERNATE ROUTE",      tag: "VIP", accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png", minMs: 48, maxMs: 84 },
+  { id: "vip_de_1", code: "DE", title: "GERMANY 1", sub: "EUROPE GATEWAY",       tag: "VIP", accent: "#f5b700", flag: "https://flagcdn.com/w160/de.png", minMs: 52, maxMs: 88 },
+  { id: "vip_ae_1", code: "AE", title: "UAE 1",     sub: "MIDDLE EAST CORE",     tag: "VIP", accent: "#16db65", flag: "https://flagcdn.com/w160/ae.png", minMs: 34, maxMs: 68 },
+  { id: "vip_ae_2", code: "AE", title: "UAE 2",     sub: "BACKUP GATEWAY",       tag: "VIP", accent: "#38bdf8", flag: "https://flagcdn.com/w160/ae.png", minMs: 38, maxMs: 74 },
+  { id: "vip_qa_1", code: "QA", title: "QATAR 1",   sub: "GULF CONNECT",         tag: "VIP", accent: "#8a1538", flag: "https://flagcdn.com/w160/qa.png", minMs: 36, maxMs: 72 },
+  { id: "vip_bh_1", code: "BH", title: "BAHRAIN 1", sub: "GULF EDGE",            tag: "VIP", accent: "#ef4444", flag: "https://flagcdn.com/w160/bh.png", minMs: 32, maxMs: 64 }
+];
+
+const POSTER_GAMES = [
+  {
+    gameId: "pubg",
+    title: "PUBG MOBILE",
+    meta: "خاورمیانه و اروپا",
+    img: "https://raw.githubusercontent.com/balochping/App-Assets/refs/heads/main/Pubg.jpg",
+    pos: "center 22%"
+  },
+  {
+    gameId: "codm",
+    title: "CALL OF DUTY: MOBILE",
+    meta: "بتل رویال و مولتی‌پلیر",
+    img: "https://raw.githubusercontent.com/balochping/App-Assets/refs/heads/main/Calloff.jpg",
+    pos: "center 18%"
+  },
+  {
+    gameId: "cs2",
+    title: "COUNTER-STRIKE 2",
+    meta: "سرور مستقیم اروپا",
+    img: "https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg",
+    pos: "center 30%"
+  }
+];
+
+const GAMES = [
+  {
+    id: "pubg", appId: "1330123889",
+    name: "PUBG Mobile", faName: "پابجی موبایل",
+    genre: "Battle Royale • خاورمیانه / اروپا",
+    preferCodes: ["AE", "BH", "QA", "TR", "IR", "DE"],
+    fallbackImg: "https://raw.githubusercontent.com/balochping/App-Assets/refs/heads/main/Pubg.jpg"
+  },
+  {
+    id: "codm", appId: "1287282214",
+    name: "Call of Duty®: Mobile", faName: "کالاف دیوتی موبایل",
+    genre: "FPS • Battle Royale",
+    preferCodes: ["AE", "TR", "IR", "BH", "DE"],
+    fallbackImg: "https://raw.githubusercontent.com/balochping/App-Assets/refs/heads/main/Calloff.jpg"
+  },
+  {
+    id: "freefire", appId: "1300146617",
+    name: "Free Fire", faName: "فری فایر",
+    genre: "Battle Royale • MENA",
+    preferCodes: ["AE", "BH", "TR", "IR"],
+    fallbackImg: ""
+  },
+  {
+    id: "efootball", appId: "1117270703",
+    name: "eFootball™", faName: "ای فوتبال",
+    genre: "Football • اتصال مستقیم",
+    preferCodes: ["DE", "TR", "AE", "IR"],
+    fallbackImg: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1665460/library_600x900.jpg"
+  },
+  {
+    id: "brawl", appId: "1229016807",
+    name: "Brawl Stars", faName: "براول استارز",
+    genre: "MOBA • Supercell",
+    preferCodes: ["DE", "TR", "AE"],
+    fallbackImg: ""
+  },
+  {
+    id: "clash", appId: "1053012308",
+    name: "Clash Royale", faName: "کلش رویال",
+    genre: "Strategy • Supercell",
+    preferCodes: ["DE", "TR", "AE"],
+    fallbackImg: ""
+  },
+  {
+    id: "coc", appId: "529479190",
+    name: "Clash of Clans", faName: "کلش آف کلنز",
+    genre: "Strategy • Supercell",
+    preferCodes: ["DE", "TR", "AE"],
+    fallbackImg: ""
+  },
+  {
+    id: "mlbb", appId: "1160056295",
+    name: "Mobile Legends: Bang Bang", faName: "موبایل لجندز",
+    genre: "5v5 MOBA",
+    preferCodes: ["AE", "BH", "QA", "TR"],
+    fallbackImg: ""
+  },
+  {
+    id: "standoff2", appId: "1359706682",
+    name: "Standoff 2", faName: "استندآف ۲",
+    genre: "Tactical FPS",
+    preferCodes: ["TR", "DE", "AE"],
+    fallbackImg: ""
+  },
+  {
+    id: "fcmobile", appId: "1094930513",
+    name: "EA SPORTS FC™ Mobile", faName: "فیفا موبایل",
+    genre: "Football • اروپا",
+    preferCodes: ["DE", "TR", "AE"],
+    fallbackImg: "https://cdn.akamai.steamstatic.com/steam/apps/2195250/library_600x900.jpg"
+  },
+  {
+    id: "cs2", appId: "",
+    name: "Counter-Strike 2", faName: "کانتر ۲",
+    genre: "Tactical FPS • اروپا",
+    preferCodes: ["DE", "TR", "AE"],
+    fallbackImg: "https://cdn.akamai.steamstatic.com/steam/apps/730/library_600x900.jpg"
+  }
 ];
 
 const INJECTED = (window.__BP_SERVER_LISTS && typeof window.__BP_SERVER_LISTS === "object") ? window.__BP_SERVER_LISTS : {};
@@ -557,9 +874,54 @@ const CONFIG = {
   VIP_SERVERS: (Array.isArray(INJECTED.vip) && INJECTED.vip.length) ? INJECTED.vip : DEFAULT_VIP
 };
 
-let selectedVipTab = false;
+let itunesIcons = {};
+let iconsFetchDone = false;
+try {
+  const saved = localStorage.getItem("bp_itunes_icons_v2");
+  if (saved) itunesIcons = JSON.parse(saved) || {};
+} catch (e) {}
+
+function getGameIcon(g) {
+  if (!g) return "";
+  if (g.appId && itunesIcons[g.appId]) return itunesIcons[g.appId];
+  return g.fallbackImg || "";
+}
+
+window.bpOnItunesIcons = function(data) {
+  iconsFetchDone = true;
+  try {
+    if (data && Array.isArray(data.results)) {
+      for (let i = 0; i < data.results.length; i++) {
+        const r = data.results[i];
+        const tid = String(r.trackId || "");
+        const art = r.artworkUrl512 || (r.artworkUrl100 ? r.artworkUrl100.replace("100x100bb", "512x512bb") : "");
+        if (tid && art) itunesIcons[tid] = art;
+      }
+      try { localStorage.setItem("bp_itunes_icons_v2", JSON.stringify(itunesIcons)); } catch (e) {}
+    }
+  } catch (e) {}
+  render();
+};
+
+function fetchOfficialIcons() {
+  const ids = GAMES.filter(function(g) { return !!g.appId; }).map(function(g) { return g.appId; });
+  if (!ids.length) { iconsFetchDone = true; return; }
+  const s = document.createElement("script");
+  s.src = "https://itunes.apple.com/lookup?id=" + ids.join(",") + "&callback=bpOnItunesIcons";
+  s.onerror = function() { iconsFetchDone = true; render(); };
+  document.head.appendChild(s);
+  setTimeout(function() { if (!iconsFetchDone) { iconsFetchDone = true; render(); } }, 4000);
+}
+
+let activeTab = "boost";      // "boost" | "free" | "vip"
+let openedGameId = null;      // null = صفحه اصلی، در غیر این صورت صفحه اختصاصی همون بازی
+let searchOpen = false;
+let searchQuery = "";
 let modalOpen = false;
 let vipFakePings = {};
+let activeGameId = "";
+try { activeGameId = localStorage.getItem("bp_boosted_game") || ""; } catch (e) {}
+
 let appState = {
   activeId: null, isSyncing: false, syncFailed: false,
   isTestingPing: false, testingServerId: null, pings: {},
@@ -571,30 +933,72 @@ let appState = {
 function escHtml(v) {
   return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
-
 function escJs(v) {
   return String(v == null ? "" : v).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
 }
-
 function randMs(min, max, prev) {
   let v = Math.floor(Math.random() * (max - min + 1)) + min;
-  if (v === prev && max > min) {
-    v = (v < max) ? v + 1 : v - 1;
-  }
+  if (v === prev && max > min) v = (v < max) ? v + 1 : v - 1;
   return v;
 }
-
-function regenVipFakePings(onlyId) {
+function regenVipPings(onlyId) {
   for (let i = 0; i < CONFIG.VIP_SERVERS.length; i++) {
     const s = CONFIG.VIP_SERVERS[i];
     if (onlyId && s.id !== onlyId) continue;
     vipFakePings[s.id] = randMs(s.minMs || 35, s.maxMs || 85, vipFakePings[s.id]);
   }
 }
-
-regenVipFakePings();
+regenVipPings();
 
 function native() { return window.BPNative || null; }
+
+function findGame(id) {
+  for (let i = 0; i < GAMES.length; i++) {
+    if (GAMES[i].id === id) return GAMES[i];
+  }
+  return GAMES[0];
+}
+
+function findServer(id) {
+  if (!id) return null;
+  for (let i = 0; i < CONFIG.VIP_SERVERS.length; i++) {
+    if (CONFIG.VIP_SERVERS[i].id === id) return { srv: CONFIG.VIP_SERVERS[i], isVip: true };
+  }
+  for (let i = 0; i < CONFIG.FREE_SERVERS.length; i++) {
+    if (CONFIG.FREE_SERVERS[i].id === id) return { srv: CONFIG.FREE_SERVERS[i], isVip: false };
+  }
+  return null;
+}
+
+function bestServerForGame(game) {
+  const vipOn = !!(appState.vip && appState.vip.active);
+  const list = vipOn ? CONFIG.VIP_SERVERS : CONFIG.FREE_SERVERS;
+  if (!list || !list.length) return null;
+
+  let bestByPing = null;
+  let bestMs = 999999;
+  for (let i = 0; i < list.length; i++) {
+    const s = list[i];
+    const ms = vipOn ? vipFakePings[s.id] : (appState.pings ? appState.pings[s.id] : null);
+    if (typeof ms === "number" && ms > 0 && ms < bestMs) {
+      bestMs = ms;
+      bestByPing = s;
+    }
+  }
+  if (bestByPing) return { srv: bestByPing, isVip: vipOn };
+
+  if (game && Array.isArray(game.preferCodes)) {
+    for (let c = 0; c < game.preferCodes.length; c++) {
+      const want = game.preferCodes[c].toUpperCase();
+      for (let i = 0; i < list.length; i++) {
+        if (String(list[i].code || "").toUpperCase() === want) {
+          return { srv: list[i], isVip: vipOn };
+        }
+      }
+    }
+  }
+  return { srv: list[0], isVip: vipOn };
+}
 
 window.onNativeState = function(raw) {
   try {
@@ -603,75 +1007,119 @@ window.onNativeState = function(raw) {
     const wasTesting = !!appState.isTestingPing;
     const prevTestingId = appState.testingServerId;
     appState = next;
-    if (wasTesting && !appState.isTestingPing && selectedVipTab) {
-      regenVipFakePings();
+    if (wasTesting && !appState.isTestingPing) {
+      regenVipPings();
     } else if (prevTestingId && !appState.testingServerId && String(prevTestingId).indexOf("vip_") === 0) {
-      regenVipFakePings(prevTestingId);
+      regenVipPings(prevTestingId);
     }
     if (!wasActive && appState.vip && appState.vip.active && modalOpen) {
       modalOpen = false;
-      selectedVipTab = true;
-      regenVipFakePings();
+      regenVipPings();
       document.getElementById("vipModal").classList.remove("open");
     }
     render();
   } catch (e) {}
 };
 
-function setTab(isVip) {
-  selectedVipTab = isVip;
-  if (isVip) regenVipFakePings();
+function setTab(tab) {
+  activeTab = tab;
+  openedGameId = null;
+  if (tab !== "boost") {
+    searchOpen = false;
+    searchQuery = "";
+  }
+  if (tab === "vip") regenVipPings();
   render();
 }
 
-function openModal() {
-  modalOpen = true;
-  const inp = document.getElementById("codeInput");
-  if (!inp.value && appState.savedCode) inp.value = appState.savedCode;
-  document.getElementById("vipModal").classList.add("open");
-  if (native() && native().clearVipError) native().clearVipError();
-  updateModalBtn();
-}
-
-function closeModal() {
-  if (appState.isActivating) return;
-  modalOpen = false;
-  document.getElementById("vipModal").classList.remove("open");
-}
-
-function updateModalBtn() {
-  const btn = document.getElementById("activateBtn");
-  const val = document.getElementById("codeInput").value.trim();
-  btn.disabled = !val || appState.isActivating;
-  btn.textContent = appState.isActivating ? "در حال بررسی آنلاین..." : "فعال‌سازی و باز کردن سرورهای VIP";
-}
-
-function submitVipCode() {
-  const val = document.getElementById("codeInput").value.trim();
-  if (!val || appState.isActivating) return;
-  if (native()) native().activateVip(val);
-}
-
-function openBuy() {
-  if (native()) native().openUrl(CONFIG.TELEGRAM_URL);
-}
-
-function doRefreshVip() {
-  regenVipFakePings();
+function toggleSearch() {
+  if (openedGameId) {
+    closeGameDetail();
+    return;
+  }
+  searchOpen = !searchOpen;
+  if (!searchOpen) searchQuery = "";
   render();
-  if (native()) native().refreshVip();
+  if (searchOpen) {
+    setTimeout(function() {
+      const inp = document.getElementById("gameSearchInp");
+      if (inp) inp.focus();
+    }, 30);
+  }
 }
 
-function runSmartTest() {
+function onSearchType(val) {
+  searchQuery = val;
+  renderGamesListOnly();
+}
+
+function clearSearch() {
+  searchQuery = "";
+  const inp = document.getElementById("gameSearchInp");
+  if (inp) { inp.value = ""; inp.focus(); }
+  renderGamesListOnly();
+}
+
+// باز کردن صفحه اختصاصی یک بازی (تمام‌صفحه بومی)
+function openGameDetail(gameId) {
+  openedGameId = gameId;
+  window.scrollTo(0, 0);
+  render();
+}
+
+function closeGameDetail() {
+  openedGameId = null;
+  window.scrollTo(0, 0);
+  render();
+}
+
+// اتصال سریع یک‌لمسی برای یک بازی
+function quickToggleGame(gameId) {
+  const game = findGame(gameId);
+  if (!game) return;
+  if (appState.activeId && activeGameId === gameId) {
+    if (native()) native().disconnect();
+    return;
+  }
+  activeGameId = gameId;
+  try { localStorage.setItem("bp_boosted_game", gameId); } catch (e) {}
+  const pick = bestServerForGame(game);
+  if (!pick) return;
+  if (pick.isVip) regenVipPings(pick.srv.id);
+  render();
+  if (native()) native().connect(pick.srv.id, pick.srv.title, pick.isVip);
+}
+
+// اتصال به یک سرور خاص از داخل صفحه اختصاصی بازی
+function connectGameToServer(gameId, srvId, srvTitle, isVip) {
+  const vipOn = !!(appState.vip && appState.vip.active);
+  if (isVip) regenVipPings(srvId);
+  if (isVip && !vipOn) { openModal(); return; }
+  if (appState.isTestingPing) return;
+
+  if (appState.activeId === srvId && activeGameId === gameId) {
+    if (native()) native().disconnect();
+    return;
+  }
+  activeGameId = gameId;
+  try { localStorage.setItem("bp_boosted_game", gameId); } catch (e) {}
+  render();
+  if (native()) native().connect(srvId, srvTitle, isVip);
+}
+
+function runSmartForGame(gameId) {
   if (appState.isTestingPing || appState.testingServerId) return;
-  if (selectedVipTab) regenVipFakePings();
+  activeGameId = gameId;
+  try { localStorage.setItem("bp_boosted_game", gameId); } catch (e) {}
+  const vipOn = !!(appState.vip && appState.vip.active);
+  if (vipOn) regenVipPings();
   if (native() && typeof native().smartTest === "function") {
-    native().smartTest(selectedVipTab);
+    native().smartTest(vipOn);
   }
 }
 
 function clickServer(id, title, isVip) {
-  if (isVip) regenVipFakePings(id);
+  if (isVip) regenVipPings(id);
   if (isVip && !(appState.vip && appState.vip.active)) { render(); openModal(); return; }
   if (appState.isTestingPing) return;
   if (appState.activeId === id) {
@@ -682,165 +1130,402 @@ function clickServer(id, title, isVip) {
   }
 }
 
-function render() {
-  const vipOn = !!(appState.vip && appState.vip.active);
-  const sub = document.getElementById("subtitle");
-  sub.className = "subtitle";
-  if (appState.isSyncing && !selectedVipTab) {
-    sub.textContent = "در حال دریافت سرورهای رمزنگاری‌شده...";
-  } else if (appState.syncFailed && !selectedVipTab) {
-    sub.textContent = "خطا در ارتباط با سرور • اینترنت را بررسی کنید";
-    sub.classList.add("err");
-  } else if (selectedVipTab && vipOn) {
-    sub.textContent = "اشتراک VIP فعال • " + appState.vip.daysLeft + " روز باقی‌مانده • نامحدود";
-    sub.classList.add("vip-active");
-  } else if (selectedVipTab) {
-    sub.textContent = CONFIG.VIP_SERVERS.length + " سرور اختصاصی VIP • حجم نامحدود";
-    sub.classList.add("vip-idle");
-  } else {
-    sub.textContent = CONFIG.FREE_SERVERS.length + " سرور رایگان • انتخاب هوشمند کمترین پینگ";
-  }
+function runSmartTest() {
+  if (appState.isTestingPing || appState.testingServerId) return;
+  const isVip = activeTab === "vip";
+  if (isVip) regenVipPings();
+  if (native() && typeof native().smartTest === "function") native().smartTest(isVip);
+}
 
-  const ha = document.getElementById("headerAction");
-  if (appState.activeId) {
-    ha.innerHTML = '<button class="pill-btn" onclick="native()&&native().disconnect()">قطع اتصال</button>';
-  } else if (appState.syncFailed) {
-    ha.innerHTML = '<button class="pill-btn" onclick="native()&&native().retrySync()">تلاش مجدد</button>';
-  } else {
-    ha.innerHTML = "";
-  }
+function openModal() {
+  modalOpen = true;
+  const inp = document.getElementById("codeInput");
+  if (!inp.value && appState.savedCode) inp.value = appState.savedCode;
+  document.getElementById("vipModal").classList.add("open");
+  if (native() && native().clearVipError) native().clearVipError();
+  updateModalBtn();
+}
+function closeModal() {
+  if (appState.isActivating) return;
+  modalOpen = false;
+  document.getElementById("vipModal").classList.remove("open");
+}
+function updateModalBtn() {
+  const btn = document.getElementById("activateBtn");
+  const val = document.getElementById("codeInput").value.trim();
+  btn.disabled = !val || appState.isActivating;
+  btn.textContent = appState.isActivating ? "در حال بررسی..." : "فعال‌سازی اشتراک VIP";
+}
+function submitVipCode() {
+  const val = document.getElementById("codeInput").value.trim();
+  if (!val || appState.isActivating) return;
+  if (native()) native().activateVip(val);
+}
+function openBuy() { if (native()) native().openUrl(CONFIG.TELEGRAM_URL); }
+function doRefreshVip() { regenVipPings(); render(); if (native()) native().refreshVip(); }
 
-  const tFree = document.getElementById("tabFree");
-  const tVip = document.getElementById("tabVip");
-  tFree.textContent = "رایگان (" + CONFIG.FREE_SERVERS.length + ")";
-  tFree.className = "tab" + (!selectedVipTab ? " free-on" : "");
-  tVip.className = "tab" + (selectedVipTab ? (" vip-on" + (vipOn ? " active" : "")) : "");
-  document.getElementById("tabVipTxt").textContent = vipOn ? ("VIP فعال (" + CONFIG.VIP_SERVERS.length + ")") : "سرورهای VIP";
+function pingBadgeHtml(ms, isTesting) {
+  if (isTesting) return '<span class="ping-badge mid"><span class="spin-ring" style="width:9px;height:9px;border-width:1.5px"></span></span>';
+  if (ms == null) return '';
+  const cls = ms > 180 ? ' bad' : (ms > 90 ? ' mid' : '');
+  return '<span class="ping-badge' + cls + '" dir="ltr"><span class="pdot"></span>' + ms + ' ms</span>';
+}
 
-  const banner = document.getElementById("vipBannerSlot");
-  if (!selectedVipTab) {
-    banner.innerHTML = "";
-  } else if (vipOn) {
-    const days = Math.max(0, appState.vip.daysLeft || 0);
-    const pct = Math.max(0.08, Math.min(1, days / 30));
-    const dash = 188.5;
-    const off = dash * (1 - pct);
-    banner.innerHTML =
-      '<div class="vip-hero">' + ICONS.radarBg + '<div class="vip-inner">' +
-        '<div class="row-between">' +
-          '<span class="badge-active"><span class="dot" style="background:#10e870"></span>ACTIVE</span>' +
-          '<span class="pass-tag">BALOCH PING • PRO PASS ' + ICONS.crownSmall + '</span>' +
-        '</div>' +
-        '<div class="row" style="gap:14px">' +
-          '<div class="gauge-wrap">' +
-            '<svg width="74" height="74" viewBox="0 0 74 74">' +
-              '<circle cx="37" cy="37" r="30" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="5.5"/>' +
-              '<circle cx="37" cy="37" r="30" fill="none" stroke="url(#gGrad)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="' + dash + '" stroke-dashoffset="' + off + '" transform="rotate(-90 37 37)"/>' +
-              '<defs><linearGradient id="gGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe082"/><stop offset="60%" stop-color="#f5b700"/><stop offset="100%" stop-color="#10e870"/></linearGradient></defs>' +
-            '</svg>' +
-            '<div class="gauge-text"><span class="gauge-num">' + days + '</span><span class="gauge-lbl">روز مانده</span></div>' +
+function buildGamesListHtml() {
+  const isConnected = !!appState.activeId;
+  const activeSrv = findServer(appState.activeId);
+  const q = searchQuery.trim().toLowerCase();
+
+  let html = "";
+
+  // نوار اتصال زنده وقتی متصل است
+  if (isConnected && activeSrv) {
+    const g = findGame(activeGameId || "pubg");
+    const ico = getGameIcon(g);
+    html +=
+      '<div class="active-bar" onclick="openGameDetail(\'' + escJs(g.id) + '\')">' +
+        '<div class="active-bar-left">' +
+          '<div class="active-bar-ico">' + (ico ? '<img src="' + escHtml(ico) + '" alt="">' : '') + '</div>' +
+          '<div style="min-width:0">' +
+            '<div class="active-bar-title"><span class="pulse-dot"></span><span dir="ltr">' + escHtml(g.name) + '</span></div>' +
+            '<div class="active-bar-sub">متصل به ' + escHtml(activeSrv.srv.title) + (activeSrv.isVip ? ' (VIP)' : '') + '</div>' +
           '</div>' +
-          '<div style="flex:1;min-width:0">' +
-            '<div style="font-size:16px;font-weight:800">اشتراک VIP نامحدود</div>' +
-            '<div class="serial-bar" dir="ltr">ID ' + escHtml(appState.vip.codeMasked || "") + (appState.vip.expiresAt ? (" • EXP " + escHtml(appState.vip.expiresAt)) : "") + '</div>' +
-            '<div class="row" style="gap:6px;flex-wrap:wrap">' +
-              '<span class="mini-tag">حجم نامحدود</span>' +
-              '<span class="mini-tag gray">' + CONFIG.VIP_SERVERS.length + ' سرور اختصاصی</span>' +
+        '</div>' +
+        '<button class="stop-mini" onclick="event.stopPropagation();native()&&native().disconnect()">قطع اتصال</button>' +
+      '</div>';
+  }
+
+  // اسلایدر افقی پوسترها (فقط وقتی جست‌وجو خالی است)
+  if (!q) {
+    html += '<div class="sec-row"><span class="sec-title">پیشنهاد ویژه</span><span class="sec-sub">بکشید ←</span></div>';
+    html += '<div class="poster-rail">' + POSTER_GAMES.map(function(p) {
+      const isLive = isConnected && activeGameId === p.gameId;
+      return (
+        '<div class="poster-card' + (isLive ? ' live' : '') + '" onclick="openGameDetail(\'' + escJs(p.gameId) + '\')">' +
+          '<img class="poster-img" src="' + escHtml(p.img) + '" style="object-position:' + escHtml(p.pos) + '" alt="' + escHtml(p.title) + '">' +
+          '<div class="poster-grad"></div>' +
+          (isLive ? '<div class="poster-top"><span class="poster-pill">● متصل</span></div>' : '') +
+          '<div class="poster-foot">' +
+            '<div style="min-width:0">' +
+              '<div class="poster-name" dir="ltr" style="text-align:right">' + escHtml(p.title) + '</div>' +
+              '<div class="poster-meta">' + escHtml(p.meta) + '</div>' +
+            '</div>' +
+            '<button class="poster-cta' + (isLive ? ' on' : '') + '" onclick="event.stopPropagation();quickToggleGame(\'' + escJs(p.gameId) + '\')">' +
+              (isLive ? 'متصل ✓' : 'اتصال') +
+            '</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("") + '</div>';
+  }
+
+  // لیست تمیز بازی‌ها
+  const list = GAMES.filter(function(g) {
+    if (!getGameIcon(g) && iconsFetchDone) return false;
+    if (!q) return true;
+    return g.name.toLowerCase().indexOf(q) !== -1 ||
+           g.faName.indexOf(q) !== -1 ||
+           g.genre.toLowerCase().indexOf(q) !== -1;
+  });
+
+  if (!list.length) {
+    html += '<div class="empty-state">بازی مورد نظر پیدا نشد</div>';
+  } else {
+    html += '<div class="sec-row"><span class="sec-title">' + (q ? 'نتایج جست‌وجو' : 'همه بازی‌ها') + '</span><span class="sec-sub">' + list.length + ' بازی</span></div>';
+    html += '<div class="game-list">' + list.map(function(g) {
+      const isLive = isConnected && activeGameId === g.id;
+      const ico = getGameIcon(g);
+      return (
+        '<div class="game-item' + (isLive ? ' live' : '') + '" onclick="openGameDetail(\'' + escJs(g.id) + '\')">' +
+          '<div class="g-icon' + (!ico ? ' loading' : '') + '">' +
+            (ico ? '<img src="' + escHtml(ico) + '" alt="' + escHtml(g.name) + '">' : '') +
+          '</div>' +
+          '<div class="g-body">' +
+            '<div class="g-title" dir="ltr" style="text-align:right">' + escHtml(g.name) + '</div>' +
+            '<div class="g-desc">' +
+              (isLive && activeSrv
+                ? '<span class="g-srv-tag">متصل به ' + escHtml(activeSrv.srv.title) + '</span>'
+                : '<span>' + escHtml(g.genre) + '</span>') +
+            '</div>' +
+          '</div>' +
+          '<button class="g-action' + (isLive ? ' on' : '') + '" onclick="event.stopPropagation();quickToggleGame(\'' + escJs(g.id) + '\')">' +
+            (isLive ? 'فعال ✓' : 'اتصال') +
+          '</button>' +
+        '</div>'
+      );
+    }).join("") + '</div>';
+  }
+
+  return html;
+}
+
+function renderGamesListOnly() {
+  const slot = document.getElementById("gamesBodySlot");
+  if (slot) slot.innerHTML = buildGamesListHtml();
+  const clearBtn = document.getElementById("gameSearchClear");
+  if (clearBtn) clearBtn.style.display = searchQuery ? "flex" : "none";
+}
+
+function buildGameDetailHtml() {
+  const g = findGame(openedGameId);
+  const vipOn = !!(appState.vip && appState.vip.active);
+  const isThisLive = !!appState.activeId && activeGameId === g.id;
+  const activeSrv = isThisLive ? findServer(appState.activeId) : null;
+  const ico = getGameIcon(g);
+  const busy = !!(appState.isTestingPing || appState.testingServerId);
+
+  let html = '<div class="detail-page">';
+
+  // نوار بالای صفحه اختصاصی بازی
+  html +=
+    '<div class="detail-top">' +
+      '<button class="back-btn" onclick="closeGameDetail()">' + ICONS.back + '<span>بازگشت</span></button>' +
+      '<div class="detail-status' + (isThisLive ? ' live' : '') + '">' +
+        (isThisLive ? '<span class="pulse-dot"></span><span>متصل</span>' : '<span>آماده اتصال</span>') +
+      '</div>' +
+    '</div>';
+
+  // هدر اصلی بازی با آیکون ۵۱۲×۵۱۲ و دکمه اصلی اتصال
+  html +=
+    '<div class="detail-hero' + (isThisLive ? ' live' : '') + '">' +
+      (ico ? '<div class="detail-blur" style="background-image:url(\'' + escJs(ico) + '\')"></div>' : '') +
+      '<div class="detail-hero-inner">' +
+        '<div class="detail-head-row">' +
+          '<div class="detail-ico">' + (ico ? '<img src="' + escHtml(ico) + '" alt="">' : '') + '</div>' +
+          '<div style="min-width:0;flex:1">' +
+            '<div class="detail-name" dir="ltr" style="text-align:right">' + escHtml(g.name) + '</div>' +
+            '<div class="detail-fa">' + escHtml(g.faName) + '</div>' +
+            '<div class="detail-route-meta">' +
+              (isThisLive && activeSrv
+                ? ('سرور فعال: ' + escHtml(activeSrv.srv.title) + (activeSrv.isVip ? ' • VIP' : ''))
+                : escHtml(g.genre)) +
             '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="btn-row">' +
-          '<button class="btn-outline-gold" onclick="doRefreshVip()">' + ICONS.refresh + '<span>بروزرسانی سرورها</span></button>' +
-          (days <= 5 ? '<button class="btn-gold" style="flex:0.5" onclick="openBuy()">تمدید</button>' : '') +
-          '<button class="btn-danger" onclick="native()&&native().logoutVip()">خروج</button>' +
-        '</div>' +
-      '</div></div>';
-  } else {
-    banner.innerHTML =
-      '<div class="vip-hero">' + ICONS.radarBg + '<div class="vip-inner">' +
-        '<div class="row-between">' +
-          '<div class="row" style="gap:10px">' +
-            '<div class="crown-box">' + ICONS.crownBig + '</div>' +
-            '<div><div class="pass-tag">PRO GAMING PASS</div><div class="hero-title">سرورهای اختصاصی VIP</div></div>' +
-          '</div>' +
-          '<span class="badge-gold">۱ کاربره</span>' +
-        '</div>' +
-        '<div class="chips">' +
-          '<div class="chip gold"><span class="dot" style="background:#f5b700"></span>حجم نامحدود</div>' +
-          '<div class="chip emerald"><span class="dot" style="background:#10e870"></span>یکماهه</div>' +
-          '<div class="chip cyan"><span class="dot" style="background:#00e5ff"></span>تک‌کاربره</div>' +
-        '</div>' +
-        (appState.vipNotice ? '<div class="notice">' + escHtml(appState.vipNotice) + '</div>' : '') +
-        '<div class="btn-row">' +
-          '<button class="btn-gold" onclick="openBuy()">' + ICONS.boltDark + '<span>خرید اشتراک</span></button>' +
-          '<button class="btn-outline-gold" onclick="openModal()">' + ICONS.keyGold + '<span>ورود به حساب</span></button>' +
-        '</div>' +
-      '</div></div>';
-  }
+        '<button class="primary-cta' + (isThisLive ? ' connected' : '') + '" onclick="quickToggleGame(\'' + escJs(g.id) + '\')">' +
+          (isThisLive
+            ? '<span>قطع اتصال</span>'
+            : (ICONS.bolt + '<span>اتصال سریع به بهترین سرور</span>')) +
+        '</button>' +
+      '</div>' +
+    '</div>';
 
-  const smartSlot = document.getElementById("smartTestSlot");
-  const canSmart = (!selectedVipTab || vipOn) && (!native() || typeof native().smartTest === "function");
-  const busySmart = !!(appState.isTestingPing || appState.testingServerId);
-  if (canSmart) {
-    const smartCls = "smart-card" + (selectedVipTab ? " vip" : "") + (busySmart ? " scanning" : "");
-    smartSlot.innerHTML =
-      '<div class="' + smartCls + '" onclick="runSmartTest()">' +
-        '<div class="smart-left">' +
-          '<div class="smart-ico">' +
-            (busySmart ? '<span class="smart-pulse"></span>' : '') +
-            ICONS.speedIcon +
-          '</div>' +
-          '<div class="smart-txt">' +
-            '<div class="smart-title">' + (busySmart ? 'در حال اسکن هوشمند سرورها...' : 'اتصال هوشمند کمترین پینگ') + '</div>' +
-            '<div class="smart-sub">' + (busySmart ? 'یافتن سریع‌ترین سرور روی اینترنت شما' : 'تست هوشمند بهترین سرورهای هر کشور') + '</div>' +
-          '</div>' +
+  // ردیف انتخاب خودکار کمترین پینگ
+  html +=
+    '<div class="auto-row' + (busy ? ' scanning' : '') + '" onclick="runSmartForGame(\'' + escJs(g.id) + '\')">' +
+      '<div class="auto-left">' +
+        '<div class="auto-ico">' + (busy ? '<span class="spin-ring"></span>' : ICONS.speed) + '</div>' +
+        '<div style="min-width:0">' +
+          '<div class="auto-title">' + (busy ? 'در حال تست سرورها...' : 'انتخاب هوشمند کمترین پینگ') + '</div>' +
+          '<div class="auto-sub">تست سرورهای آنلاین پنل و اتصال خودکار</div>' +
         '</div>' +
-        '<div class="smart-pill">' +
-          (busySmart ? '<span class="spin-ring"></span><span>اسکن</span>' : (ICONS.boltMini + '<span>شروع</span>')) +
-        '</div>' +
-      '</div>';
-  } else {
-    smartSlot.innerHTML = "";
-  }
+      '</div>' +
+      '<div class="auto-pill">' + (busy ? 'اسکن' : 'شروع') + '</div>' +
+    '</div>';
 
-  const listEl = document.getElementById("serverList");
-  const items = selectedVipTab ? CONFIG.VIP_SERVERS : CONFIG.FREE_SERVERS;
-  listEl.innerHTML = items.map(function(s) {
-    const isVip = selectedVipTab;
-    const locked = isVip && !vipOn;
-    const connected = !locked && appState.activeId === s.id;
-    const cls = "srv-card" + (isVip ? " vip" : "") + (isVip && !locked ? " unlocked" : "") + (connected ? " connected" : "");
-    const badgeCls = isVip ? "vip" : "free";
-    const badgeTxt = isVip ? "VIP" : "FREE";
-    const iconHtml = locked
-      ? '<div class="status-icon lock">' + ICONS.lock + '</div>'
-      : connected
-        ? '<div class="status-icon check' + (isVip ? ' vip' : '') + '">' + ICONS.check + '</div>'
-        : '<div class="status-icon ring' + (isVip ? ' vip' : '') + '"></div>';
-
-    const ms = isVip ? vipFakePings[s.id] : (appState.pings ? appState.pings[s.id] : null);
-    const isTestingThis = appState.testingServerId === s.id || (isVip && appState.isTestingPing && selectedVipTab);
-    const pingHtml = isTestingThis
-      ? '<span class="ping-badge mid"><span class="spin-ring" style="width:9px;height:9px;border-width:1.5px"></span></span>'
-      : (ms != null ? '<span class="ping-badge' + (ms > 180 ? ' bad' : ms > 90 ? ' mid' : '') + '" dir="ltr"><span class="pdot"></span>' + ms + ' ms</span>' : '');
-
+  // لیست مستقیم سرورهای رایگان پنل
+  html += '<div class="sec-row"><span class="sec-title">سرورهای رایگان</span><span class="sec-sub">' + CONFIG.FREE_SERVERS.length + ' سرور</span></div>';
+  html += '<div class="srv-group">' + CONFIG.FREE_SERVERS.map(function(s) {
+    const isAct = isThisLive && appState.activeId === s.id;
+    const ms = appState.pings ? appState.pings[s.id] : null;
+    const isT = appState.testingServerId === s.id;
     return (
-      '<div class="' + cls + '" onclick="clickServer(\'' + escJs(s.id) + '\',\'' + escJs(s.title) + '\',' + isVip + ')">' +
-        '<div class="thumb" style="border-color:' + (connected ? (isVip ? '#10e870' : '#9b87f5') : (isVip ? 'rgba(245,183,0,0.75)' : escHtml(s.accent))) + '">' +
-          '<span class="thumb-code">' + escHtml(s.code) + '</span>' +
-          '<img src="' + escHtml(s.flag) + '" alt="' + escHtml(s.title) + '" onerror="this.style.display=\'none\'">' +
-          '<span class="thumb-badge ' + badgeCls + '">' + badgeTxt + '</span>' +
+      '<div class="srv-group-row' + (isAct ? ' active' : '') + '" onclick="connectGameToServer(\'' + escJs(g.id) + '\',\'' + escJs(s.id) + '\',\'' + escJs(s.title) + '\',false)">' +
+        '<div class="srv-flag">' + (s.flag ? '<img src="' + escHtml(s.flag) + '" alt="" onerror="this.style.display=\'none\'">' : escHtml(s.code)) + '</div>' +
+        '<div class="srv-group-info">' +
+          '<div class="srv-group-name">' + escHtml(s.title) + '</div>' +
+          '<div class="srv-group-sub">' + (isAct ? 'متصل' : escHtml(s.sub)) + '</div>' +
         '</div>' +
-        '<div class="srv-info">' +
-          '<span class="srv-pill"><span class="dot" style="background:' + (connected ? (isVip ? '#10e870' : '#9b87f5') : (isVip ? '#f5b700' : escHtml(s.accent))) + '"></span>' + (connected ? 'CONNECTED' : escHtml(s.tag)) + '</span>' +
-          '<div class="srv-name">' + escHtml(s.title) + '</div>' +
-          '<div class="srv-sub">' + (connected ? 'متصل' : escHtml(s.sub)) + '</div>' +
-        '</div>' +
-        pingHtml +
-        iconHtml +
+        pingBadgeHtml(ms, isT) +
+        '<div class="radio-dot' + (isAct ? ' on' : '') + '">' + (isAct ? ICONS.check : '') + '</div>' +
       '</div>'
     );
-  }).join("");
+  }).join("") + '</div>';
+
+  // لیست مستقیم سرورهای VIP پنل
+  html += '<div class="sec-row"><span class="sec-title">سرورهای اختصاصی VIP</span><span class="sec-sub">' + (vipOn ? 'فعال' : 'نیازمند اشتراک') + '</span></div>';
+  html += '<div class="srv-group">' + CONFIG.VIP_SERVERS.map(function(s) {
+    const locked = !vipOn;
+    const isAct = !locked && isThisLive && appState.activeId === s.id;
+    const ms = vipFakePings[s.id];
+    const isT = appState.testingServerId === s.id || (vipOn && appState.isTestingPing);
+    return (
+      '<div class="srv-group-row vip' + (isAct ? ' active' : '') + '" onclick="connectGameToServer(\'' + escJs(g.id) + '\',\'' + escJs(s.id) + '\',\'' + escJs(s.title) + '\',true)">' +
+        '<div class="srv-flag">' + (s.flag ? '<img src="' + escHtml(s.flag) + '" alt="" onerror="this.style.display=\'none\'">' : escHtml(s.code)) + '</div>' +
+        '<div class="srv-group-info">' +
+          '<div class="srv-group-name">' + escHtml(s.title) + '</div>' +
+          '<div class="srv-group-sub">' + (isAct ? 'متصل' : escHtml(s.sub)) + '</div>' +
+        '</div>' +
+        pingBadgeHtml(ms, isT) +
+        (locked
+          ? '<div class="radio-dot lock">' + ICONS.lock + '</div>'
+          : '<div class="radio-dot' + (isAct ? ' on' : '') + '">' + (isAct ? ICONS.check : '') + '</div>') +
+      '</div>'
+    );
+  }).join("") + '</div>';
+
+  html += '</div>';
+  return html;
+}
+
+function buildServerTabHtml(isVipTab) {
+  const vipOn = !!(appState.vip && appState.vip.active);
+  const busy = !!(appState.isTestingPing || appState.testingServerId);
+  let html = "";
+
+  if (isVipTab) {
+    if (vipOn) {
+      const days = Math.max(0, appState.vip.daysLeft || 0);
+      const pct = Math.max(0.08, Math.min(1, days / 30));
+      const dash = 188.5;
+      const off = dash * (1 - pct);
+      html +=
+        '<div class="vip-card-hero"><div class="vip-inner">' +
+          '<div class="row-between">' +
+            '<span class="badge-active"><span class="dot" style="background:#16db65"></span>فعال</span>' +
+            '<span class="pass-tag">BALOCH PING VIP</span>' +
+          '</div>' +
+          '<div class="row" style="gap:14px">' +
+            '<div class="gauge-wrap">' +
+              '<svg width="70" height="70" viewBox="0 0 74 74">' +
+                '<circle cx="37" cy="37" r="30" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5.5"/>' +
+                '<circle cx="37" cy="37" r="30" fill="none" stroke="#f5b700" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="' + dash + '" stroke-dashoffset="' + off + '" transform="rotate(-90 37 37)"/>' +
+              '</svg>' +
+              '<div class="gauge-text"><span class="gauge-num">' + days + '</span><span class="gauge-lbl">روز مانده</span></div>' +
+            '</div>' +
+            '<div style="flex:1;min-width:0">' +
+              '<div style="font-size:15.5px;font-weight:800">اشتراک VIP نامحدود</div>' +
+              '<div class="serial-bar" dir="ltr">ID ' + escHtml(appState.vip.codeMasked || "") + (appState.vip.expiresAt ? (" • " + escHtml(appState.vip.expiresAt)) : "") + '</div>' +
+              '<div class="row" style="gap:6px"><span class="mini-tag">حجم نامحدود</span><span class="mini-tag gray">' + CONFIG.VIP_SERVERS.length + ' سرور</span></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="btn-row">' +
+            '<button class="btn-outline-gold" onclick="doRefreshVip()">' + ICONS.refresh + '<span>بروزرسانی</span></button>' +
+            (days <= 5 ? '<button class="btn-gold" style="flex:0.5" onclick="openBuy()">تمدید</button>' : '') +
+            '<button class="btn-danger" onclick="native()&&native().logoutVip()">خروج</button>' +
+          '</div>' +
+        '</div></div>';
+    } else {
+      html +=
+        '<div class="vip-card-hero"><div class="vip-inner">' +
+          '<div class="row-between">' +
+            '<div class="row" style="gap:10px">' +
+              '<div class="crown-box">' + ICONS.crown + '</div>' +
+              '<div><div class="pass-tag">BALOCH PING VIP</div><div class="hero-vip-title">سرورهای اختصاصی VIP</div></div>' +
+            '</div>' +
+            '<span class="badge-gold">۱ کاربره</span>' +
+          '</div>' +
+          '<div class="chips">' +
+            '<div class="chip"><span class="dot" style="background:#f5b700"></span>حجم نامحدود</div>' +
+            '<div class="chip"><span class="dot" style="background:#16db65"></span>یکماهه</div>' +
+            '<div class="chip"><span class="dot" style="background:#38bdf8"></span>تک‌کاربره</div>' +
+          '</div>' +
+          (appState.vipNotice ? '<div class="notice">' + escHtml(appState.vipNotice) + '</div>' : '') +
+          '<div class="btn-row">' +
+            '<button class="btn-gold" onclick="openBuy()">' + ICONS.bolt + '<span>خرید اشتراک</span></button>' +
+            '<button class="btn-outline-gold" onclick="openModal()">' + ICONS.keyGold + '<span>ورود به حساب</span></button>' +
+          '</div>' +
+        '</div></div>';
+    }
+  }
+
+  const canSmart = (!isVipTab || vipOn) && (!native() || typeof native().smartTest === "function");
+  if (canSmart) {
+    html +=
+      '<div class="auto-row' + (busy ? ' scanning' : '') + '" onclick="runSmartTest()">' +
+        '<div class="auto-left">' +
+          '<div class="auto-ico">' + (busy ? '<span class="spin-ring"></span>' : ICONS.speed) + '</div>' +
+          '<div style="min-width:0">' +
+            '<div class="auto-title">' + (busy ? 'در حال اسکن سرورها...' : 'اتصال هوشمند کمترین پینگ') + '</div>' +
+            '<div class="auto-sub">تست بهترین سرورهای هر کشور</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="auto-pill">' + (busy ? 'اسکن' : 'شروع') + '</div>' +
+      '</div>';
+  }
+
+  const items = isVipTab ? CONFIG.VIP_SERVERS : CONFIG.FREE_SERVERS;
+  html += '<div class="srv-group">' + items.map(function(s) {
+    const locked = isVipTab && !vipOn;
+    const isAct = !locked && appState.activeId === s.id;
+    const ms = isVipTab ? vipFakePings[s.id] : (appState.pings ? appState.pings[s.id] : null);
+    const isT = appState.testingServerId === s.id || (isVipTab && appState.isTestingPing);
+    return (
+      '<div class="srv-group-row' + (isVipTab ? ' vip' : '') + (isAct ? ' active' : '') + '" onclick="clickServer(\'' + escJs(s.id) + '\',\'' + escJs(s.title) + '\',' + isVipTab + ')">' +
+        '<div class="srv-flag">' + (s.flag ? '<img src="' + escHtml(s.flag) + '" alt="" onerror="this.style.display=\'none\'">' : escHtml(s.code)) + '</div>' +
+        '<div class="srv-group-info">' +
+          '<div class="srv-group-name">' + escHtml(s.title) + '</div>' +
+          '<div class="srv-group-sub">' + (isAct ? 'متصل' : escHtml(s.sub)) + '</div>' +
+        '</div>' +
+        pingBadgeHtml(ms, isT) +
+        (locked
+          ? '<div class="radio-dot lock">' + ICONS.lock + '</div>'
+          : '<div class="radio-dot' + (isAct ? ' on' : '') + '">' + (isAct ? ICONS.check : '') + '</div>') +
+      '</div>'
+    );
+  }).join("") + '</div>';
+
+  return html;
+}
+
+function render() {
+  const vipOn = !!(appState.vip && appState.vip.active);
+  const topNav = document.getElementById("topNavWrap");
+  const root = document.getElementById("appRoot");
+
+  // وقتی داخل صفحه اختصاصی یک بازی هستیم، نوار تب بالا مخفی می‌شود تا حس صفحه واقعی اندروید بدهد
+  if (openedGameId) {
+    topNav.style.display = "none";
+    root.innerHTML = buildGameDetailHtml();
+  } else {
+    topNav.style.display = "flex";
+    const tBoost = document.getElementById("tabBoost");
+    const tFree = document.getElementById("tabFree");
+    const tVip = document.getElementById("tabVip");
+    const navBtn = document.getElementById("navActionBtn");
+
+    tBoost.className = "seg-tab" + (activeTab === "boost" ? " on" : "");
+    tFree.textContent = "رایگان (" + CONFIG.FREE_SERVERS.length + ")";
+    tFree.className = "seg-tab" + (activeTab === "free" ? " on" : "");
+    tVip.className = "seg-tab vip" + (activeTab === "vip" ? (" on" + (vipOn ? " active" : "")) : "");
+    document.getElementById("tabVipTxt").textContent = vipOn ? ("VIP (" + CONFIG.VIP_SERVERS.length + ")") : "VIP";
+
+    if (activeTab === "boost") {
+      navBtn.style.display = "flex";
+      navBtn.className = "nav-ico-btn" + (searchOpen ? " on" : "");
+      navBtn.innerHTML = searchOpen ? ICONS.close : ICONS.search;
+    } else if (appState.activeId) {
+      navBtn.style.display = "flex";
+      navBtn.className = "nav-ico-btn";
+      navBtn.style.color = "#ff8f8f";
+      navBtn.innerHTML = ICONS.close;
+      navBtn.onclick = function() { if (native()) native().disconnect(); };
+    } else {
+      navBtn.style.display = "none";
+    }
+    if (activeTab === "boost") {
+      navBtn.style.color = "";
+      navBtn.onclick = toggleSearch;
+    }
+
+    if (activeTab === "boost") {
+      const existingInp = document.getElementById("gameSearchInp");
+      if (searchOpen && !existingInp) {
+        root.innerHTML =
+          '<div class="search-wrap">' +
+            ICONS.search +
+            '<input id="gameSearchInp" class="search-inp" placeholder="جست‌وجوی نام بازی..." value="' + escHtml(searchQuery) + '" oninput="onSearchType(this.value)">' +
+            '<div id="gameSearchClear" class="search-x" style="display:' + (searchQuery ? 'flex' : 'none') + '" onclick="clearSearch()">✕</div>' +
+          '</div>' +
+          '<div id="gamesBodySlot"></div>';
+      } else if (!searchOpen && (existingInp || !document.getElementById("gamesBodySlot"))) {
+        root.innerHTML = '<div id="gamesBodySlot"></div>';
+      }
+      renderGamesListOnly();
+    } else {
+      root.innerHTML = buildServerTabHtml(activeTab === "vip");
+    }
+  }
 
   const errEl = document.getElementById("modalErr");
   if (appState.vipError) {
@@ -853,6 +1538,7 @@ function render() {
 }
 
 render();
+fetchOfficialIcons();
 if (native() && native().getState) {
   window.onNativeState(native().getState());
 }
