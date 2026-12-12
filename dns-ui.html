@@ -2227,4 +2227,39 @@ function render() {
     navBtn.style.display = "flex";
     navBtn.style.color = "";
     navBtn.className = "nav-ico-btn" + (searchOpen ? " on" : "");
-    navBtn.innerHTML = searchOpen ? ICO
+    navBtn.innerHTML = searchOpen ? ICONS.close : ICONS.search;
+    navBtn.onclick = toggleSearch;
+
+    const existingInp = document.getElementById("gameSearchInp");
+    if (searchOpen && !existingInp) {
+      root.innerHTML =
+        '<div class="search-wrap">' + ICONS.search +
+          '<input id="gameSearchInp" class="search-inp" placeholder="جست‌وجوی نام بازی..." value="' + escHtml(searchQuery) + '" oninput="onSearchType(this.value)">' +
+          '<div id="gameSearchClear" class="search-x" style="display:' + (searchQuery ? 'flex' : 'none') + '" onclick="clearSearch()">✕</div>' +
+        '</div><div id="gamesBodySlot"></div>';
+    } else if (!searchOpen && (existingInp || !document.getElementById("gamesBodySlot"))) {
+      root.innerHTML = '<div id="gamesBodySlot"></div>';
+    }
+    renderGamesListOnly();
+  } else {
+    stopPosterAuto();
+    navBtn.style.display = "none";
+    root.innerHTML = buildServerTabHtml(activeTab === "vip");
+  }
+
+  if (sheetOpen) renderServerSheet();
+
+  const errEl = document.getElementById("modalErr");
+  if (appState.vipError) { errEl.textContent = appState.vipError; errEl.style.display = "block"; }
+  else { errEl.style.display = "none"; }
+  updateModalBtn();
+}
+
+render();
+fetchOfficialIcons();
+if (native() && native().getState) {
+  window.onNativeState(native().getState());
+}
+</script>
+</body>
+</html>
