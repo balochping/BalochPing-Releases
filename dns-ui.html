@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   :root {
     --bg: #08090c;
@@ -913,6 +913,86 @@
   .btn-activate:disabled { background: var(--surface-2); color: #676e80; }
   .empty-state { text-align: center; padding: 32px 14px; color: var(--muted); font-size: 12.5px; }
 </style>
+<style id="bp-gaming-skin">
+
+:root{--bg:#0b0a1a;--surface:#15132b;--surface-2:#1e1b3b;--sheet-bg:#121026;--sheet-card:#1b1836;
+  --violet:#7b5cff;--cyan:#2ee6ff;--green:#3dff9a;--gold:#ffc53d;--line:rgba(150,135,255,.16);--line-strong:rgba(150,135,255,.3)}
+body{font-family:"Chakra Petch","Vazirmatn",sans-serif;
+  background:radial-gradient(90% 320px at 50% 0,rgba(123,92,255,.28),transparent),
+  linear-gradient(rgba(150,135,255,.05) 1px,transparent 1px) 0 0/28px 28px,
+  linear-gradient(90deg,rgba(150,135,255,.05) 1px,transparent 1px) 0 0/28px 28px,var(--bg)}
+.ms-txt,.ping-badge,.el-mini-l,.el-gtag,.el-pct,.code-input,.serial-bar{font-family:"Chakra Petch","Vazirmatn",sans-serif}
+
+/* گوشه‌های بریده */
+.el-pill,.el-go,.el-wrap .el-item,.el-next-btn,.el-action-link,.seg-tabs,.seg-tab,.nav-ico-btn,.search-wrap,
+.poster-slider,.poster-cta,.game-list .game-item,.g-action,.auto-row,.auto-pill,.srv-group .srv-group-row,
+.vip-card-hero,.btn-gold,.btn-outline-gold,.btn-danger,.btn-activate,.reg-card,.modal,.code-input{
+  border-radius:0;clip-path:polygon(var(--c,9px) 0,100% 0,100% calc(100% - var(--c,9px)),calc(100% - var(--c,9px)) 100%,0 100%,0 var(--c,9px))}
+
+/* لابی: دو اسلات + دکمه بزرگ شروع */
+.el-closed-shell{max-height:150px}
+.el-closed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.el-pill{height:50px;background:var(--surface);border-color:var(--line-strong);box-shadow:none}
+.el-go{grid-column:1/-1;order:3;height:60px;--c:18px;position:relative;overflow:hidden;border:0;color:#fff;font:700 19px "Chakra Petch","Vazirmatn",sans-serif;
+  background:linear-gradient(100deg,#5a2ee8,var(--violet) 50%,#14b8d4);box-shadow:none}
+.el-go::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%);transform:translateX(-100%);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{55%,100%{transform:translateX(100%)}}
+.el-go.live{background:var(--green);color:#03170d;font-size:18px}
+.el-go .spin-ring{width:20px;height:20px;border-top-color:#fff!important}
+
+/* کارت‌های وضعیت */
+.el-wrap .el-item{background:linear-gradient(160deg,#1d1940,#0e0c20);border-color:var(--line-strong)}
+.el-wrap .el-item.is-active{--c:22px}
+.el-wrap .el-item.live{border-color:rgba(61,255,154,.45)}
+.el-bar-orb{display:none}
+.el-wrap .el-item .el-bar-fill{background:repeating-linear-gradient(90deg,var(--cyan) 0 8px,transparent 8px 11px)}
+.el-wrap .el-item.live .el-bar-fill{background:repeating-linear-gradient(90deg,var(--green) 0 8px,transparent 8px 11px)}
+#elHopPulse1,#elHopPulse2,#elArcProgress,#elHopN1,#elHopN2,#elHopN3{stroke:var(--cyan)}
+#elArcDot1,#elArcDot2,#elArcGlow,#elHopN2Glow{fill:var(--cyan)}
+.live #elHopPulse1,.live #elHopPulse2,.live #elArcProgress,.live #elHopN1,.live #elHopN2,.live #elHopN3{stroke:var(--green)}
+.live #elArcDot1,.live #elArcDot2,.live #elArcGlow,.live #elHopN2Glow{fill:var(--green)}
+.el-wrap .el-item:not(.live) #elArcMs{color:var(--cyan)!important}
+
+/* تب‌ها و عنوان‌ها */
+.seg-tabs{background:var(--surface);--c:11px}
+.seg-tab.on{background:var(--violet);box-shadow:none}
+.seg-tab.vip.on{background:var(--gold);color:#1a1200}
+.seg-tab.vip.on.active{background:var(--green);color:#03170d}
+.nav-ico-btn{background:var(--surface)}
+.nav-ico-btn.on{border-color:var(--cyan);color:var(--cyan)}
+.sec-title::before{content:"";display:inline-block;width:5px;height:14px;margin-left:9px;background:var(--cyan);transform:skewX(-18deg)}
+
+/* پوسترها */
+.poster-slider{--c:20px}
+.poster-card{height:198px}
+.poster-grad{background:linear-gradient(180deg,transparent 30%,rgba(11,10,26,.96))}
+.poster-cta{background:var(--violet);color:#fff;height:38px;padding:0 22px}
+.poster-dot.on{background:var(--cyan)}
+
+/* کتابخانه بازی سه‌ستونه */
+.game-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.game-list .game-item{flex-direction:column;align-items:stretch;gap:7px;padding:7px;--c:13px;background:var(--surface);border:1px solid var(--line)}
+.game-list .game-item.live{border-color:var(--green);background:#11302e}
+.g-icon{width:100%;height:auto;aspect-ratio:1;border-radius:6px}
+.g-title{font-size:11.5px;text-align:center!important}
+.g-desc{display:none}
+.g-action{width:100%;min-width:0;--c:7px;border:0;background:rgba(123,92,255,.26);color:#d9d0ff}
+.g-action.on{background:var(--green);color:#03170d}
+
+/* سرورها، VIP، شیت و مودال */
+.srv-group{display:flex;flex-direction:column;gap:8px;background:none;border:0}
+.srv-group .srv-group-row{--c:13px;background:var(--surface);border:1px solid var(--line)}
+.srv-group .srv-group-row.active{border-color:var(--green);background:#11302e}
+.auto-ico,.auto-pill{background:rgba(123,92,255,.24);color:#d9d0ff}
+.vip-card-hero{--c:22px;padding-top:20px;background:repeating-linear-gradient(-45deg,var(--gold) 0 8px,transparent 8px 16px) top/100% 5px no-repeat,linear-gradient(150deg,#2b2030,#15132b 65%)}
+.srv-sheet{border-radius:0;border-top:2px solid var(--cyan)}
+.reg-card,.modal{--c:14px}
+.hot-pill{background:var(--cyan);color:#06141a}
+
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:-4px}
+@media (prefers-reduced-motion:reduce){.el-go::before,.el-hop-pulse{animation:none}}
+.srv-group,.el-bar-track,.el-wrap .el-item .el-bar-fill{border-radius:0}
+</style>
 </head>
 <body>
 
@@ -1134,7 +1214,7 @@ function ensureElWidgetDom() {
           '<div id="elCapGameIco" class="el-pill-ico">' + ICONS.gamepad + '</div>' +
           '<span id="elCapGameVal" class="el-pill-val" dir="ltr" style="text-align:right">PUBG Mobile</span>' +
         '</div>' +
-        '<button id="elGoBtn" class="el-go" type="button" onclick="onElGoTap()"><span>Go!</span></button>' +
+        '<button id="elGoBtn" class="el-go" type="button" onclick="onElGoTap()"><span>شروع بوست</span></button>' +
         '<div id="elCapSrv" class="el-pill" onclick="openServerSheet(activeGameId || \'pubg\')">' +
           '<div id="elCapSrvIco" class="el-pill-ico">' + ICONS.globe + '</div>' +
           '<span id="elCapSrvVal" class="el-pill-val" dir="ltr" style="text-align:right">خودکار</span>' +
@@ -1330,7 +1410,7 @@ function renderElWidget() {
     goBtn.className = "el-go" + liveCls;
     const goHtml = isScanning
       ? '<span class="spin-ring" style="border-top-color:#090a0d"></span>'
-      : (isConnected ? ('<span dir="ltr">' + escHtml(msStr) + '</span>') : '<span>Go!</span>');
+      : (isConnected ? ('<span>متصل</span>' + (rawMs ? '<span dir="ltr">' + escHtml(msStr) + '</span>' : '')) : '<span>شروع بوست</span>');
     if (goBtn.innerHTML !== goHtml) goBtn.innerHTML = goHtml;
   }
 
@@ -2147,39 +2227,4 @@ function render() {
     navBtn.style.display = "flex";
     navBtn.style.color = "";
     navBtn.className = "nav-ico-btn" + (searchOpen ? " on" : "");
-    navBtn.innerHTML = searchOpen ? ICONS.close : ICONS.search;
-    navBtn.onclick = toggleSearch;
-
-    const existingInp = document.getElementById("gameSearchInp");
-    if (searchOpen && !existingInp) {
-      root.innerHTML =
-        '<div class="search-wrap">' + ICONS.search +
-          '<input id="gameSearchInp" class="search-inp" placeholder="جست‌وجوی نام بازی..." value="' + escHtml(searchQuery) + '" oninput="onSearchType(this.value)">' +
-          '<div id="gameSearchClear" class="search-x" style="display:' + (searchQuery ? 'flex' : 'none') + '" onclick="clearSearch()">✕</div>' +
-        '</div><div id="gamesBodySlot"></div>';
-    } else if (!searchOpen && (existingInp || !document.getElementById("gamesBodySlot"))) {
-      root.innerHTML = '<div id="gamesBodySlot"></div>';
-    }
-    renderGamesListOnly();
-  } else {
-    stopPosterAuto();
-    navBtn.style.display = "none";
-    root.innerHTML = buildServerTabHtml(activeTab === "vip");
-  }
-
-  if (sheetOpen) renderServerSheet();
-
-  const errEl = document.getElementById("modalErr");
-  if (appState.vipError) { errEl.textContent = appState.vipError; errEl.style.display = "block"; }
-  else { errEl.style.display = "none"; }
-  updateModalBtn();
-}
-
-render();
-fetchOfficialIcons();
-if (native() && native().getState) {
-  window.onNativeState(native().getState());
-}
-</script>
-</body>
-</html>
+    navBtn.innerHTML = searchOpen ? ICO
