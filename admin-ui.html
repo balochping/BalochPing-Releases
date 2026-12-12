@@ -1,1727 +1,2088 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BALOCH PING | VIP Control Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{
-  --bg:#050609;
-  --panel:#0d1018;
-  --panel2:#141824;
-  --border:rgba(255,255,255,0.09);
-  --gold:#f5b700;
-  --gold-light:#ffe48a;
-  --green:#10e870;
-  --blue:#38bdf8;
-  --orange:#ff9d3b;
-  --red:#ff5a6e;
-  --text:#f5f7fc;
-  --muted:#8b94aa;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{overflow-x:hidden}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
-  min-height:100vh;
-  position:relative;
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .2s ease,background .2s ease,box-shadow .2s ease}
-button:active:not(:disabled){transform:scale(0.95)}
-button:disabled{opacity:.45;cursor:not-allowed}
+  :root {
+    --bg: #08090c;
+    --surface: #12141a;
+    --surface-2: #191c24;
+    --surface-3: #222631;
+    --sheet-bg: #17191f;
+    --sheet-card: #22252d;
+    --gold: #f5b700;
+    --gold-soft: #ffe082;
+    --hot: #e68a1e;
+    --blue: #3b82f6;
+    --blue-soft: #60a5fa;
+    --green: #16db65;
+    --red: #ff5252;
+    --text: #f5f6f8;
+    --muted: #8a91a2;
+    --line: rgba(255,255,255,0.07);
+    --line-strong: rgba(255,255,255,0.13);
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body {
+    margin: 0;
+    padding: 8px 16px 150px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
 
-#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.app{position:relative;z-index:1;max-width:1020px;margin:auto;padding:16px 14px 56px}
+  /* ===================== ویجت تایم‌لاین نرم (دستی + مورف آهسته) ===================== */
+  .el-wrap {
+    margin: 4px 0 16px;
+  }
 
-@keyframes fadeSlideUp{0%{opacity:0;transform:translate3d(0,16px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes rotateBorder{0%{transform:translate(-50%,-50%) rotate(0deg)}100%{transform:translate(-50%,-50%) rotate(360deg)}}
-@keyframes sheenFast{0%,45%{transform:translateX(170%) skewX(-24deg);opacity:0}58%{opacity:1}100%{transform:translateX(-190%) skewX(-24deg);opacity:0}}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes tiltKey{0%,100%{transform:rotate(0deg)}35%{transform:rotate(-12deg)}70%{transform:rotate(10deg)}}
-@keyframes sonarWave{0%{transform:scale(0.82);opacity:.9}100%{transform:scale(1.55);opacity:0}}
-@keyframes radarSweep{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-@keyframes eqBounce{0%,100%{transform:scaleY(0.35)}50%{transform:scaleY(1)}}
-@keyframes barFlow{0%{transform:translateX(110%)}100%{transform:translateX(-120%)}}
-@keyframes phonePulse{0%,100%{box-shadow:0 0 0 0 rgba(16,232,112,0.45)}60%{box-shadow:0 0 0 7px rgba(16,232,112,0)}}
-@keyframes phoneGlowBlue{0%,100%{box-shadow:0 0 8px rgba(56,189,248,0.18)}50%{box-shadow:0 0 16px rgba(56,189,248,0.48)}}
-@keyframes phoneBlinkGold{0%,100%{border-color:rgba(245,183,0,0.35);box-shadow:0 0 6px rgba(245,183,0,0.12)}50%{border-color:rgba(255,228,138,0.85);box-shadow:0 0 15px rgba(245,183,0,0.38)}}
-@keyframes screenFlicker{0%,100%{opacity:.55}50%{opacity:1}}
-@keyframes checkPop{0%{transform:scale(0.7)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
-@keyframes spin360{to{transform:rotate(360deg)}}
-@keyframes lineTravel{0%{background-position:200% 0}100%{background-position:-200% 0}}
-@keyframes sheetIn{0%{opacity:0;transform:translate3d(0,32px,0) scale(0.96)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+  /* لایه حالت بسته */
+  .el-closed-shell {
+    overflow: hidden;
+    max-height: 60px;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+      max-height 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.38s ease,
+      transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .el-closed-shell.hidden {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+    pointer-events: none;
+  }
+  .el-closed {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .el-pill {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: #050608;
+    border: 1px solid rgba(255,255,255,0.10);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.65);
+    transition: transform .15s ease, border-color .35s ease;
+  }
+  .el-pill::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 18%;
+    right: 18%;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(245,183,0,0.52) 0%, transparent 72%);
+    pointer-events: none;
+    transition: background .45s ease;
+  }
+  .el-pill.live::before {
+    background: radial-gradient(ellipse, rgba(22,219,101,0.55) 0%, transparent 72%);
+  }
+  .el-pill:active { transform: scale(0.96); }
+  .el-pill-lbl {
+    font-size: 9px;
+    font-weight: 600;
+    color: #7c8396;
+    line-height: 1.1;
+  }
+  .el-pill-val {
+    font-size: 12px;
+    font-weight: 800;
+    color: #f3f5fa;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.35;
+  }
 
-/* === صفحه قفل === */
-.auth-overlay{
-  position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:20px;
-  background:radial-gradient(circle at 50% 20%,rgba(245,183,0,0.12),rgba(5,6,9,0.97) 58%);
-  backdrop-filter:blur(14px);
-}
-.auth-overlay.show{display:flex}
-.auth-frame{
-  position:relative;overflow:hidden;width:100%;max-width:380px;border-radius:26px;padding:1.6px;
-  background:rgba(245,183,0,0.28);box-shadow:0 24px 60px rgba(0,0,0,0.75),0 0 40px rgba(245,183,0,0.14);
-  animation:sheetIn .35s cubic-bezier(.22,1,.36,1) both;
-}
-.auth-frame::before{
-  content:"";position:absolute;top:50%;left:50%;width:170%;height:170%;
-  background:conic-gradient(from 0deg,transparent 0deg,transparent 230deg,#f5b700 300deg,#fff3b8 335deg,transparent 360deg);
-  animation:rotateBorder 4.5s linear infinite;
-}
-.auth-card{
-  position:relative;z-index:1;border-radius:24.5px;padding:26px 22px 22px;
-  background:linear-gradient(160deg,#16130b 0%,#0d1018 45%,#07080d 100%);text-align:center;
-}
-.auth-card .logo{margin:0 auto 14px;width:62px;height:62px;border-radius:19px}
-.auth-card .logo svg{width:32px;height:32px}
-.auth-card h2{margin:0 0 6px;font-size:19px;font-weight:950}
-.auth-card p{margin:0 0 18px;font-size:12px;color:var(--muted);line-height:1.7}
-.pass-wrap{position:relative;margin-bottom:12px}
-.pass-wrap input{
-  width:100%;padding:13px 42px 13px 14px;border-radius:14px;text-align:center;
-  background:#06080d;border:1.2px solid rgba(245,183,0,0.38);color:var(--gold-light);
-  font-weight:800;letter-spacing:1.4px;outline:none;
-}
-.pass-wrap input:focus{border-color:rgba(245,183,0,0.85);box-shadow:0 0 0 3px rgba(245,183,0,0.15)}
-.eye-btn{
-  position:absolute;left:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;
-  border-radius:10px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;
-}
-.eye-btn svg{width:17px;height:17px}
-.auth-err{
-  display:none;margin-bottom:12px;padding:9px 12px;border-radius:11px;
-  background:rgba(255,90,110,0.12);border:1px solid rgba(255,90,110,0.38);
-  color:#ff8594;font-size:11.5px;font-weight:700;
-}
+  .el-go {
+    flex-shrink: 0;
+    min-width: 58px;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,224,130,0.45);
+    background: radial-gradient(circle at 50% 15%, #ffe082 0%, #f5b700 58%, #9c6e00 100%);
+    color: #090a0d;
+    font-family: ui-monospace, "Vazirmatn", sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-shadow: 0 6px 20px rgba(245,183,0,0.32), inset 0 1px 1px rgba(255,255,255,0.55);
+    transition: transform .16s cubic-bezier(0.22,1.2,0.36,1), background .4s ease, box-shadow .4s ease, border-color .4s ease;
+  }
+  .el-go:active { transform: scale(0.92); }
+  .el-go.live {
+    background: radial-gradient(circle at 50% 15%, #4ef08e 0%, #16db65 55%, #0a6e32 100%);
+    border-color: rgba(110,245,164,0.55);
+    color: #031509;
+    box-shadow: 0 6px 22px rgba(22,219,101,0.35), inset 0 1px 1px rgba(255,255,255,0.45);
+    font-size: 12px;
+  }
 
-/* === هدر === */
-.header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:11px}
-.logo{
-  position:relative;overflow:hidden;width:48px;height:48px;border-radius:15px;
-  display:grid;place-items:center;flex-shrink:0;background:#050608;
-  box-shadow:0 8px 24px rgba(0,0,0,0.7),0 0 22px rgba(245,183,0,0.22);
-}
-.logo::before{
-  content:"";position:absolute;top:50%;left:50%;width:150%;height:150%;
-  background:conic-gradient(from 0deg,transparent 0deg,transparent 210deg,#f5b700 290deg,#fff3b8 330deg,transparent 360deg);
-  animation:rotateBorder 3.2s linear infinite;
-}
-.logo-inner{
-  position:relative;z-index:1;overflow:hidden;width:calc(100% - 3px);height:calc(100% - 3px);
-  border-radius:13px;display:grid;place-items:center;
-  background:radial-gradient(circle at 30% 20%,#1b1c24 0%,#040507 75%);
-}
-.logo-inner::after{
-  content:"";position:absolute;top:-20%;left:0;width:55%;height:140%;
-  background:linear-gradient(90deg,transparent,rgba(255,238,175,0.42),transparent);
-  animation:sheenFast 3.2s ease-in-out infinite;
-}
-.logo svg{position:relative;z-index:2;width:25px;height:25px;display:block;filter:drop-shadow(0 0 10px rgba(245,183,0,0.5))}
-.brand h1{margin:0;font-size:16px;font-weight:900;letter-spacing:.6px;color:#fff}
-.brand p{margin:2px 0 0;color:var(--gold-light);opacity:.78;font-size:10px;font-weight:700;letter-spacing:1.2px}
+  /* لایه حالت باز (۳ آیتم دائمی با مورف نرم بین کپسول و کارت) */
+  .el-open-shell {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    pointer-events: none;
+    transition:
+      max-height 0.66s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.44s ease,
+      transform 0.66s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .el-open-shell.open {
+    max-height: 360px;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .el-open {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 0 4px;
+  }
 
-.header-actions{display:flex;gap:7px;flex-wrap:wrap}
-.btn{
-  position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  border:1px solid var(--border);border-radius:12px;padding:8.5px 12px;
-  background:linear-gradient(180deg,#171b28,#10121c);
-  color:var(--text);font-size:11.5px;font-weight:800;white-space:nowrap;
-}
-.btn:hover:not(:disabled){border-color:rgba(245,183,0,0.45)}
-.btn svg{width:15px;height:15px;flex-shrink:0}
-.btn.is-loading svg{animation:spin360 .7s linear infinite}
-.btn-primary{
-  background:linear-gradient(135deg,#ffe896 0%,#f5b700 55%,#d48800 100%);
-  color:#0c0900;border:0;box-shadow:0 6px 20px rgba(245,183,0,0.3);
-}
-.btn-primary::after,.create-button::after{
-  content:"";position:absolute;top:0;left:0;width:45%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.62),transparent);
-  animation:sheenFast 2.9s ease-in-out infinite;pointer-events:none;
-}
-.btn-danger{background:rgba(255,90,110,0.11);color:#ff8594;border-color:rgba(255,90,110,0.35)}
-.btn-green{background:rgba(16,232,112,0.11);color:var(--green);border-color:rgba(16,232,112,0.36)}
-.btn-blue{background:rgba(56,189,248,0.11);color:var(--blue);border-color:rgba(56,189,248,0.36)}
-.btn-gold-outline{background:rgba(245,183,0,0.10);color:var(--gold-light);border-color:rgba(245,183,0,0.42)}
+  /* هر مرحله یک آیتم واحد است که بین کپسول کوچک و کارت کامل مورف می‌شود */
+  .el-item {
+    position: relative;
+    overflow: hidden;
+    background: #050608;
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.62);
+    will-change: width, max-height, border-radius, opacity;
+    transition:
+      width 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+      max-height 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+      min-height 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.52s ease,
+      border-color 0.45s ease,
+      box-shadow 0.55s ease,
+      transform 0.16s ease;
+  }
+  .el-item::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: 14%;
+    right: 14%;
+    height: 88px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(245,183,0,0.44) 0%, rgba(245,183,0,0.09) 46%, transparent 75%);
+    pointer-events: none;
+    transition: background 0.45s ease;
+  }
+  .el-item.live::before {
+    background: radial-gradient(ellipse, rgba(22,219,101,0.46) 0%, rgba(22,219,101,0.09) 46%, transparent 75%);
+  }
 
-/* === بنر جمع‌وجور === */
-.hero-frame{
-  position:relative;overflow:hidden;border-radius:22px;padding:1.4px;margin-bottom:14px;
-  background:rgba(245,183,0,0.22);box-shadow:0 12px 32px rgba(0,0,0,0.52);
-}
-.hero-frame::before{
-  content:"";position:absolute;top:50%;left:50%;width:160%;height:340%;
-  background:conic-gradient(from 0deg,transparent 0deg,transparent 240deg,rgba(245,183,0,0.45) 300deg,#fff2b2 335deg,transparent 360deg);
-  animation:rotateBorder 5.5s linear infinite;
-}
-.hero{
-  position:relative;overflow:hidden;border-radius:20.6px;padding:15px 18px;
-  background:linear-gradient(135deg,#1d170b 0%,#0f121c 52%,#07080d 100%);
-}
-.hero-radar-wrap{position:absolute;left:-24px;top:50%;width:170px;height:170px;margin-top:-85px;pointer-events:none}
-.hero-radar-spin{width:100%;height:100%;animation:radarSweep 7.5s linear infinite;transform-origin:center}
-.hero-inner{position:relative;z-index:2}
-.hero-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.hero-label{
-  display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;
-  background:rgba(245,183,0,0.14);border:1px solid rgba(245,183,0,0.45);
-  color:var(--gold-light);font-size:9.5px;font-weight:900;letter-spacing:1.2px;
-}
-.live-pill{
-  display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;
-  background:rgba(16,232,112,0.11);border:1px solid rgba(16,232,112,0.34);
-  color:var(--green);font-size:10px;font-weight:800;
-}
-.live-pill i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);display:inline-block}
-.eq-bars{display:inline-flex;align-items:flex-end;gap:2px;height:10px}
-.eq-bars i{display:block;width:2.5px;height:100%;border-radius:2px;background:var(--gold-light);transform-origin:bottom;animation:eqBounce 1s ease-in-out infinite}
-.eq-bars i:nth-child(2){animation-delay:.22s;background:var(--green)}
-.eq-bars i:nth-child(3){animation-delay:.44s}
-.hero h2{font-size:18px;font-weight:900;margin:8px 0 3px;color:#fff}
-.hero p{color:#a4aec4;font-size:11.5px;margin:0}
+  .el-item.is-active {
+    width: 100%;
+    min-height: 184px;
+    max-height: 250px;
+    border-radius: 26px;
+    opacity: 1;
+    border-color: rgba(255,255,255,0.13);
+    box-shadow: 0 20px 44px rgba(0,0,0,0.78), inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+  .el-item.is-near {
+    width: 76%;
+    min-height: 32px;
+    max-height: 32px;
+    border-radius: 999px;
+    opacity: 0.94;
+    cursor: pointer;
+  }
+  .el-item.is-far {
+    width: 58%;
+    min-height: 32px;
+    max-height: 32px;
+    border-radius: 999px;
+    opacity: 0.72;
+    cursor: pointer;
+  }
+  .el-item.is-near:active,
+  .el-item.is-far:active {
+    transform: scale(0.965);
+  }
 
-/* === تب‌بندی اصلی (Sticky روی موبایل) === */
-.nav-tabs{
-  position:sticky;top:8px;z-index:100;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
-  padding:5px;border-radius:18px;margin-bottom:14px;
-  background:rgba(11,14,22,0.92);border:1px solid rgba(245,183,0,0.28);
-  backdrop-filter:blur(12px);
-  box-shadow:0 10px 28px rgba(0,0,0,0.55);
-}
-.nav-tab{
-  position:relative;display:flex;align-items:center;justify-content:center;gap:6px;
-  padding:10px 6px;border-radius:13px;border:1px solid transparent;
-  background:transparent;color:var(--muted);font-size:12px;font-weight:800;
-}
-.nav-tab svg{width:15px;height:15px;flex-shrink:0}
-.nav-tab.active{
-  background:linear-gradient(135deg,rgba(245,183,0,0.22),rgba(245,183,0,0.08));
-  border-color:rgba(245,183,0,0.68);color:var(--gold-light);
-  box-shadow:0 4px 16px rgba(245,183,0,0.16);
-}
-.tab-badge{
-  padding:1px 6px;border-radius:999px;font-size:10px;font-weight:900;
-  background:rgba(255,255,255,0.08);color:#cbd5e1;
-}
-.nav-tab.active .tab-badge{background:rgba(245,183,0,0.22);color:var(--gold-light)}
-.dirty-dot{
-  display:none;width:7px;height:7px;border-radius:50%;
-  background:var(--orange);box-shadow:0 0 8px var(--orange);
-  position:absolute;top:6px;left:8px;
-}
-.dirty-dot.show{display:block}
+  /* نمای کپسولی (وقتی آیتم جمع است) */
+  .el-mini-view {
+    position: absolute;
+    top: 0;
+    left: 13px;
+    right: 13px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    opacity: 1;
+    transition: opacity 0.34s ease 0.22s;
+    pointer-events: auto;
+    z-index: 2;
+  }
+  .el-item.is-active .el-mini-view {
+    opacity: 0;
+    transition: opacity 0.2s ease 0s;
+    pointer-events: none;
+  }
+  .el-mini-r {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #d6dbe6;
+    white-space: nowrap;
+  }
+  .el-mini-l {
+    font-size: 10px;
+    font-weight: 700;
+    font-family: ui-monospace, "Vazirmatn", sans-serif;
+    color: #8b92a5;
+    white-space: nowrap;
+  }
 
-.tab-pane{display:none;animation:fadeSlideUp .28s cubic-bezier(.22,1,.36,1) both}
-.tab-pane.active{display:block}
+  /* نمای کامل کارت (وقتی آیتم فعال است) */
+  .el-card-view {
+    padding: 15px 16px 15px;
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+    pointer-events: none;
+    transition:
+      opacity 0.22s ease 0s,
+      transform 0.32s ease 0s;
+  }
+  .el-item.is-active .el-card-view {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    transition:
+      opacity 0.46s ease 0.18s,
+      transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+  }
 
-/* === ۶ کارت آمار === */
-.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:14px}
-.stat{
-  position:relative;overflow:hidden;
-  background:linear-gradient(160deg,rgba(19,22,34,0.94) 0%,rgba(10,12,18,0.98) 100%);
-  border:1px solid var(--border);border-radius:17px;padding:12px;cursor:pointer;
-  transition:transform .2s ease,border-color .2s ease;
-}
-.stat.non-click{cursor:default}
-.stat:hover:not(.non-click){border-color:rgba(245,183,0,0.48);transform:translateY(-2px)}
-.stat.active-filter{
-  border-color:rgba(245,183,0,0.85);background:linear-gradient(160deg,#1f1a0d 0%,#0d0e14 100%);
-  box-shadow:0 10px 22px rgba(0,0,0,0.45),0 0 16px rgba(245,183,0,0.14);
-}
-.stat.active-filter::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent 0%,#f5b700 35%,#fff3b8 50%,#f5b700 65%,transparent 100%);
-  background-size:200% 100%;animation:lineTravel 2.6s linear infinite;
-}
-.stat-top{display:flex;justify-content:space-between;align-items:center;gap:5px;color:#b8c1d8;font-size:10.5px;font-weight:700}
-.stat-icon{
-  position:relative;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;flex-shrink:0;
-  border:1px solid rgba(255,255,255,0.10);
-}
-.stat-icon svg{width:15px;height:15px;position:relative;z-index:2}
-.stat-icon.ic-total{background:rgba(245,183,0,0.16);border-color:rgba(245,183,0,0.45);color:var(--gold-light)}
-.stat-icon.ic-total svg{animation:floatY 2.6s ease-in-out infinite}
-.stat-icon.ic-online{color:var(--green);background:rgba(16,232,112,0.14);border-color:rgba(16,232,112,0.48)}
-.stat-icon.ic-online::before{content:"";position:absolute;inset:-2px;border-radius:11px;border:1.5px solid rgba(16,232,112,0.75);animation:sonarWave 2s infinite}
-.stat-icon.ic-active{color:var(--blue);background:rgba(56,189,248,0.13);border-color:rgba(56,189,248,0.42)}
-.stat-icon.ic-ready{color:var(--gold-light);background:rgba(245,183,0,0.14);border-color:rgba(245,183,0,0.44)}
-.stat-icon.ic-ready svg{animation:tiltKey 2.8s ease-in-out infinite}
-.stat-icon.ic-expiring{color:var(--orange);background:rgba(255,157,59,0.14);border-color:rgba(255,157,59,0.45)}
-.stat-icon.ic-expired{color:#ff8594;background:rgba(255,90,110,0.12);border-color:rgba(255,90,110,0.38)}
-.stat-number{font-size:22px;font-weight:950;margin-top:8px;line-height:1.1}
-.stat-foot{font-size:9.5px;color:var(--muted);margin-top:4px}
-.green{color:var(--green)}.yellow{color:var(--gold-light)}.blue{color:var(--blue)}.orange{color:var(--orange)}.red{color:var(--red)}
+  /* هدر سه‌تایی کارت */
+  .el-head {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 12px;
+  }
+  .el-stage {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #d8dde9;
+    white-space: nowrap;
+  }
+  .el-pct {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,224,130,0.52);
+    background: rgba(245,183,0,0.10);
+    color: #fff;
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 14px rgba(245,183,0,0.28);
+    transition: border-color .4s ease, background .4s ease, box-shadow .4s ease;
+  }
+  .el-item.live .el-pct {
+    border-color: rgba(110,245,164,0.62);
+    background: rgba(22,219,101,0.14);
+    box-shadow: 0 0 16px rgba(22,219,101,0.34);
+  }
+  .el-next-wrap {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .el-next-btn {
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.06);
+    color: #eef1f7;
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform .12s ease, background .2s ease;
+  }
+  .el-next-btn:active { transform: scale(0.93); background: rgba(255,255,255,0.12); }
 
-/* === پنل‌ها === */
-.two-col{display:grid;grid-template-columns:1.2fr 0.8fr;gap:14px;align-items:start}
-.panel{
-  position:relative;overflow:hidden;
-  background:linear-gradient(180deg,rgba(17,21,32,0.95) 0%,rgba(10,12,19,0.98) 100%);
-  border:1px solid var(--border);border-radius:20px;padding:16px;margin-bottom:14px;
-}
-.panel::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:1.5px;
-  background:linear-gradient(90deg,transparent 0%,rgba(245,183,0,0.45) 50%,transparent 100%);
-  background-size:200% 100%;animation:lineTravel 6s linear infinite;
-}
-.panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
-.panel-title h3{margin:0;font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px}
-.panel-title h3 svg{width:17px;height:17px;color:var(--gold-light)}
-.panel-title span{
-  padding:3px 9px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.9px;
-  background:rgba(245,183,0,0.12);border:1px solid rgba(245,183,0,0.34);color:var(--gold-light);
-}
+  .el-stats {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 14px;
+  }
+  .el-stat-lbl {
+    font-size: 9.5px;
+    color: #7c8396;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .el-stat-val {
+    font-size: 20px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.3px;
+    transition: color .35s ease;
+  }
 
-.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.preset-chip{
-  flex:1 1 auto;padding:7px 8px;border-radius:10px;font-size:11px;font-weight:800;
-  background:#090b12;border:1px solid rgba(255,255,255,0.10);color:#cbd5e1;text-align:center;
-}
-.preset-chip.active{
-  background:rgba(245,183,0,0.16);border-color:rgba(245,183,0,0.72);color:var(--gold-light);
-}
+  /* ویژوال کارت ۱: نوار پیشرفت افقی با گوی نورانی */
+  .el-bar-track {
+    position: relative;
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    margin: 4px 0 10px;
+  }
+  .el-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(245,183,0,0.35), #f5b700);
+    position: relative;
+    transition: width 0.72s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
+  }
+  .el-item.live .el-bar-fill {
+    background: linear-gradient(90deg, rgba(22,219,101,0.35), #16db65);
+  }
+  .el-bar-orb {
+    position: absolute;
+    left: -7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 14px 3px rgba(245,183,0,0.85);
+    transition: box-shadow 0.45s ease;
+  }
+  .el-item.live .el-bar-orb {
+    box-shadow: 0 0 14px 3px rgba(22,219,101,0.85);
+  }
 
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.field{margin-bottom:11px}
-.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px;font-weight:700}
-.field input,.field select,.field textarea{
-  width:100%;padding:11px 12px;border-radius:12px;
-  background:#07090e;border:1px solid rgba(255,255,255,0.11);
-  color:#fff;outline:none;font-size:12.5px;
-}
-.field textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.65;resize:vertical;min-height:92px}
-.field select,.toolbar select{
-  appearance:none;-webkit-appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffe082' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:11px center;padding-left:32px;
-}
-.field input:focus,.field select:focus,.field textarea:focus,.search input:focus,.toolbar select:focus{
-  border-color:rgba(245,183,0,0.8);box-shadow:0 0 0 3px rgba(245,183,0,0.15);
-}
-.duration-box{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:9px 12px;border-radius:12px;margin-bottom:12px;
-  background:rgba(245,183,0,0.09);border:1px solid rgba(245,183,0,0.28);
-  font-size:11.5px;font-weight:800;color:var(--gold-light);
-}
-.duration-box-left{display:flex;align-items:center;gap:7px}
-.create-button{
-  position:relative;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
-  padding:13px;border-radius:14px;font-weight:950;font-size:13px;border:0;
-  background:linear-gradient(135deg,#ffe896 0%,#f5b700 55%,#d48800 100%);
-  color:#110b00;box-shadow:0 8px 24px rgba(245,183,0,0.32);
-}
-.create-button svg{width:16px;height:16px}
-.message{font-size:11px;font-weight:700;line-height:1.7;margin-top:9px;color:var(--green);min-height:4px}
-.tool-btn{width:100%;justify-content:flex-start;margin-bottom:8px;padding:11px 13px}
+  /* ویژوال کارت ۲: جاده سه‌بعدی با پیکان نورانی */
+  .el-road-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 2px 0 4px;
+  }
+  .el-road-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 10.5px;
+    color: #8e96a8;
+    min-width: 0;
+  }
+  .el-road-meta strong { color: #eef1f7; font-weight: 800; }
+  .el-road-svg {
+    width: 108px;
+    height: 62px;
+    flex-shrink: 0;
+  }
 
-/* === بخش مدیریت DNS === */
-.unsaved-bar{
-  display:none;align-items:center;justify-content:space-between;gap:8px;
-  padding:9px 12px;border-radius:12px;margin-bottom:11px;
-  background:rgba(255,157,59,0.12);border:1px solid rgba(255,157,59,0.45);
-  color:var(--orange);font-size:11.5px;font-weight:800;
-}
-.unsaved-bar.show{display:flex}
-.dns-srv-list{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
-.dns-srv-row{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  padding:10px 11px;border-radius:14px;
-  background:#07090f;border:1px solid rgba(255,255,255,0.09);
-  transition:opacity .2s ease,border-color .2s ease;
-}
-.dns-srv-row.is-vip{border-color:rgba(245,183,0,0.28);background:rgba(245,183,0,0.035)}
-.dns-srv-row.is-off{opacity:.52;border-style:dashed;border-color:rgba(255,90,110,0.35)}
-.dns-srv-meta{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 180px}
-.dns-flag{
-  width:36px;height:24px;border-radius:6px;overflow:hidden;flex-shrink:0;
-  background:#181c28;border:1px solid rgba(255,255,255,0.16);
-  display:grid;place-items:center;font-size:10px;font-weight:900;color:var(--gold-light);
-}
-.dns-flag img{width:100%;height:100%;object-fit:cover;display:block}
-.dns-srv-txt{min-width:0;flex:1}
-.dns-srv-title{
-  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
-  font-size:12.5px;font-weight:900;color:#fff;
-}
-.mini-pill{
-  padding:1.5px 6px;border-radius:999px;font-size:9px;font-weight:900;
-  background:rgba(16,232,112,0.14);color:var(--green);border:1px solid rgba(16,232,112,0.35);
-}
-.mini-pill.vip{background:rgba(245,183,0,0.14);color:var(--gold-light);border-color:rgba(245,183,0,0.4)}
-.mini-pill.off{background:rgba(255,90,110,0.14);color:#ff8594;border-color:rgba(255,90,110,0.4)}
-.dns-srv-sub{font-size:10.5px;color:var(--muted);margin-top:3px}
-.dns-srv-acts{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.dns-srv-acts .btn{padding:6px 8px;font-size:10.5px;border-radius:9px}
-.order-btn{width:28px;height:28px;padding:0!important;font-size:11px!important}
-.dns-toggle{
-  position:relative;width:40px;height:22px;border-radius:999px;border:1px solid rgba(255,255,255,0.16);
-  background:#1c2130;padding:0;flex-shrink:0;
-}
-.dns-toggle::after{
-  content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;
-  background:#8b94aa;transition:transform .2s ease,background .2s ease;
-}
-.dns-toggle.on{background:rgba(16,232,112,0.22);border-color:rgba(16,232,112,0.65)}
-.dns-toggle.on::after{transform:translateX(18px);background:var(--green);box-shadow:0 0 8px var(--green)}
-.dns-btn-row{display:flex;gap:8px;flex-wrap:wrap}
-.dns-btn-row .btn{flex:1;padding:11px 10px;font-size:12px}
+  /* ویژوال کارت ۳: قوس نقطه‌چین */
+  .el-arc-svg {
+    width: 100%;
+    height: 62px;
+    display: block;
+    overflow: visible;
+    margin: 2px 0 0;
+  }
+  .el-bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: #8b92a5;
+  }
+  .el-bottom-row strong { color: #e8ecf5; font-weight: 800; }
+  .el-action-link {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,82,82,0.16);
+    color: #ff8f8f;
+    font-size: 10.5px;
+    font-weight: 800;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+  }
 
-/* === لیست اشتراک‌ها === */
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.search{position:relative;flex:1;min-width:175px}
-.search svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted);pointer-events:none}
-.search input{
-  width:100%;background:rgba(13,16,24,0.95);border:1px solid var(--border);
-  border-radius:13px;padding:10.5px 36px 10.5px 12px;color:#fff;outline:none;font-size:12.5px;
-}
-.toolbar select{
-  background-color:rgba(13,16,24,0.95);border:1px solid var(--border);
-  border-radius:13px;color:#fff;padding:10px 12px 10px 32px;outline:none;font-weight:700;font-size:12px;
-}
-.list-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;padding:0 2px}
-.list-header h3{font-size:14px;font-weight:900;margin:0}
-.list-header span{
-  padding:3.5px 10px;border-radius:999px;font-size:11px;font-weight:800;
-  background:rgba(245,183,0,0.09);border:1px solid rgba(245,183,0,0.28);color:var(--gold-light);
-}
+  /* ===================== نوار تب‌های شیشه‌ای بالای صفحه ===================== */
+  .top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  .seg-tabs {
+    flex: 1;
+    display: flex;
+    gap: 3px;
+    padding: 4px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(28,31,40,0.86) 0%, rgba(16,18,24,0.94) 100%);
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .seg-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 34px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  .seg-tab.on {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-weight: 800;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+  .seg-tab.vip.on {
+    background: rgba(245,183,0,0.18);
+    color: var(--gold-soft);
+    box-shadow: inset 0 1px 0 rgba(245,183,0,0.28);
+  }
+  .seg-tab.vip.on.active {
+    background: rgba(22,219,101,0.18);
+    color: var(--green);
+  }
+  .nav-ico-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, rgba(28,31,40,0.86) 0%, rgba(16,18,24,0.94) 100%);
+    border: 1px solid rgba(255,255,255,0.10);
+    color: #d6dbe6;
+    cursor: pointer;
+    transition: transform .1s ease, border-color .15s ease;
+  }
+  .nav-ico-btn.on { border-color: var(--gold); color: var(--gold); }
+  .nav-ico-btn:active { transform: scale(0.92); }
 
-.subscription{
-  position:relative;overflow:hidden;
-  background:linear-gradient(160deg,rgba(19,23,35,0.95) 0%,rgba(10,12,19,0.98) 100%);
-  border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:10px;
-  transition:border-color .2s ease;
-}
-.subscription.is-selected{border-color:rgba(245,183,0,0.82);background:linear-gradient(160deg,#1b170d 0%,#0d0e14 100%)}
-.subscription.is-expiring{border-color:rgba(255,157,59,0.46)}
-.sub-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.sub-left{display:flex;align-items:center;gap:8px;min-width:0}
+  /* کادر جست‌وجو */
+  .search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 44px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    margin-bottom: 14px;
+  }
+  .search-wrap svg { color: var(--muted); flex-shrink: 0; }
+  .search-inp {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .search-inp::placeholder { color: #676e80; }
+  .search-x {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); color: #cbd5e1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; cursor: pointer;
+  }
 
-.checkbox{
-  appearance:none;-webkit-appearance:none;width:19px;height:19px;border-radius:6px;margin:0;flex-shrink:0;
-  background:#07080d;border:1.5px solid rgba(245,183,0,0.42);display:inline-grid;place-items:center;cursor:pointer;
-}
-.checkbox:checked{background:linear-gradient(135deg,#ffe694,#f5b700);border-color:#ffe694;animation:checkPop .25s ease}
-.checkbox:checked::after{
-  content:"";width:11px;height:11px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308090d' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
-  background-size:contain;background-repeat:no-repeat;background-position:center;
-}
-.phone-chip{
-  width:32px;height:32px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;
-  background:#080a10;border:1.2px solid rgba(255,255,255,0.14);
-}
-.phone-chip svg{width:18px;height:18px}
-.phone-chip .screen-glow{animation:screenFlicker 1.9s ease-in-out infinite}
-.phone-chip.st-online{color:var(--green);background:rgba(16,232,112,0.12);border-color:rgba(16,232,112,0.55);animation:phonePulse 2s ease-out infinite}
-.phone-chip.st-active{color:var(--blue);background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.48);animation:phoneGlowBlue 2.8s ease-in-out infinite}
-.phone-chip.st-ready{color:var(--gold-light);background:rgba(245,183,0,0.10);border-color:rgba(245,183,0,0.42);animation:phoneBlinkGold 2.6s ease-in-out infinite}
-.phone-chip.st-expired{color:#ff8594;background:rgba(255,90,110,0.10);border-color:rgba(255,90,110,0.4)}
+  /* ===================== اسلایدر خودکار پوسترها ===================== */
+  .sec-row { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 10px; }
+  .sec-title { font-size: 15px; font-weight: 800; color: #fff; }
+  .sec-sub { font-size: 11px; font-weight: 600; color: var(--muted); }
 
-.sub-code{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;font-weight:900;
-  color:var(--gold-light);letter-spacing:1px;padding:4px 9px;border-radius:9px;
-  background:rgba(245,183,0,0.09);border:1px solid rgba(245,183,0,0.28);cursor:pointer;
-}
-.badge-wrap{display:flex;align-items:center;gap:5px;flex-shrink:0}
-.badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;padding:3.5px 8px;border-radius:999px;font-weight:900;white-space:nowrap}
-.badge::before{content:"";width:5.5px;height:5.5px;border-radius:50%;background:currentColor}
-.badge-online{background:rgba(16,232,112,0.14);color:var(--green);border:1px solid rgba(16,232,112,0.45)}
-.badge-active{background:rgba(56,189,248,0.13);color:var(--blue);border:1px solid rgba(56,189,248,0.38)}
-.badge-ready{background:rgba(245,183,0,0.13);color:var(--gold-light);border:1px solid rgba(245,183,0,0.42)}
-.badge-expired{background:rgba(255,90,110,0.13);color:#ff8594;border:1px solid rgba(255,90,110,0.38)}
-.badge-warn{background:rgba(255,157,59,0.14);color:var(--orange);border:1px solid rgba(255,157,59,0.42)}
-.badge-warn::before{display:none}
+  .poster-slider-wrap { margin-bottom: 20px; }
+  .poster-slider {
+    position: relative;
+    width: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    touch-action: pan-y;
+  }
+  .poster-track {
+    display: flex;
+    width: 100%;
+    direction: ltr;
+    will-change: transform;
+    transition: transform 0.48s cubic-bezier(0.22, 0.85, 0.3, 1);
+  }
+  .poster-track.dragging { transition: none; }
+  .poster-card {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 174px;
+    direction: rtl;
+    overflow: hidden;
+    background: var(--surface);
+    cursor: pointer;
+  }
+  .poster-card.live { box-shadow: inset 0 0 0 1.5px rgba(22,219,101,0.65); }
+  .poster-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .poster-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,9,12,0.06) 16%, rgba(8,9,12,0.92) 100%); }
+  .poster-top { position: absolute; top: 11px; right: 11px; z-index: 2; }
+  .poster-pill {
+    padding: 3px 9px; border-radius: 999px; font-size: 9.5px; font-weight: 800;
+    background: rgba(8,9,12,0.68); backdrop-filter: blur(8px);
+    color: var(--green); border: 1px solid rgba(22,219,101,0.55);
+  }
+  .poster-foot {
+    position: absolute; left: 13px; right: 13px; bottom: 13px; z-index: 2;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+  }
+  .poster-name { font-size: 17.5px; font-weight: 900; color: #fff; line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+  .poster-meta { font-size: 11px; color: rgba(255,255,255,0.78); margin-top: 2px; }
+  .poster-cta {
+    flex-shrink: 0; height: 34px; padding: 0 16px; border-radius: 999px; border: none;
+    font-family: inherit; font-size: 12px; font-weight: 900; background: var(--gold); color: #0b0c0f; cursor: pointer;
+  }
+  .poster-cta.on { background: var(--green); color: #04150a; }
 
-.meta-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.meta-pill{
-  display:inline-flex;align-items:center;gap:5px;padding:3.5px 9px;border-radius:8px;
-  font-size:11px;font-weight:800;cursor:pointer;
-  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.10);color:#e2e8f0;
-}
-.meta-pill svg{width:13px;height:13px;color:var(--gold-light)}
-.meta-pill.price{color:var(--green);border-color:rgba(16,232,112,0.28);background:rgba(16,232,112,0.07)}
-.meta-pill.price svg{color:var(--green)}
+  .poster-dots {
+    display: flex; align-items: center; justify-content: center;
+    gap: 6px; margin-top: 10px; direction: ltr;
+  }
+  .poster-dot {
+    width: 6px; height: 6px; border-radius: 999px;
+    background: rgba(255,255,255,0.22); cursor: pointer;
+    transition: width 0.28s ease, background 0.28s ease;
+  }
+  .poster-dot.on { width: 22px; background: var(--gold); }
 
-.sub-info{display:flex;flex-wrap:wrap;gap:5px 11px;color:#9ea7bd;font-size:11px;margin:9px 0;line-height:1.7}
-.live-rem{color:#e2e8f0;font-weight:800}
+  /* ===================== لیست تمیز بازی‌ها ===================== */
+  .game-list { display: flex; flex-direction: column; }
+  .game-item {
+    display: flex; align-items: center; gap: 13px; padding: 11px 2px;
+    border-bottom: 1px solid var(--line); cursor: pointer; transition: opacity .1s ease;
+  }
+  .game-item:last-child { border-bottom: none; }
+  .game-item:active { opacity: 0.78; }
 
-.progress{position:relative;height:6px;background:#1b202e;border-radius:999px;overflow:hidden;margin:8px 0 11px}
-.progress div{position:relative;overflow:hidden;height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:999px}
-.progress div::after{content:"";position:absolute;inset:0;width:55%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.7),transparent);animation:barFlow 2s linear infinite}
-.progress.low div{background:linear-gradient(90deg,#ff4d5e,#ff9d43)}
+  .g-icon {
+    position: relative; width: 52px; height: 52px; border-radius: 14px; overflow: hidden;
+    flex-shrink: 0; background: var(--surface-2); border: 1px solid rgba(255,255,255,0.09);
+  }
+  .game-item.live .g-icon { border-color: var(--green); }
+  .g-icon.loading::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.08) 50%, transparent 80%);
+    animation: shimmer 1.2s infinite;
+  }
+  @keyframes shimmer { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+  .g-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .g-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .g-title { font-size: 14.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .g-desc { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .g-srv-tag { color: var(--green); font-weight: 700; }
 
-.sub-actions{display:flex;flex-wrap:wrap;gap:6px}
-.sub-actions .btn{padding:7px 10px;font-size:11px;border-radius:10px;gap:5px}
-.sub-actions .btn svg{width:13.5px;height:13.5px}
+  .g-action {
+    flex-shrink: 0; min-width: 72px; height: 32px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: var(--surface-2); color: #fff;
+    font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    transition: transform .08s ease;
+  }
+  .g-action:active { transform: scale(0.93); }
+  .g-action.on { border-color: rgba(22,219,101,0.5); background: rgba(22,219,101,0.16); color: var(--green); }
 
-.bulk{
-  display:none;background:linear-gradient(135deg,#1d190e,#12131a);
-  border:1px solid rgba(245,183,0,0.58);border-radius:15px;
-  padding:10px 12px;margin-bottom:12px;align-items:center;gap:8px;flex-wrap:wrap;
-}
-.bulk.show{display:flex}
-.bulk span{font-size:11.5px;font-weight:800;color:var(--gold-light);margin-left:auto}
-.empty{text-align:center;padding:38px 16px;color:var(--muted);background:rgba(13,16,24,0.9);border:1px dashed rgba(255,255,255,0.14);border-radius:16px;font-size:12.5px}
-.footer{text-align:center;color:#5a647a;font-size:10px;font-weight:700;letter-spacing:1.2px;padding:20px 0 8px}
+  /* ===================== پنجره کشویی انتخاب سرور ===================== */
+  .srv-sheet-backdrop {
+    position: fixed; inset: 0; z-index: 985;
+    background: rgba(0,0,0,0.72); backdrop-filter: blur(4px);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .srv-sheet-backdrop.open { display: flex; }
+  .srv-sheet {
+    width: 100%; max-width: 460px; max-height: 84vh; overflow-y: auto;
+    border-radius: 22px 22px 0 0; background: var(--sheet-bg);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 16px 16px 118px; animation: sheetUp .2s ease-out;
+  }
+  @keyframes sheetUp {
+    from { transform: translateY(36px); opacity: 0.5; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .sheet-game-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .sheet-game-right { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .sheet-game-ico { width: 44px; height: 44px; border-radius: 11px; overflow: hidden; flex-shrink: 0; background: var(--sheet-card); }
+  .sheet-game-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sheet-game-name { font-size: 14.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sheet-close-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #9ca3b5; cursor: pointer; flex-shrink: 0;
+  }
+  .sheet-close-btn:active { background: rgba(255,255,255,0.08); }
 
-/* === مودال و منوی بیشتر === */
-.modal-bg{
-  position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;padding:16px;
-  background:rgba(0,0,0,0.76);backdrop-filter:blur(7px);
-}
-.modal-bg.open{display:flex}
-.modal-sheet{
-  width:100%;max-width:440px;max-height:88vh;overflow-y:auto;border-radius:24px;padding:18px;
-  background:linear-gradient(170deg,#18150f 0%,#0f121c 45%,#080a10 100%);
-  border:1.3px solid rgba(245,183,0,0.58);
-  box-shadow:0 24px 60px rgba(0,0,0,0.78),0 0 32px rgba(245,183,0,0.14);
-  animation:sheetIn .25s cubic-bezier(.22,1,.36,1) both;
-}
-.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
-.modal-head h3{margin:0;font-size:15px;font-weight:900;color:#fff}
-.modal-close{
-  width:31px;height:31px;border-radius:50%;border:1px solid rgba(255,255,255,0.12);
-  background:rgba(255,255,255,0.06);color:#fff;display:grid;place-items:center;
-}
-.modal-close svg{width:15px;height:15px}
-.modal-body{font-size:12.5px;color:#b8c1d8;line-height:1.7}
-.modal-foot{display:flex;gap:8px;margin-top:15px}
-.modal-foot .btn{flex:1;padding:11px 12px;font-size:12px}
+  .sheet-title-block { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .sheet-main-title { font-size: 16px; font-weight: 800; color: #fff; }
+  .sheet-sub-txt { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .sheet-retest-link {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 700; color: var(--blue-soft); cursor: pointer;
+    white-space: nowrap; padding: 5px 10px; border-radius: 9px; background: rgba(59,130,246,0.14);
+  }
+  .sheet-retest-link.busy { opacity: 0.72; pointer-events: none; }
 
-.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.more-btn{width:100%;justify-content:flex-start;padding:11px 12px;font-size:12px;border-radius:13px}
-.more-btn.full{grid-column:1 / -1}
+  .reg-card { border-radius: 14px; background: var(--sheet-card); margin-bottom: 10px; overflow: hidden; }
+  .auto-select-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 14px; cursor: pointer; }
+  .auto-select-row:active { background: rgba(255,255,255,0.03); }
+  .auto-right { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .auto-name { font-size: 14px; font-weight: 700; color: #fff; }
+  .hot-pill { padding: 1.5px 6px; border-radius: 4px; background: var(--hot); color: #fff; font-size: 9.5px; font-weight: 900; letter-spacing: 0.4px; }
+  .help-q {
+    width: 17px; height: 17px; border-radius: 50%; background: rgba(255,255,255,0.12); color: #9da5b8;
+    font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .auto-tip { padding: 0 14px 12px; font-size: 11px; color: #a6aebf; line-height: 1.6; }
 
-.detail-list{display:flex;flex-direction:column;gap:7px}
-.detail-row{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:8.5px 11px;border-radius:11px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.06);
-  font-size:11.5px;
-}
-.detail-row span:first-child{color:var(--muted)}
-.detail-row strong{color:#fff;font-weight:800;word-break:break-all;text-align:left}
+  .reg-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 14px; cursor: pointer; }
+  .reg-head:active { background: rgba(255,255,255,0.025); }
+  .reg-head-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .reg-title { font-size: 13.5px; font-weight: 700; color: #dfe4ee; }
+  .reg-count { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+  .reg-chev { color: #969fb2; display: flex; align-items: center; justify-content: center; }
+  .reg-body { border-top: 1px solid rgba(255,255,255,0.06); }
+  .reg-srv-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 13px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer;
+  }
+  .reg-srv-row:last-child { border-bottom: none; }
+  .reg-srv-row:active { background: rgba(255,255,255,0.03); }
+  .reg-srv-right { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+  .mini-flag {
+    width: 24px; height: 16px; border-radius: 3px; overflow: hidden; flex-shrink: 0;
+    background: #2c313d; display: flex; align-items: center; justify-content: center;
+    font-size: 8.5px; font-weight: 800; color: var(--muted);
+  }
+  .mini-flag img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .reg-srv-name { font-size: 13.5px; font-weight: 600; color: #eef1f7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vip-tag-inline { padding: 1px 6px; border-radius: 4px; font-size: 9px; font-weight: 800; color: var(--gold-soft); background: rgba(245,183,0,0.16); flex-shrink: 0; }
 
-.batch-list{display:flex;flex-direction:column;gap:7px;max-height:240px;overflow-y:auto;margin-top:10px}
-.batch-item{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:8px 11px;border-radius:11px;background:#07090e;border:1px solid rgba(245,183,0,0.25);
-  font-family:monospace;font-size:13.5px;font-weight:900;color:var(--gold-light);
-}
+  .ping-radio-side { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
+  .ms-txt { font-size: 12.5px; font-weight: 700; font-family: ui-monospace, monospace; color: #b4bccd; white-space: nowrap; }
+  .ms-txt.good { color: var(--green); }
+  .ms-txt.mid { color: var(--gold-soft); }
+  .ms-txt.bad { color: #ff8a8a; }
+  .ms-txt.off { color: #ff8a8a; font-family: inherit; font-size: 11px; }
 
-.toast{
-  position:fixed;bottom:18px;left:50%;z-index:1300;
-  transform:translate3d(-50%,90px,0) scale(0.92);opacity:0;pointer-events:none;
-  display:inline-flex;align-items:center;gap:8px;max-width:calc(100vw - 28px);
-  padding:11px 16px;border-radius:14px;background:rgba(13,16,24,0.96);
-  border:1px solid rgba(245,183,0,0.62);box-shadow:0 14px 36px rgba(0,0,0,0.65);
-  color:#fff;font-size:12px;font-weight:800;transition:transform .28s ease,opacity .22s ease;
-}
-.toast.show{transform:translate3d(-50%,0,0) scale(1);opacity:1}
-.toast .t-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);flex-shrink:0}
+  .sel-radio {
+    width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--blue);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .sel-radio.muted { border-color: #545c6e; }
+  .sel-radio.checked { border-color: var(--green); }
+  .sel-radio.checked::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+  .sel-radio.locked { border: none; background: rgba(245,183,0,0.16); color: var(--gold-soft); width: 22px; height: 22px; }
 
-@media(max-width:900px){
-  .stats{grid-template-columns:repeat(3,1fr)}
-  .two-col{grid-template-columns:1fr}
-}
-@media(max-width:600px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .modal-bg{align-items:flex-end;padding:10px}
-  .modal-sheet{border-radius:24px 24px 18px 18px}
-  .nav-tab{font-size:11px;padding:9px 4px;gap:4px}
-  .nav-tab svg{width:14px;height:14px}
-}
+  /* ===================== استایل تب‌های رایگان و VIP ===================== */
+  .auto-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 14px; border-radius: 18px; margin-bottom: 14px;
+    background: var(--surface); border: 1px solid var(--line); cursor: pointer;
+  }
+  .auto-row.scanning { border-color: rgba(22,219,101,0.55); }
+  .auto-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .auto-ico {
+    width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(245,183,0,0.12); color: var(--gold);
+  }
+  .auto-row.scanning .auto-ico { background: rgba(22,219,101,0.14); color: var(--green); }
+  .auto-title { font-size: 13px; font-weight: 800; color: #fff; }
+  .auto-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .auto-pill { flex-shrink: 0; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; background: var(--surface-2); color: var(--gold-soft); }
+
+  .srv-group { border-radius: 20px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); margin-bottom: 16px; }
+  .srv-group-row {
+    display: flex; align-items: center; gap: 11px; padding: 12px 13px;
+    border-bottom: 1px solid var(--line); cursor: pointer;
+  }
+  .srv-group-row:last-child { border-bottom: none; }
+  .srv-group-row.active { background: rgba(22,219,101,0.09); }
+  .srv-flag {
+    width: 40px; height: 26px; border-radius: 6px; overflow: hidden; flex-shrink: 0;
+    background: var(--surface-2); border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; color: var(--gold-soft);
+  }
+  .srv-flag img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .srv-group-info { flex: 1; min-width: 0; }
+  .srv-group-name { font-size: 13.5px; font-weight: 800; color: #fff; }
+  .srv-group-row.vip .srv-group-name { color: var(--gold-soft); }
+  .srv-group-row.active .srv-group-name { color: var(--green); }
+  .srv-group-sub { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+
+  .radio-dot {
+    width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+    border: 1.8px solid #4e5668; display: flex; align-items: center; justify-content: center;
+  }
+  .radio-dot.on { border-color: var(--green); }
+  .radio-dot.on::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+  .radio-dot.lock { border: none; background: rgba(245,183,0,0.14); color: var(--gold-soft); width: 26px; height: 26px; }
+
+  .ping-badge {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3.5px 8px; border-radius: 8px;
+    font-size: 10.5px; font-weight: 800; font-family: ui-monospace, monospace;
+    background: rgba(22,219,101,0.11); color: var(--green); white-space: nowrap;
+  }
+  .ping-badge .pdot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+  .ping-badge.mid { background: rgba(245,183,0,0.12); color: var(--gold-soft); }
+  .ping-badge.mid .pdot { background: var(--gold); }
+  .ping-badge.bad { background: rgba(255,82,82,0.12); color: #ff8a8a; }
+  .ping-badge.bad .pdot { background: var(--red); }
+
+  .spin-ring {
+    width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid rgba(245,183,0,0.28); border-top-color: var(--gold);
+    animation: spin360 .75s linear infinite;
+  }
+  @keyframes spin360 { to { transform: rotate(360deg); } }
+
+  .vip-card-hero {
+    border-radius: 22px; padding: 16px; margin-bottom: 14px;
+    background: linear-gradient(145deg, #1b1710 0%, #12141a 55%, #0e1015 100%);
+    border: 1px solid rgba(245,183,0,0.52);
+  }
+  .vip-inner { display: flex; flex-direction: column; gap: 14px; }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .crown-box {
+    width: 42px; height: 42px; border-radius: 13px;
+    background: rgba(245,183,0,0.16); border: 1px solid rgba(245,183,0,0.48);
+    color: var(--gold-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .pass-tag { font-size: 10px; font-weight: 800; color: var(--gold-soft); letter-spacing: 0.8px; }
+  .hero-vip-title { font-size: 15px; font-weight: 800; color: #fff; margin-top: 2px; }
+  .badge-gold { padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800; color: var(--gold-soft); background: rgba(245,183,0,0.14); }
+  .badge-active { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; color: var(--green); background: rgba(22,219,101,0.14); }
+  .chips { display: flex; gap: 6px; }
+  .chip {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 7px 5px; border-radius: 10px; font-size: 10.5px; font-weight: 700; color: #e2e6f0;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--line); white-space: nowrap;
+  }
+  .dot { width: 5.5px; height: 5.5px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .btn-row { display: flex; gap: 9px; }
+  .btn-gold {
+    flex: 1.1; display: flex; align-items: center; justify-content: center; gap: 6px;
+    height: 42px; border-radius: 13px; border: none; font-family: inherit; font-size: 12.5px; font-weight: 900;
+    color: #0b0c0f; background: var(--gold); cursor: pointer;
+  }
+  .btn-outline-gold {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+    height: 42px; border-radius: 13px; font-family: inherit; font-size: 12.5px; font-weight: 800;
+    color: var(--gold-soft); background: rgba(255,255,255,0.04); border: 1px solid rgba(245,183,0,0.48); cursor: pointer;
+  }
+  .btn-danger {
+    height: 42px; padding: 0 14px; border-radius: 13px; font-family: inherit; font-size: 12px; font-weight: 800;
+    color: #ff8a8a; background: rgba(255,82,82,0.12); border: none; cursor: pointer;
+  }
+  .gauge-wrap { position: relative; width: 70px; height: 70px; flex-shrink: 0; }
+  .gauge-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .gauge-num { font-size: 20px; font-weight: 900; line-height: 21px; }
+  .gauge-lbl { font-size: 9px; font-weight: 700; color: var(--gold-soft); }
+  .serial-bar { display: inline-flex; padding: 4px 8px; border-radius: 8px; font-family: monospace; font-size: 10.5px; font-weight: 700; background: rgba(0,0,0,0.38); color: var(--gold-soft); margin: 5px 0; }
+  .mini-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 700; background: rgba(245,183,0,0.14); color: var(--gold-soft); }
+  .mini-tag.gray { background: rgba(255,255,255,0.06); color: #d6dbe6; }
+  .notice { font-size: 11px; color: #ff8a8a; font-weight: 600; }
+
+  /* مودال VIP */
+  .modal-bg { position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.80); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 18px; }
+  .modal-bg.open { display: flex; }
+  .modal { width: 100%; max-width: 390px; border-radius: 22px; padding: 18px; background: var(--surface); border: 1px solid rgba(245,183,0,0.58); display: flex; flex-direction: column; gap: 13px; }
+  .code-input { width: 100%; padding: 14px; border-radius: 13px; text-align: center; background: var(--bg); border: 1px solid rgba(245,183,0,0.55); color: var(--gold-soft); font-family: monospace; font-size: 16px; font-weight: 800; letter-spacing: 1.5px; outline: none; user-select: text; -webkit-user-select: text; }
+  .err-box { padding: 8px 10px; border-radius: 10px; font-size: 11.5px; font-weight: 600; background: rgba(255,82,82,0.14); color: #ff8a8a; }
+  .btn-activate { width: 100%; height: 45px; border-radius: 13px; border: none; font-family: inherit; font-size: 13px; font-weight: 900; color: #04150a; background: var(--green); cursor: pointer; }
+  .btn-activate:disabled { background: var(--surface-2); color: #676e80; }
+  .empty-state { text-align: center; padding: 32px 14px; color: var(--muted); font-size: 12.5px; }
 </style>
 </head>
 <body>
-<canvas id="bgCanvas" aria-hidden="true"></canvas>
 
-<!-- صفحه قفل امن -->
-<div class="auth-overlay" id="authOverlay">
-  <div class="auth-frame">
-    <div class="auth-card">
-      <div class="logo">
-        <div class="logo-inner">
-          <svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="bpGoldLock" x1="12" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFF5C0"/><stop offset="50%" stop-color="#F5B700"/><stop offset="100%" stop-color="#C97E00"/></linearGradient></defs><path d="M16 10H36.5C44.5 10 49.5 14.2 49.5 21C49.5 25.5 46.8 29 42.3 30.6C47.8 32 51.5 36.1 51.5 42C51.5 49.6 45.6 54 36.8 54H16V10ZM26 18.5V27.5H34.8C38.1 27.5 40 25.8 40 23C40 20.1 38.1 18.5 34.8 18.5H26ZM26 35.2V45.5H35.8C39.6 45.5 41.8 43.7 41.8 40.3C41.8 36.9 39.6 35.2 35.8 35.2H26Z" fill="url(#bpGoldLock)"/></svg>
-        </div>
-      </div>
-      <h2>ورود امن به مرکز مدیریت</h2>
-      <p>رمز مدیریت را وارد کنید (ورود با لینک غیرفعال است)</p>
-      <div class="pass-wrap">
-        <input id="loginPass" type="password" dir="ltr" placeholder="رمز مدیریت..." autocomplete="current-password">
-        <button type="button" class="eye-btn" id="toggleEyeBtn" aria-label="نمایش رمز">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-        </button>
-      </div>
-      <div class="auth-err" id="authErr"></div>
-      <button class="create-button" id="loginBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span>ورود به پنل</span>
-      </button>
-    </div>
-  </div>
-</div>
+<!-- ویجت تایم‌لاین سبک ویدیو -->
+<div id="elWidget" class="el-wrap"></div>
 
-<div class="app">
-<header class="header">
-  <div class="brand">
-    <div class="logo">
-      <div class="logo-inner">
-        <svg viewBox="0 0 64 64" fill="none">
-          <defs><linearGradient id="bpGold" x1="12" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFF5C0"/><stop offset="50%" stop-color="#F5B700"/><stop offset="100%" stop-color="#C97E00"/></linearGradient></defs>
-          <path d="M16 10H36.5C44.5 10 49.5 14.2 49.5 21C49.5 25.5 46.8 29 42.3 30.6C47.8 32 51.5 36.1 51.5 42C51.5 49.6 45.6 54 36.8 54H16V10ZM26 18.5V27.5H34.8C38.1 27.5 40 25.8 40 23C40 20.1 38.1 18.5 34.8 18.5H26ZM26 35.2V45.5H35.8C39.6 45.5 41.8 43.7 41.8 40.3C41.8 36.9 39.6 35.2 35.8 35.2H26Z" fill="url(#bpGold)"/>
-        </svg>
-      </div>
-    </div>
-    <div>
-      <h1>BALOCH PING</h1>
-      <p>VIP CONTROL CENTER</p>
-    </div>
-  </div>
-  <div class="header-actions">
-    <button class="btn" id="refreshBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-      <span>بروزرسانی</span>
-    </button>
-    <button class="btn btn-primary" id="exportBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span>CSV</span>
-    </button>
-    <button class="btn btn-danger" id="lockBtn" title="قفل کردن پنل">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-    </button>
-  </div>
-</header>
-
-<div class="hero-frame">
-  <section class="hero">
-    <div class="hero-radar-wrap" aria-hidden="true">
-      <svg class="hero-radar-spin" viewBox="0 0 220 220">
-        <defs><linearGradient id="sweepG" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="rgba(245,183,0,0)"/><stop offset="100%" stop-color="rgba(255,224,130,0.42)"/></linearGradient></defs>
-        <circle cx="110" cy="110" r="36" fill="none" stroke="rgba(245,183,0,0.22)" stroke-width="1.2"/>
-        <circle cx="110" cy="110" r="70" fill="none" stroke="rgba(245,183,0,0.18)" stroke-width="1.2" stroke-dasharray="6 7"/>
-        <circle cx="110" cy="110" r="102" fill="none" stroke="rgba(245,183,0,0.14)" stroke-width="1.2"/>
-        <path d="M110 110 L110 8 A102 102 0 0 1 196 55 Z" fill="url(#sweepG)"/>
-        <circle cx="110" cy="110" r="3.5" fill="#ffe48a"/>
+<!-- نوار تب‌های شیشه‌ای -->
+<div id="topNavWrap" class="top-nav">
+  <div class="seg-tabs">
+    <div id="tabBoost" class="seg-tab on" onclick="setTab('boost')">بازی‌ها</div>
+    <div id="tabFree" class="seg-tab" onclick="setTab('free')">رایگان (3)</div>
+    <div id="tabVip" class="seg-tab vip" onclick="setTab('vip')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/>
+        <rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/>
       </svg>
+      <span id="tabVipTxt">VIP</span>
     </div>
-    <div class="hero-inner">
-      <div class="hero-top-row">
-        <div class="hero-label"><span class="eq-bars"><i></i><i></i><i></i></span><span>ADMIN CONTROL SYSTEM</span></div>
-        <div class="live-pill"><i></i><span>پایش زنده امن</span></div>
-      </div>
-      <h2>مرکز مدیریت بلوچ پینگ</h2>
-      <p>اشتراک‌های VIP، ساخت سریع کد و کنترل زنده سرورها و آی‌پی‌های DNS</p>
-    </div>
-  </section>
+  </div>
+  <div id="navActionBtn" class="nav-ico-btn" onclick="toggleSearch()"></div>
 </div>
 
-<!-- تب‌های اصلی -->
-<nav class="nav-tabs" id="mainTabs">
-  <button type="button" class="nav-tab active" data-tab="subs">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    <span>اشتراک‌ها</span>
-    <span class="tab-badge" id="tabSubsCount">0</span>
-  </button>
-  <button type="button" class="nav-tab" data-tab="create">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-    <span>ساخت و ابزارها</span>
-  </button>
-  <button type="button" class="nav-tab" data-tab="dns">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-    <span>مدیریت DNS</span>
-    <span class="tab-badge" id="tabDnsCount">0</span>
-    <i class="dirty-dot" id="dnsDirtyDot"></i>
-  </button>
-</nav>
+<div id="appRoot"></div>
 
-<!-- ==================== تب ۱: اشتراک‌ها ==================== -->
-<section class="tab-pane active" id="tab-subs">
-  <div class="stats">
-    <div class="stat active-filter" data-filter="all">
-      <div class="stat-top"><span>کل اشتراک‌ها</span><div class="stat-icon ic-total"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div></div>
-      <div class="stat-number" id="totalCount">0</div>
-      <div class="stat-foot">کدهای فعال و آماده</div>
-    </div>
-    <div class="stat" data-filter="online">
-      <div class="stat-top"><span>آنلاین</span><div class="stat-icon ic-online"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1.5" fill="currentColor" stroke="none"/></svg></div></div>
-      <div class="stat-number green" id="onlineCount">0</div>
-      <div class="stat-foot">۳۰ دقیقه اخیر</div>
-    </div>
-    <div class="stat" data-filter="active">
-      <div class="stat-top"><span>فعال‌شده‌ها</span><div class="stat-icon ic-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div></div>
-      <div class="stat-number blue" id="activeCount">0</div>
-      <div class="stat-foot">دستگاه ثبت‌شده</div>
-    </div>
-    <div class="stat" data-filter="ready">
-      <div class="stat-top"><span>آماده</span><div class="stat-icon ic-ready"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></div></div>
-      <div class="stat-number yellow" id="readyCount">0</div>
-      <div class="stat-foot">استفاده‌نشده</div>
-    </div>
-    <div class="stat" data-filter="expiring">
-      <div class="stat-top"><span>رو به اتمام</span><div class="stat-icon ic-expiring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div></div>
-      <div class="stat-number orange" id="expiringCount">0</div>
-      <div class="stat-foot">کمتر از ۳ روز</div>
-    </div>
-    <div class="stat non-click">
-      <div class="stat-top"><span>منقضی کل</span><div class="stat-icon ic-expired"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></div></div>
-      <div class="stat-number red" id="expiredTotalCount">0</div>
-      <div class="stat-foot">آرشیو پاکسازی</div>
-    </div>
-  </div>
+<!-- پنجره کشویی انتخاب سرور -->
+<div id="serverSheetBackdrop" class="srv-sheet-backdrop" onclick="if(event.target===this) closeServerSheet()">
+  <div id="serverSheetBox" class="srv-sheet"></div>
+</div>
 
-  <div class="toolbar">
-    <div class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="search" placeholder="جستجوی کد، نام مشتری، قیمت یا دستگاه...">
-    </div>
-    <select id="sort">
-      <option value="newest">جدیدترین</option>
-      <option value="oldest">قدیمی‌ترین</option>
-      <option value="expiry">نزدیک‌ترین انقضا</option>
-      <option value="online">آخرین اتصال</option>
-    </select>
-  </div>
-
-  <div class="bulk" id="bulk">
-    <span id="selectedCount">۰ انتخاب شده</span>
-    <button class="btn btn-green" id="bulkExtend">تمدید انتخاب‌شده‌ها</button>
-    <button class="btn btn-danger" id="bulkDelete">حذف انتخاب‌شده‌ها</button>
-  </div>
-
-  <div class="list-header">
-    <h3>لیست اشتراک‌ها</h3>
-    <span id="listCount">در حال بارگذاری...</span>
-  </div>
-  <div id="list"><div class="empty">در حال دریافت اطلاعات...</div></div>
-</section>
-
-<!-- ==================== تب ۲: ساخت کد و ابزارها ==================== -->
-<section class="tab-pane" id="tab-create">
-  <div class="two-col">
-    <section class="panel">
-      <div class="panel-title">
-        <h3>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-          ساخت اشتراک VIP
-        </h3>
-        <span>QUICK CREATE</span>
-      </div>
-
-      <div class="presets" id="presets">
-        <button type="button" class="preset-chip" data-unit="minutes" data-val="15">تست ۱۵د</button>
-        <button type="button" class="preset-chip" data-unit="days" data-val="1">۱ روزه</button>
-        <button type="button" class="preset-chip" data-unit="days" data-val="7">۷ روزه</button>
-        <button type="button" class="preset-chip active" data-unit="days" data-val="30">۳۰ روزه</button>
-        <button type="button" class="preset-chip" data-unit="days" data-val="90">۹۰ روزه</button>
-      </div>
-
-      <div class="field-row">
-        <div class="field"><label>واحد اعتبار</label><select id="durationUnit"><option value="minutes">دقیقه</option><option value="hours">ساعت</option><option value="days" selected>روز</option></select></div>
-        <div class="field"><label>مدت</label><input id="durationValue" type="number" min="1" max="525600" value="30" inputmode="numeric"></div>
-      </div>
-
-      <div class="field-row">
-        <div class="field"><label>نام / آیدی مشتری (اختیاری)</label><input id="customerInput" type="text" maxlength="60" placeholder="مثلاً: رضا / @reza"></div>
-        <div class="field"><label>مبلغ / یادداشت (اختیاری)</label><input id="priceInput" type="text" maxlength="30" placeholder="مثلاً: ۱۵۰ ت"></div>
-      </div>
-
-      <div class="field"><label>تعداد ساخت همزمان (۱ تا ۲۰)</label><input id="batchCount" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
-
-      <div class="duration-box">
-        <div class="duration-box-left">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-          <span id="durationPreview">۳۰ روز</span>
+<!-- مودال فعال‌سازی VIP -->
+<div id="vipModal" class="modal-bg" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <div class="row-between">
+      <div class="row">
+        <div class="crown-box" style="width:38px;height:38px;border-radius:11px">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="#ffe082">
+            <path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/>
+            <rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/>
+          </svg>
         </div>
-        <span id="batchPreview" style="opacity:.85">۱ کد</span>
+        <div>
+          <div style="font-size:15px;font-weight:800">فعال‌سازی اشتراک VIP</div>
+          <div style="font-size:11px;color:#ffe082">تایید آنلاین و فوری</div>
+        </div>
       </div>
-
-      <button class="create-button" id="createBtn">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.44 1.92L4.8 13.2h6.72l-1.44 8.88L19.2 10.56h-6.72z"/></svg>
-        <span>ساخت کد و کپی خودکار</span>
-      </button>
-      <div class="message" id="message"></div>
-    </section>
-
-    <section class="panel">
-      <div class="panel-title">
-        <h3>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          ابزارهای مدیریت
-        </h3>
-        <span>TOOLS</span>
+      <div onclick="closeModal()" style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </div>
-      <button class="btn tool-btn" id="selectAllBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span>انتخاب همه اشتراک‌ها</span>
-      </button>
-      <button class="btn tool-btn" id="clearSelectionBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
-        <span>پاک کردن انتخاب‌ها</span>
-      </button>
-      <button class="btn tool-btn btn-gold-outline" id="exportBtn2">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
-        <span>دریافت بکاپ کامل (CSV)</span>
-      </button>
-      <button class="btn tool-btn btn-green" id="extendAllBtn" style="margin-bottom:0">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-        <span>تمدید همه اشتراک‌ها</span>
-      </button>
-    </section>
-  </div>
-</section>
-
-<!-- ==================== تب ۳: مدیریت زنده DNS ==================== -->
-<section class="tab-pane" id="tab-dns">
-  <section class="panel" id="dnsManagerPanel">
-    <div class="panel-title">
-      <h3>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        مدیریت زنده DNS و کشورها
-      </h3>
-      <span>LIVE DNS</span>
     </div>
-
-    <div class="unsaved-bar" id="dnsUnsavedBar">
-      <span>تغییراتی دارید که هنوز منتشر نشده</span>
-      <button type="button" class="btn btn-primary" style="padding:5px 11px;font-size:11px" onclick="saveDnsChanges()">ذخیره الان</button>
+    <div style="font-size:12px;color:#a5adbf;line-height:1.65">
+      کد اشتراک دریافت‌شده را وارد کنید تا تمام سرورهای اختصاصی VIP بلافاصله فعال شوند.
     </div>
-
-    <div class="field" style="margin-bottom:10px">
-      <label>آی‌پی‌های DNS اول (تست خودکار و ترکیب برای رایگان و VIP — جداشده با کاما)</label>
-      <input id="primaryPoolInput" type="text" dir="ltr" placeholder="1.1.1.1, 1.1.1.2">
-    </div>
-
-    <div class="presets" id="dnsTypeFilter" style="margin-bottom:10px">
-      <button type="button" class="preset-chip active" data-dnstype="all">همه سرورها</button>
-      <button type="button" class="preset-chip" data-dnstype="free">رایگان</button>
-      <button type="button" class="preset-chip" data-dnstype="vip">VIP</button>
-    </div>
-
-    <div class="dns-srv-list" id="dnsServersList"></div>
-
-    <div class="dns-btn-row" style="margin-bottom:9px">
-      <button type="button" class="btn btn-gold-outline" id="addCountryBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        <span>افزودن کشور جدید</span>
-      </button>
-      <button type="button" class="btn btn-primary" id="saveDnsBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        <span>ذخیره و انتشار آنی</span>
-      </button>
-    </div>
-    <button type="button" class="btn tool-btn btn-danger" id="resetDnsBtn" style="margin-bottom:0">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
-      <span>بازگشت DNS به تنظیمات پیش‌فرض</span>
-    </button>
-  </section>
-</section>
-
-<div class="footer">BALOCH PING • VIP MANAGEMENT SYSTEM</div>
-</div>
-
-<!-- مودال کشویی -->
-<div class="modal-bg" id="modalBg">
-  <div class="modal-sheet" id="modalSheet">
-    <div class="modal-head">
-      <h3 id="modalTitle">عنوان</h3>
-      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="بستن">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="modal-body" id="modalBody"></div>
-    <div class="modal-foot" id="modalFoot"></div>
+    <input id="codeInput" class="code-input" dir="ltr" placeholder="مثال: BP-8492-X7" maxlength="32"
+      oninput="this.value=this.value.toUpperCase().replace(/\s+/g,''); updateModalBtn()">
+    <div id="modalErr" class="err-box" style="display:none"></div>
+    <button id="activateBtn" class="btn-activate" onclick="submitVipCode()">فعال‌سازی اشتراک VIP</button>
+    <button class="btn-outline-gold" style="width:100%" onclick="openBuy()">هنوز اشتراک ندارید؟ خرید اشتراک</button>
   </div>
 </div>
-
-<div class="toast" id="toast"><span class="t-dot" id="toastDot"></span><span id="toastTxt"></span></div>
 
 <script>
-"use strict";
-const API_BASE="/v1/admin/api";
-const STORAGE_KEY="bp_vip_admin_key_v1";
-const MINUTE=60000,DAY=86400000;
-const IPV4_RE=/^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$/;
-const $=id=>document.getElementById(id);
-
-let adminKey="";
-let items=[],selected=new Set(),filter="all",serverNow=Date.now(),onlineWindow=1800000,expiredTotal=0;
-let dnsConfig={primaryPool:["1.1.1.1","1.1.1.2"],servers:[],updatedAt:0};
-let dnsTypeFilter="all",dnsDirty=false,activeTab="subs";
-let prevStats={totalCount:0,onlineCount:0,activeCount:0,readyCount:0,expiringCount:0,expiredTotalCount:0};
-let toastTimer=null,modalOpen=false,isAuthenticated=false;
-
-(function initParticles(){
-  const canvas=$("bgCanvas");
-  if(!canvas||!canvas.getContext)return;
-  const ctx=canvas.getContext("2d");
-  let w=0,h=0,particles=[];
-  function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight}
-  resize();window.addEventListener("resize",resize);
-  const count=Math.min(34,Math.max(18,Math.floor(window.innerWidth/24)));
-  for(let i=0;i<count;i++){
-    const isGold=i%3!==0;
-    particles.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+0.8,vy:-(Math.random()*0.45+0.18),vx:(Math.random()-0.5)*0.22,a:Math.random()*0.55+0.2,color:isGold?"245,183,0":"16,232,112"});
-  }
-  function tick(){
-    ctx.clearRect(0,0,w,h);
-    for(let i=0;i<particles.length;i++){
-      const p=particles[i];p.y+=p.vy;p.x+=p.vx;
-      if(p.y<-10){p.y=h+10;p.x=Math.random()*w}
-      if(p.x<-10)p.x=w+10;if(p.x>w+10)p.x=-10;
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(${p.color},${p.a})`;ctx.fill();
-    }
-    requestAnimationFrame(tick);
-  }
-  tick();
-})();
-
-function phoneSvg(st){
-  const activeScreen=st==="online"||st==="active";
-  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
-    +'<rect x="6" y="2.2" width="12" height="19.6" rx="2.8" fill="rgba(255,255,255,0.03)"/>'
-    +'<line x1="10.2" y1="5" x2="13.8" y2="5" stroke-width="1.5" opacity="0.8"/>'
-    +(activeScreen
-      ?'<rect class="screen-glow" x="8.3" y="7.2" width="7.4" height="10.2" rx="1.2" fill="currentColor" opacity="0.22" stroke="none"/><polyline points="10 12.4 11.5 13.9 14.3 10.9" stroke-width="1.9"/>'
-      :'<rect class="screen-glow" x="8.3" y="7.2" width="7.4" height="10.2" rx="1.2" fill="currentColor" opacity="0.10" stroke="none"/><circle cx="12" cy="12.2" r="1.4" fill="currentColor" stroke="none"/>')
-    +'<line x1="10.5" y1="19.2" x2="13.5" y2="19.2" stroke-width="1.8"/></svg>';
-}
-
-const ICONS={
-  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
-  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
-  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
-  tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
-  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
-  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
-  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
-  reset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>',
-  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
-  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
-  more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
+const ICONS = {
+  search: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  close: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+  chevDown: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+  chevLeft: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
+  lock: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>',
+  bolt: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13.44 1.92L4.8 13.2h6.72l-1.44 8.88L19.2 10.56h-6.72z"/></svg>',
+  speed: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.34 19a10 10 0 1 1 17.32 0"/><path d="M12 14l4.2-4.2"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/></svg>',
+  keyGold: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffe082" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.2" cy="12" r="4.4"/><line x1="11.6" y1="12" x2="21.2" y2="12"/><line x1="17.8" y1="12" x2="17.8" y2="16.2"/><line x1="20.6" y1="12" x2="20.6" y2="15.3"/></svg>',
+  crown: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#ffe082"><path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/><rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/></svg>',
+  refresh: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
+  route: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>',
+  globe: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
 };
 
-function setTab(name){
-  activeTab=name;
-  document.querySelectorAll(".nav-tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
-  document.querySelectorAll(".tab-pane").forEach(p=>p.classList.toggle("active",p.id==="tab-"+name));
-  window.scrollTo({top:0,behavior:"smooth"});
+const DEFAULT_FREE = [
+  { id: "free_tr", code: "TR", title: "TURKIYE", sub: "سرور رایگان ترکیه • اتصال پایدار", tag: "FREE", accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png" },
+  { id: "free_ae", code: "AE", title: "UAE",     sub: "سرور رایگان امارات • خاورمیانه",  tag: "FREE", accent: "#16db65", flag: "https://flagcdn.com/w160/ae.png" },
+  { id: "free_de", code: "DE", title: "GERMANY", sub: "سرور رایگان آلمان • سرور اروپا",   tag: "FREE", accent: "#f5b700", flag: "https://flagcdn.com/w160/de.png" }
+];
+
+const DEFAULT_VIP = [
+  { id: "vip_tr_1", code: "TR", title: "TURKIYE 1", sub: "PRIMARY GAMING ROUTE", tag: "VIP", accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png", minMs: 42, maxMs: 76 },
+  { id: "vip_tr_2", code: "TR", title: "TURKIYE 2", sub: "ALTERNATE ROUTE",      tag: "VIP", accent: "#e30a17", flag: "https://flagcdn.com/w160/tr.png", minMs: 48, maxMs: 84 },
+  { id: "vip_de_1", code: "DE", title: "GERMANY 1", sub: "EUROPE GATEWAY",       tag: "VIP", accent: "#f5b700", flag: "https://flagcdn.com/w160/de.png", minMs: 52, maxMs: 88 },
+  { id: "vip_ae_1", code: "AE", title: "UAE 1",     sub: "MIDDLE EAST CORE",     tag: "VIP", accent: "#16db65", flag: "https://flagcdn.com/w160/ae.png", minMs: 34, maxMs: 68 },
+  { id: "vip_ae_2", code: "AE", title: "UAE 2",     sub: "BACKUP GATEWAY",       tag: "VIP", accent: "#38bdf8", flag: "https://flagcdn.com/w160/ae.png", minMs: 38, maxMs: 74 },
+  { id: "vip_qa_1", code: "QA", title: "QATAR 1",   sub: "GULF CONNECT",         tag: "VIP", accent: "#8a1538", flag: "https://flagcdn.com/w160/qa.png", minMs: 36, maxMs: 72 },
+  { id: "vip_bh_1", code: "BH", title: "BAHRAIN 1", sub: "GULF EDGE",            tag: "VIP", accent: "#ef4444", flag: "https://flagcdn.com/w160/bh.png", minMs: 32, maxMs: 64 }
+];
+
+const POSTER_GAMES = [
+  { gameId: "pubg", title: "PUBG MOBILE", meta: "خاورمیانه و اروپا", img: "https://raw.githubusercontent.com/balochping/App-Assets/refs/heads/main/Pubg.jpg", pos: "center 22%" },
+  { gameId: "codm", title: "CALL OF DUTY: MOBILE", meta: "بتل رویال و مولتی‌پلیر", img: "https://raw.githubusercontent.com/balochping/App-Assets/refs/heads/main/Calloff.jpg", pos: "center 18%" },
+  { gameId: "cs2", title: "COUNTER-STRIKE 2", meta: "سرور مستقیم اروپا", img: "https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg", pos: "center 30%" }
+];
+
+const GAMES = [
+  { id: "pubg", appId: "1330123889", name: "PUBG Mobile", faName: "پابجی موبایل", genre: "Battle Royale • خاورمیانه / اروپا", fallbackImg: "https://raw.githubusercontent.com/balochping/App-Assets/refs/heads/main/Pubg.jpg" },
+  { id: "codm", appId: "1287282214", name: "Call of Duty®: Mobile", faName: "کالاف دیوتی موبایل", genre: "FPS • Battle Royale", fallbackImg: "https://raw.githubusercontent.com/balochping/App-Assets/refs/heads/main/Calloff.jpg" },
+  { id: "freefire", appId: "1300146617", name: "Free Fire", faName: "فری فایر", genre: "Battle Royale • MENA", fallbackImg: "" },
+  { id: "efootball", appId: "1117270703", name: "eFootball™", faName: "ای فوتبال", genre: "Football • اتصال مستقیم", fallbackImg: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1665460/library_600x900.jpg" },
+  { id: "brawl", appId: "1229016807", name: "Brawl Stars", faName: "براول استارز", genre: "MOBA • Supercell", fallbackImg: "" },
+  { id: "clash", appId: "1053012308", name: "Clash Royale", faName: "کلش رویال", genre: "Strategy • Supercell", fallbackImg: "" },
+  { id: "coc", appId: "529479190", name: "Clash of Clans", faName: "کلش آف کلنز", genre: "Strategy • Supercell", fallbackImg: "" },
+  { id: "mlbb", appId: "1160056295", name: "Mobile Legends: Bang Bang", faName: "موبایل لجندز", genre: "5v5 MOBA", fallbackImg: "" },
+  { id: "standoff2", appId: "1359706682", name: "Standoff 2", faName: "استندآف ۲", genre: "Tactical FPS", fallbackImg: "" },
+  { id: "fcmobile", appId: "1094930513", name: "EA SPORTS FC™ Mobile", faName: "فیفا موبایل", genre: "Football • اروپا", fallbackImg: "https://cdn.akamai.steamstatic.com/steam/apps/2195250/library_600x900.jpg" },
+  { id: "cs2", appId: "", name: "Counter-Strike 2", faName: "کانتر ۲", genre: "Tactical FPS • اروپا", fallbackImg: "https://cdn.akamai.steamstatic.com/steam/apps/730/library_600x900.jpg" }
+];
+
+const REGION_DEFS = [
+  { id: "mena",  title: "خاورمیانه",  codes: ["IR", "AE", "BH", "QA", "SA", "KW", "OM", "IQ", "JO", "EG", "LB"] },
+  { id: "eu",    title: "اروپا",      codes: ["TR", "DE", "UK", "GB", "NL", "FR", "FI", "SE", "PL", "IT", "ES", "CH", "AT", "CZ", "RU", "RO", "BG", "GR"] },
+  { id: "asia",  title: "آسیا",       codes: ["SG", "JP", "KR", "IN", "HK", "TW", "TH", "MY", "ID", "VN", "PH", "CN"] },
+  { id: "am",    title: "آمریکا",     codes: ["US", "CA", "BR", "MX", "AR", "CL"] },
+  { id: "other", title: "سایر مناطق", codes: [] }
+];
+
+const INJECTED = (window.__BP_SERVER_LISTS && typeof window.__BP_SERVER_LISTS === "object") ? window.__BP_SERVER_LISTS : {};
+
+const CONFIG = {
+  TELEGRAM_URL: "https://t.me/Balochping_ir",
+  FREE_SERVERS: (Array.isArray(INJECTED.free) && INJECTED.free.length) ? INJECTED.free : DEFAULT_FREE,
+  VIP_SERVERS: (Array.isArray(INJECTED.vip) && INJECTED.vip.length) ? INJECTED.vip : DEFAULT_VIP
+};
+
+let itunesIcons = {};
+let iconsFetchDone = false;
+try {
+  const saved = localStorage.getItem("bp_itunes_icons_v2");
+  if (saved) itunesIcons = JSON.parse(saved) || {};
+} catch (e) {}
+
+function getGameIcon(g) {
+  if (!g) return "";
+  if (g.appId && itunesIcons[g.appId]) return itunesIcons[g.appId];
+  return g.fallbackImg || "";
 }
 
-function setDnsDirty(val){
-  dnsDirty=Boolean(val);
-  $("dnsDirtyDot").classList.toggle("show",dnsDirty);
-  $("dnsUnsavedBar").classList.toggle("show",dnsDirty);
+window.bpOnItunesIcons = function(data) {
+  iconsFetchDone = true;
+  try {
+    if (data && Array.isArray(data.results)) {
+      for (let i = 0; i < data.results.length; i++) {
+        const r = data.results[i];
+        const tid = String(r.trackId || "");
+        const art = r.artworkUrl512 || (r.artworkUrl100 ? r.artworkUrl100.replace("100x100bb", "512x512bb") : "");
+        if (tid && art) itunesIcons[tid] = art;
+      }
+      try { localStorage.setItem("bp_itunes_icons_v2", JSON.stringify(itunesIcons)); } catch (e) {}
+    }
+  } catch (e) {}
+  render();
+};
+
+function fetchOfficialIcons() {
+  const ids = GAMES.filter(function(g) { return !!g.appId; }).map(function(g) { return g.appId; });
+  if (!ids.length) { iconsFetchDone = true; return; }
+  const s = document.createElement("script");
+  s.src = "https://itunes.apple.com/lookup?id=" + ids.join(",") + "&callback=bpOnItunesIcons";
+  s.onerror = function() { iconsFetchDone = true; render(); };
+  document.head.appendChild(s);
+  setTimeout(function() { if (!iconsFetchDone) { iconsFetchDone = true; render(); } }, 4000);
 }
 
-function parseIpInput(text){
-  const raw=String(text||"").split(/[\s,;،]+/),out=[],seen=new Set();
-  for(const item of raw){
-    const ip=item.trim();
-    if(IPV4_RE.test(ip)&&!seen.has(ip)){seen.add(ip);out.push(ip);}
-  }
-  return out;
+let activeTab = "boost";
+let searchOpen = false;
+let searchQuery = "";
+let modalOpen = false;
+
+// ===================== وضعیت ویجت تایم‌لاین (تعویض فقط دستی + مورف نرم) =====================
+let elExpanded = false;
+let elStep = 0; // 0: اسکن پینگ، 1: مسیریابی، 2: مسیر مستقیم
+let elDomReady = false;
+
+function ensureElWidgetDom() {
+  if (elDomReady) return;
+  const root = document.getElementById("elWidget");
+  if (!root) return;
+  elDomReady = true;
+
+  root.innerHTML =
+    '<div id="elClosedShell" class="el-closed-shell">' +
+      '<div class="el-closed">' +
+        '<div id="elCapGame" class="el-pill" onclick="openServerSheet(activeGameId || \'pubg\')">' +
+          '<span class="el-pill-lbl">بازی</span>' +
+          '<span id="elCapGameVal" class="el-pill-val" dir="ltr" style="text-align:right">PUBG Mobile</span>' +
+        '</div>' +
+        '<button id="elGoBtn" class="el-go" type="button" onclick="onElGoTap()"><span>Go!</span></button>' +
+        '<div id="elCapSrv" class="el-pill" onclick="openServerSheet(activeGameId || \'pubg\')">' +
+          '<span class="el-pill-lbl">به سرور</span>' +
+          '<span id="elCapSrvVal" class="el-pill-val" dir="ltr" style="text-align:right">خودکار</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div id="elOpenShell" class="el-open-shell">' +
+      '<div class="el-open">' +
+
+        /* آیتم ۲: مسیر مستقیم (بالاترین در پشته) */
+        '<div id="elNode2" class="el-item is-far" onclick="if(elStep!==2) setElStep(2)">' +
+          '<div class="el-mini-view">' +
+            '<span class="el-mini-r">' + ICONS.globe + '<span>مسیر مستقیم</span></span>' +
+            '<span id="elMini2Val" class="el-mini-l" dir="ltr">خودکار</span>' +
+          '</div>' +
+          '<div class="el-card-view">' +
+            '<div class="el-head">' +
+              '<span class="el-stage">' + ICONS.globe + '<span>مسیر مستقیم</span></span>' +
+              '<div id="elPct2" class="el-pct">92%</div>' +
+              '<div class="el-next-wrap"><button class="el-next-btn" type="button" onclick="event.stopPropagation();closeElWidget()">بستن</button></div>' +
+            '</div>' +
+            '<div class="el-stats">' +
+              '<div><div class="el-stat-lbl">پینگ زنده</div><div id="elArcMs" class="el-stat-val" dir="ltr">آماده</div></div>' +
+              '<div style="text-align:left"><div class="el-stat-lbl">سرور فعال</div><div id="elArcSrv" class="el-stat-val" style="font-size:17px" dir="ltr">خودکار</div></div>' +
+            '</div>' +
+            '<svg class="el-arc-svg" viewBox="0 0 280 62">' +
+              '<path d="M 16 52 Q 140 -6 264 52" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.8" stroke-dasharray="3 5"/>' +
+              '<path id="elArcProgress" d="M 16 52 Q 100 10 176 26" fill="none" stroke="#f5b700" stroke-width="2.4" stroke-linecap="round"/>' +
+              '<circle id="elArcDot1" cx="16" cy="52" r="3.5" fill="#f5b700"/>' +
+              '<circle cx="264" cy="52" r="3.5" fill="rgba(255,255,255,0.45)"/>' +
+              '<circle id="elArcGlow" cx="176" cy="26" r="9" fill="#f5b700" opacity="0.22"/>' +
+              '<circle cx="176" cy="26" r="4" fill="#fff"/>' +
+            '</svg>' +
+            '<div class="el-bottom-row">' +
+              '<span>اینترنت شما</span>' +
+              '<span id="elArcMidSlot"></span>' +
+              '<span dir="ltr"><strong id="elArcDest">خودکار</strong></span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        /* آیتم ۱: مسیریابی (میانی در پشته) */
+        '<div id="elNode1" class="el-item is-near" onclick="if(elStep!==1) setElStep(1)">' +
+          '<div class="el-mini-view">' +
+            '<span class="el-mini-r">' + ICONS.route + '<span>مسیریابی</span></span>' +
+            '<span class="el-mini-l">بهینه‌سازی IP</span>' +
+          '</div>' +
+          '<div class="el-card-view">' +
+            '<div class="el-head">' +
+              '<span class="el-stage">' + ICONS.route + '<span>مسیریابی</span></span>' +
+              '<div id="elPct1" class="el-pct">50%</div>' +
+              '<div class="el-next-wrap"><button class="el-next-btn" type="button" onclick="event.stopPropagation();setElStep(2)">مرحله بعد</button></div>' +
+            '</div>' +
+            '<div class="el-stats">' +
+              '<div><div class="el-stat-lbl">آی‌پی بهینه</div><div id="elRoadSrv" class="el-stat-val" style="font-size:18px" dir="ltr">خودکار</div></div>' +
+              '<div style="text-align:left"><div class="el-stat-lbl">پایداری مسیر</div><div id="elRoadStab" class="el-stat-val" dir="ltr">~96%</div></div>' +
+            '</div>' +
+            '<div class="el-road-box">' +
+              '<div class="el-road-meta">' +
+                '<div>مبدا: <strong>اینترنت شما</strong></div>' +
+                '<div>مقصد: <strong id="elRoadDest" dir="ltr">خودکار</strong></div>' +
+                '<div>پینگ: <strong id="elRoadMs" dir="ltr" style="color:#f5b700">آماده</strong></div>' +
+              '</div>' +
+              '<svg class="el-road-svg" viewBox="0 0 110 64">' +
+                '<defs><linearGradient id="roadG" x1="0" y1="0" x2="0" y2="1">' +
+                  '<stop id="roadStop1" offset="0%" stop-color="#f5b700" stop-opacity="0.06"/>' +
+                  '<stop id="roadStop2" offset="100%" stop-color="#f5b700" stop-opacity="0.28"/>' +
+                '</linearGradient></defs>' +
+                '<polygon points="38,4 72,4 102,60 8,60" fill="url(#roadG)"/>' +
+                '<line x1="38" y1="4" x2="8" y2="60" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-linecap="round"/>' +
+                '<line x1="72" y1="4" x2="102" y2="60" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-linecap="round"/>' +
+                '<path id="elRoadArrow" d="M55 24 L67 48 L55 42 L43 48 Z" fill="#f5b700"/>' +
+              '</svg>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        /* آیتم ۰: اسکن پینگ (پایین‌ترین در پشته) */
+        '<div id="elNode0" class="el-item is-active" onclick="if(elStep!==0) setElStep(0)">' +
+          '<div class="el-mini-view">' +
+            '<span class="el-mini-r">' + ICONS.bolt + '<span>اسکن پینگ</span></span>' +
+            '<span id="elMini0Val" class="el-mini-l" dir="ltr">مرحله ۱</span>' +
+          '</div>' +
+          '<div class="el-card-view">' +
+            '<div class="el-head">' +
+              '<span class="el-stage">' + ICONS.bolt + '<span>اسکن پینگ</span></span>' +
+              '<div id="elPct0" class="el-pct">12%</div>' +
+              '<div class="el-next-wrap"><button class="el-next-btn" type="button" onclick="event.stopPropagation();setElStep(1)">مرحله بعد</button></div>' +
+            '</div>' +
+            '<div class="el-stats">' +
+              '<div><div class="el-stat-lbl">تاخیر فعلی</div><div id="elScanMs" class="el-stat-val" dir="ltr">آماده</div></div>' +
+              '<div style="text-align:left"><div class="el-stat-lbl">وضعیت شبکه</div><div id="elScanStatus" class="el-stat-val" style="font-size:17px">در حال تست</div></div>' +
+            '</div>' +
+            '<div class="el-bar-track"><div id="elBarFill" class="el-bar-fill" style="width:24%"><div class="el-bar-orb"></div></div></div>' +
+            '<div class="el-bottom-row">' +
+              '<span>بازی: <strong id="elScanGame" dir="ltr">PUBG Mobile</strong></span>' +
+              '<span>سرور: <strong id="elScanSrv" dir="ltr">خودکار</strong></span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+      '</div>' +
+    '</div>';
 }
 
-function online(item){return Boolean(item.deviceId&&item.lastSeenAt&&serverNow-item.lastSeenAt<=onlineWindow)}
-function remaining(item){return item.expiresAtMs?Math.max(0,item.expiresAtMs-serverNow):0}
-function isExpired(item){return Boolean(item.expiresAtMs&&item.expiresAtMs<=serverNow)}
-function isExpiringSoon(item){return Boolean(item.expiresAtMs&&!isExpired(item)&&remaining(item)<=3*DAY)}
-function getTotalDurationMs(item){
-  const baseMs=Number(item.durationMinutes)>0?Number(item.durationMinutes)*MINUTE:(Number(item.days)||30)*DAY;
-  if(item.activatedAt&&item.expiresAtMs){const span=item.expiresAtMs-item.activatedAt;if(span>baseMs)return span}
-  if(item.expiresAtMs){const rem=remaining(item);if(rem>baseMs)return rem}
-  return baseMs;
-}
-function fmtDuration(ms,showSecs=false){
-  if(ms<=0)return "منقضی شده";
-  const total=Math.ceil(ms/1000),days=Math.floor(total/86400),hours=Math.floor((total%86400)/3600),mins=Math.floor((total%3600)/60),secs=total%60;
-  if(days>0)return hours>0?`${days} روز و ${hours} ساعت`:`${days} روز`;
-  if(hours>0)return showSecs?`${hours} ساعت ${mins} دقیقه ${secs} ثانیه`:(mins>0?`${hours} ساعت ${mins} دقیقه`:`${hours} ساعت`);
-  if(mins>0)return secs>0?`${mins} دقیقه ${secs} ثانیه`:`${mins} دقیقه`;
-  return `${secs} ثانیه`;
-}
-function status(item){
-  if(isExpired(item))return "expired";
-  if(!item.deviceId)return "ready";
-  if(online(item))return "online";
-  return "active";
-}
-function statusLabel(item){
-  const s=status(item);
-  return s==="online"?"آنلاین":s==="active"?"فعال":s==="expired"?"منقضی":"آماده";
-}
-function showToast(text,color="#10e870"){
-  const t=$("toast"),dot=$("toastDot");
-  $("toastTxt").textContent=text;
-  dot.style.background=color;dot.style.boxShadow="0 0 10px "+color;
-  t.classList.add("show");clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>t.classList.remove("show"),2800);
-}
-function notify(text,color="#10e870"){$("message").textContent=text;$("message").style.color=color;showToast(text,color)}
-function animateCounter(id,target){
-  const el=$(id),start=prevStats[id]||0;
-  if(start===target){el.textContent=target;return}
-  prevStats[id]=target;
-  const dur=420,t0=performance.now();
-  function step(now){
-    const p=Math.min(1,(now-t0)/dur),eased=1-Math.pow(1-p,3);
-    el.textContent=Math.round(start+(target-start)*eased);
-    if(p<1)requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
-function create(tag,className,text){
-  const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;
+function setElStep(idx) {
+  elStep = ((idx % 3) + 3) % 3;
+  renderElWidget();
 }
 
-function closeModal(){modalOpen=false;$("modalBg").classList.remove("open")}
-function openModal({title,bodyNode,buttons=[]}){
-  modalOpen=true;
-  $("modalTitle").textContent=title;
-  const b=$("modalBody");b.replaceChildren();
-  if(typeof bodyNode==="string")b.append(create("div","",bodyNode));else if(bodyNode)b.append(bodyNode);
-  const f=$("modalFoot");f.replaceChildren();
-  buttons.forEach(cfg=>{
-    const btn=create("button","btn "+(cfg.cls||""),cfg.label);
-    btn.onclick=async()=>{
-      if(cfg.onClick){
-        btn.disabled=true;
-        try{const keepOpen=await cfg.onClick();if(!keepOpen)closeModal()}
-        finally{btn.disabled=false}
-      }else closeModal();
-    };
-    f.append(btn);
-  });
-  $("modalBg").classList.add("open");
-}
-$("modalCloseBtn").addEventListener("click",closeModal);
-$("modalBg").addEventListener("click",e=>{if(e.target===$("modalBg"))closeModal()});
-
-function showLockScreen(errMsg=""){
-  isAuthenticated=false;
-  $("authOverlay").classList.add("show");
-  const err=$("authErr");
-  if(errMsg){err.textContent=errMsg;err.style.display="block"}else{err.style.display="none"}
-  setTimeout(()=>$("loginPass").focus(),120);
-}
-function hideLockScreen(){
-  isAuthenticated=true;
-  $("authOverlay").classList.remove("show");
-  $("authErr").style.display="none";
+function closeElWidget() {
+  elExpanded = false;
+  renderElWidget();
 }
 
-async function api(action,data={}){
-  const headers={"X-Admin-Key":adminKey};
-  if(action)headers["Content-Type"]="application/json";
-  const response=await fetch(API_BASE,{method:action?"POST":"GET",cache:"no-store",headers,body:action?JSON.stringify({action,...data}):undefined});
-  let result={};
-  try{result=await response.json()}catch{}
-  if(response.status===401||response.status===429){
-    if(response.status===401)localStorage.removeItem(STORAGE_KEY);
-    showLockScreen(result.error||"دسترسی مجاز نیست");
-    throw new Error("UNAUTHORIZED");
-  }
-  if(!response.ok||!result.ok)throw new Error(result.error||"خطای سرور");
-  return result;
-}
-
-/* === مدیریت زنده DNS و کشورها === */
-function getVisibleDnsList(){
-  return (dnsConfig.servers||[]).map((s,idx)=>({s,idx})).filter(({s})=>{
-    if(dnsTypeFilter==="free")return !s.isVip;
-    if(dnsTypeFilter==="vip")return Boolean(s.isVip);
-    return true;
-  });
-}
-
-function moveDnsServer(vIdx,dir){
-  const list=getVisibleDnsList();
-  const targetV=vIdx+dir;
-  if(targetV<0||targetV>=list.length)return;
-  const a=list[vIdx].idx,b=list[targetV].idx;
-  const arr=dnsConfig.servers;
-  [arr[a],arr[b]]=[arr[b],arr[a]];
-  setDnsDirty(true);
-  renderDnsPanel();
-}
-
-function renderDnsPanel(){
-  if(document.activeElement!==$("primaryPoolInput")){
-    $("primaryPoolInput").value=(dnsConfig.primaryPool||[]).join(", ");
-  }
-  const activeCnt=(dnsConfig.servers||[]).filter(s=>s.enabled!==false).length;
-  $("tabDnsCount").textContent=activeCnt;
-
-  const box=$("dnsServersList");
-  box.replaceChildren();
-  const list=getVisibleDnsList();
-  if(!list.length){
-    box.append(create("div","empty","سروری در این دسته وجود ندارد."));
+function onElGoTap() {
+  const activeSrv = findServer(appState.activeId);
+  if (activeSrv) {
+    elExpanded = true;
+    elStep = 2;
+    renderElWidget();
     return;
   }
-  list.forEach(({s,idx},vIdx)=>{
-    const isOn=s.enabled!==false;
-    const row=create("div","dns-srv-row"+(s.isVip?" is-vip":"")+(isOn?"":" is-off"));
-    const meta=create("div","dns-srv-meta");
-    const flag=create("div","dns-flag");
-    const cc=(s.code||"TR").toUpperCase();
-    flag.textContent=cc;
-    const img=document.createElement("img");
-    img.src=s.flag||`https://flagcdn.com/w160/${cc.toLowerCase()}.png`;
-    img.alt=cc;
-    img.onload=()=>{flag.textContent="";flag.append(img)};
-    img.onerror=()=>img.remove();
+  elExpanded = true;
+  elStep = 0;
+  renderElWidget();
 
-    const txt=create("div","dns-srv-txt");
-    const titleRow=create("div","dns-srv-title");
-    titleRow.append(
-      create("span","",s.title),
-      create("span","mini-pill"+(s.isVip?" vip":""),s.isVip?"VIP":"رایگان")
-    );
-    if(!isOn)titleRow.append(create("span","mini-pill off","خاموش"));
-    txt.append(
-      titleRow,
-      create("div","dns-srv-sub",`${cc} • ${(s.pool||[]).length} آی‌پی • اولی: ${(s.pool||[])[0]||"-"}`)
-    );
-    meta.append(flag,txt);
+  const vipOn = !!(appState.vip && appState.vip.active);
+  pendingConnectUntil = Date.now() + 7000;
+  if (!activeGameId) setActiveGame("pubg");
 
-    const acts=create("div","dns-srv-acts");
-    const upBtn=create("button","btn order-btn","▲");
-    upBtn.title="انتقال به بالا";upBtn.disabled=vIdx===0;
-    upBtn.onclick=()=>moveDnsServer(vIdx,-1);
-
-    const dnBtn=create("button","btn order-btn","▼");
-    dnBtn.title="انتقال به پایین";dnBtn.disabled=vIdx===list.length-1;
-    dnBtn.onclick=()=>moveDnsServer(vIdx,1);
-
-    const tog=create("button","dns-toggle"+(isOn?" on":""));
-    tog.title=isOn?"خاموش کردن موقت":"روشن کردن سرور";
-    tog.onclick=()=>{
-      s.enabled=!isOn;
-      setDnsDirty(true);
-      renderDnsPanel();
-      showToast(s.enabled?`${s.title} روشن شد (ذخیره را بزنید)`:`${s.title} موقت خاموش شد (ذخیره را بزنید)`,"#ffe082");
-    };
-
-    const editBtn=create("button","btn btn-blue","ویرایش");
-    editBtn.onclick=()=>openServerEditorModal(idx);
-
-    const delBtn=create("button","btn btn-danger","حذف");
-    delBtn.onclick=()=>{
-      dnsConfig.servers.splice(idx,1);
-      setDnsDirty(true);
-      renderDnsPanel();
-      showToast("برای اعمال نهایی، «ذخیره و انتشار آنی» را بزنید.","#ffe082");
-    };
-
-    acts.append(upBtn,dnBtn,tog,editBtn,delBtn);
-    row.append(meta,acts);
-    box.append(row);
-  });
-}
-
-function openServerEditorModal(editIdx=null){
-  const isNew=editIdx===null;
-  const cur=isNew
-    ?{isVip:true,enabled:true,code:"OM",title:"OMAN 1",sub:"GULF DIRECT ROUTE",tag:"VIP FAST",accent:"#10e870",pool:[]}
-    :dnsConfig.servers[editIdx];
-
-  const wrap=create("div","");
-  const r1=create("div","field-row");
-  const fType=create("div","field");fType.append(create("label","","نوع سرور"));
-  const sType=create("select","");
-  sType.innerHTML='<option value="free">سرور رایگان (FREE)</option><option value="vip">سرور اختصاصی (VIP)</option>';
-  sType.value=cur.isVip?"vip":"free";
-  fType.append(sType);
-
-  const fCode=create("div","field");fCode.append(create("label","","کد ۲ حرفی کشور (مثل OM, SA, NL)"));
-  const iCode=create("input","");iCode.type="text";iCode.maxLength=2;iCode.dir="ltr";iCode.value=cur.code||"";iCode.placeholder="OM";
-  iCode.oninput=()=>{iCode.value=iCode.value.toUpperCase().replace(/[^A-Z]/g,"")};
-  fCode.append(iCode);
-  r1.append(fType,fCode);
-
-  const r2=create("div","field-row");
-  const fTitle=create("div","field");fTitle.append(create("label","","نام نمایشی سرور"));
-  const iTitle=create("input","");iTitle.type="text";iTitle.maxLength=32;iTitle.dir="ltr";iTitle.value=cur.title||"";iTitle.placeholder="OMAN 1";
-  fTitle.append(iTitle);
-
-  const fTag=create("div","field");fTag.append(create("label","","برچسب کارت"));
-  const iTag=create("input","");iTag.type="text";iTag.maxLength=24;iTag.dir="ltr";iTag.value=cur.tag||"";iTag.placeholder="LOW PING";
-  fTag.append(iTag);
-  r2.append(fTitle,fTag);
-
-  const fSub=create("div","field");fSub.append(create("label","","توضیح زیر عنوان"));
-  const iSub=create("input","");iSub.type="text";iSub.maxLength=60;iSub.value=cur.sub||"";iSub.placeholder="مسیر مستقیم خلیج فارس";
-  fSub.append(iSub);
-
-  const fPool=create("div","field");fPool.append(create("label","","لیست آی‌پی‌های IPv4 این کشور (خط جدید یا کاما)"));
-  const tPool=create("textarea","");tPool.dir="ltr";tPool.rows=5;tPool.value=(cur.pool||[]).join("\n");tPool.placeholder="185.65.175.161\n89.148.55.251";
-  fPool.append(tPool);
-
-  wrap.append(r1,r2,fSub,fPool);
-
-  openModal({
-    title:isNew?"افزودن کشور جدید":"ویرایش "+cur.title,
-    bodyNode:wrap,
-    buttons:[
-      {label:isNew?"افزودن به لیست":"اعمال تغییرات",cls:"btn-primary",onClick:()=>{
-        const code=iCode.value.trim().toUpperCase();
-        if(code.length!==2){showToast("کد کشور باید دقیقاً ۲ حرف انگلیسی باشد.","#ff5a6e");return true}
-        const pool=parseIpInput(tPool.value);
-        if(!pool.length){showToast("حداقل یک آی‌پی معتبر IPv4 وارد کنید.","#ff5a6e");return true}
-        const isVip=sType.value==="vip";
-        const title=iTitle.value.trim()||code;
-        const tag=iTag.value.trim()||(isVip?"VIP ROUTE":"FREE ROUTE");
-        const sub=iSub.value.trim()||(isVip?"GAMING ROUTE":"سرور رایگان");
-        const prefix=isVip?"vip_":"free_";
-        const id=(!isNew&&cur.id&&cur.id.startsWith(prefix))?cur.id:`${prefix}${code.toLowerCase()}_${Date.now().toString(36).slice(-4)}`;
-        const entry={
-          id,isVip,enabled:isNew?true:(cur.enabled!==false),code,title,sub,tag,
-          accent:cur.accent||(isVip?"#f5b700":"#10e870"),
-          flag:`https://flagcdn.com/w160/${code.toLowerCase()}.png`,
-          minMs:cur.minMs||36,maxMs:cur.maxMs||76,pool
-        };
-        if(isNew)dnsConfig.servers.push(entry);else dnsConfig.servers[editIdx]=entry;
-        setDnsDirty(true);
-        renderDnsPanel();
-        showToast("ثبت شد؛ دکمه «ذخیره و انتشار آنی» را بزنید.","#ffe082");
-      }},
-      {label:"انصراف"}
-    ]
-  });
-}
-
-async function saveDnsChanges(){
-  const primaryPool=parseIpInput($("primaryPoolInput").value);
-  if(!primaryPool.length){showToast("حداقل یک آی‌پی معتبر برای DNS اول وارد کنید.","#ff5a6e");return}
-  $("saveDnsBtn").disabled=true;
-  try{
-    const res=await api("save_dns_config",{primaryPool,servers:dnsConfig.servers});
-    dnsConfig=res.dnsConfig;
-    setDnsDirty(false);
-    renderDnsPanel();
-    showToast("تغییرات DNS ذخیره و در اپ منتشر شد.");
-  }catch(e){
-    if(e.message!=="UNAUTHORIZED")showToast(e.message,"#ff5a6e");
-  }finally{
-    $("saveDnsBtn").disabled=false;
+  if (native() && typeof native().smartTest === "function") {
+    native().smartTest(vipOn);
+  } else {
+    const best = getBestAvailableServer();
+    if (best && native()) native().connect(best.srv.id, best.srv.title, best.isVip);
   }
 }
 
-function openResetDnsModal(){
-  openModal({
-    title:"بازگشت DNS به پیش‌فرض",
-    bodyNode:"همه کشورها، ترتیب و آی‌پی‌های DNS به لیست پیش‌فرض اولیه برگردند؟",
-    buttons:[
-      {label:"بله، بازگشت به پیش‌فرض",cls:"btn-danger",onClick:async()=>{
-        try{
-          const res=await api("reset_dns_config");
-          dnsConfig=res.dnsConfig;
-          setDnsDirty(false);
-          renderDnsPanel();
-          showToast("تنظیمات DNS به حالت پیش‌فرض برگشت.","#ffe082");
-        }catch(e){if(e.message!=="UNAUTHORIZED")showToast(e.message,"#ff5a6e")}
-      }},
-      {label:"انصراف"}
-    ]
-  });
+function setTxt(id, val) {
+  const el = document.getElementById(id);
+  if (el && el.textContent !== val) el.textContent = val;
 }
 
-async function copyText(text,msg){
-  try{await navigator.clipboard.writeText(text);showToast(msg||("کپی شد: "+text))}
-  catch{
-    const ta=document.createElement("textarea");ta.value=text;document.body.append(ta);ta.select();
-    try{document.execCommand("copy");showToast(msg||("کپی شد: "+text))}catch{showToast("کد: "+text,"#ffe082")}
-    ta.remove();
+function renderElWidget() {
+  ensureElWidgetDom();
+
+  const isScanning = !!(appState.isTestingPing || appState.testingServerId);
+  const activeSrv = findServer(appState.activeId);
+  const isConnected = !!activeSrv;
+  const g = findGame(activeGameId || "pubg");
+  const srvTitle = isConnected ? activeSrv.srv.title : "خودکار";
+  const rawMs = isConnected ? getEffectivePing(activeSrv.srv, activeSrv.isVip) : null;
+  const msStr = rawMs ? (rawMs + " ms") : (isConnected ? "آنلاین" : "آماده");
+  const liveCls = isConnected ? " live" : "";
+  const accent = isConnected ? "#16db65" : "#f5b700";
+
+  // حالت باز/بسته بدون حذف DOM (تا انیمیشن کاملاً نرم اجرا شود)
+  const closedShell = document.getElementById("elClosedShell");
+  const openShell = document.getElementById("elOpenShell");
+  if (closedShell) closedShell.className = "el-closed-shell" + (elExpanded ? " hidden" : "");
+  if (openShell) openShell.className = "el-open-shell" + (elExpanded ? " open" : "");
+
+  // آپدیت نوار بسته
+  const capGame = document.getElementById("elCapGame");
+  const capSrv = document.getElementById("elCapSrv");
+  const goBtn = document.getElementById("elGoBtn");
+  if (capGame) capGame.className = "el-pill" + liveCls;
+  if (capSrv) capSrv.className = "el-pill" + liveCls;
+  setTxt("elCapGameVal", g.name);
+  setTxt("elCapSrvVal", srvTitle);
+  if (goBtn) {
+    goBtn.className = "el-go" + liveCls;
+    const goHtml = isScanning
+      ? '<span class="spin-ring" style="border-top-color:#090a0d"></span>'
+      : (isConnected ? ('<span dir="ltr">' + escHtml(msStr) + '</span>') : '<span>Go!</span>');
+    if (goBtn.innerHTML !== goHtml) goBtn.innerHTML = goHtml;
+  }
+
+  // کلاس‌های وضعیت ۳ آیتم پشته (مورف نرم و آهسته بین is-active / is-near / is-far)
+  const n0 = document.getElementById("elNode0");
+  const n1 = document.getElementById("elNode1");
+  const n2 = document.getElementById("elNode2");
+  if (n0) n0.className = "el-item" + (elStep === 0 ? " is-active" : (elStep === 1 ? " is-near" : " is-far")) + liveCls;
+  if (n1) n1.className = "el-item" + (elStep === 1 ? " is-active" : " is-near") + liveCls;
+  if (n2) n2.className = "el-item" + (elStep === 2 ? " is-active" : (elStep === 1 ? " is-near" : " is-far")) + liveCls;
+
+  // آپدیت مقادیر کارت ۰ (اسکن پینگ)
+  setTxt("elMini0Val", isConnected ? msStr : "مرحله ۱");
+  setTxt("elPct0", isConnected ? "100%" : (isScanning ? "36%" : "12%"));
+  setTxt("elScanMs", msStr);
+  setTxt("elScanStatus", isConnected ? "بهینه شد" : (isScanning ? "در حال تست" : "آماده"));
+  setTxt("elScanGame", g.name);
+  setTxt("elScanSrv", srvTitle);
+  const barFill = document.getElementById("elBarFill");
+  if (barFill) barFill.style.width = isConnected ? "92%" : (isScanning ? "52%" : "24%");
+
+  // آپدیت مقادیر کارت ۱ (مسیریابی)
+  setTxt("elPct1", isConnected ? "100%" : (isScanning ? "68%" : "50%"));
+  setTxt("elRoadSrv", srvTitle);
+  setTxt("elRoadStab", isConnected ? "99%" : "~96%");
+  setTxt("elRoadDest", srvTitle);
+  const roadMs = document.getElementById("elRoadMs");
+  if (roadMs) {
+    roadMs.textContent = msStr;
+    roadMs.style.color = accent;
+  }
+  const rStop1 = document.getElementById("roadStop1");
+  const rStop2 = document.getElementById("roadStop2");
+  const rArrow = document.getElementById("elRoadArrow");
+  if (rStop1) rStop1.setAttribute("stop-color", accent);
+  if (rStop2) rStop2.setAttribute("stop-color", accent);
+  if (rArrow) rArrow.setAttribute("fill", accent);
+
+  // آپدیت مقادیر کارت ۲ (مسیر مستقیم)
+  setTxt("elMini2Val", srvTitle);
+  setTxt("elPct2", isConnected ? "100%" : "92%");
+  const arcMs = document.getElementById("elArcMs");
+  if (arcMs) {
+    arcMs.textContent = msStr;
+    arcMs.style.color = accent;
+  }
+  setTxt("elArcSrv", srvTitle);
+  setTxt("elArcDest", srvTitle);
+  const arcProg = document.getElementById("elArcProgress");
+  const arcDot1 = document.getElementById("elArcDot1");
+  const arcGlow = document.getElementById("elArcGlow");
+  if (arcProg) arcProg.setAttribute("stroke", accent);
+  if (arcDot1) arcDot1.setAttribute("fill", accent);
+  if (arcGlow) arcGlow.setAttribute("fill", accent);
+
+  const arcMid = document.getElementById("elArcMidSlot");
+  if (arcMid) {
+    const midHtml = isConnected
+      ? '<button class="el-action-link" type="button" onclick="event.stopPropagation();disconnectNow()">قطع اتصال</button>'
+      : ('<span dir="ltr">' + escHtml(g.name) + '</span>');
+    if (arcMid.innerHTML !== midHtml) arcMid.innerHTML = midHtml;
   }
 }
 
-function copyCustomerReceipt(item){
-  const dur=fmtDuration(getTotalDurationMs(item));
-  const customerLine=item.customer?`مشتری گرامی: ${item.customer}\n`:"";
-  const msg=
-`اشتراک VIP بلوچ پینگ شما آماده است
+// وضعیت اسلایدر خودکار پوسترها
+let posterIndex = 0;
+let posterTimer = null;
+let posterDragging = false;
+let posterSuppressClickUntil = 0;
 
-${customerLine}کد فعال‌سازی اختصاصی:
-${item.code}
-
-مدت اعتبار: ${dur}
-ظرفیت: تک‌کاربره • حجم نامحدود
-
-راهنمای فعال‌سازی:
-۱. وارد برنامه بلوچ پینگ و بخش DNS شوید
-۲. وارد تب «سرورهای VIP» شده و روی «ورود به حساب» بزنید
-۳. کد بالا را وارد و فعال‌سازی کنید
-
-پشتیبانی: @Balochping_ir`;
-  copyText(msg,"رسید تحویل مشتری کپی شد");
+function stopPosterAuto() {
+  if (posterTimer) { clearInterval(posterTimer); posterTimer = null; }
 }
 
-function updateStats(){
-  $("tabSubsCount").textContent=items.length;
-  animateCounter("totalCount",items.length);
-  animateCounter("onlineCount",items.filter(i=>!isExpired(i)&&online(i)).length);
-  animateCounter("activeCount",items.filter(i=>i.deviceId&&!isExpired(i)).length);
-  animateCounter("readyCount",items.filter(i=>!i.deviceId&&!isExpired(i)).length);
-  animateCounter("expiringCount",items.filter(i=>isExpiringSoon(i)).length);
-  animateCounter("expiredTotalCount",expiredTotal);
+function startPosterAuto() {
+  stopPosterAuto();
+  if (POSTER_GAMES.length <= 1) return;
+  posterTimer = setInterval(function() {
+    if (activeTab !== "boost" || searchQuery.trim() || sheetOpen || modalOpen || posterDragging) return;
+    goPoster(posterIndex + 1, false);
+  }, 3800);
 }
 
-function getFiltered(){
-  const query=$("search").value.trim().toLowerCase();
-  let result=items.filter(item=>{
-    if(filter==="online"&&(!online(item)||isExpired(item)))return false;
-    if(filter==="active"&&(!item.deviceId||isExpired(item)))return false;
-    if(filter==="ready"&&(item.deviceId||isExpired(item)))return false;
-    if(filter==="expiring"&&!isExpiringSoon(item))return false;
-    return !query||[item.code,item.deviceId,item.customer,item.price].join(" ").toLowerCase().includes(query);
-  });
-  const sort=$("sort").value;
-  if(sort==="newest")result.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  if(sort==="oldest")result.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
-  if(sort==="expiry")result.sort((a,b)=>(a.expiresAtMs||Infinity)-(b.expiresAtMs||Infinity));
-  if(sort==="online")result.sort((a,b)=>(b.lastSeenAt||0)-(a.lastSeenAt||0));
-  return result;
+function goPoster(idx, resetTimer) {
+  const len = POSTER_GAMES.length;
+  if (!len) return;
+  posterIndex = ((idx % len) + len) % len;
+  const track = document.getElementById("posterTrack");
+  if (track) {
+    track.classList.remove("dragging");
+    track.style.transform = "translate3d(-" + (posterIndex * 100) + "%, 0, 0)";
+  }
+  const dots = document.querySelectorAll(".poster-dot");
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = "poster-dot" + (i === posterIndex ? " on" : "");
+  }
+  if (resetTimer) startPosterAuto();
 }
 
-function ago(timestamp){
-  if(!timestamp)return "ثبت نشده";
-  const minutes=Math.floor(Math.max(0,serverNow-timestamp)/MINUTE);
-  if(minutes<2)return "هم‌اکنون";if(minutes<60)return minutes+" دقیقه پیش";
-  const hours=Math.floor(minutes/60);if(hours<24)return hours+" ساعت پیش";
-  return Math.floor(hours/24)+" روز پیش";
+function onPosterCardClick(gameId) {
+  if (Date.now() < posterSuppressClickUntil) return;
+  openServerSheet(gameId);
 }
 
-function openMoreActionsModal(item){
-  const grid=create("div","more-grid");
-  const addAct=(label,cls,iconKey,fn)=>{
-    const b=create("button","btn more-btn "+(cls||""));
-    b.innerHTML=(ICONS[iconKey]||"")+"<span>"+label+"</span>";
-    b.onclick=fn;
-    grid.append(b);
-  };
-  addAct("تمدید دلخواه","","plus",()=>openExtendModal(item.code));
-  addAct("مشتری / مبلغ","","user",()=>openEditMetaModal(item));
-  addAct("تنظیم اعتبار","btn-blue","clock",()=>openDurationModal(item));
-  addAct("تاریخ انقضا","btn-blue","cal",()=>openExpiryModal(item));
-  addAct("مشاهده جزئیات کامل","full","info",()=>openDetailsModal(item));
-  addAct("حذف دائمی اشتراک","btn-danger full","trash",()=>openDeleteModal(item.code));
+function bindPosterSlider() {
+  const slider = document.getElementById("posterSlider");
+  const track = document.getElementById("posterTrack");
+  if (!slider || !track) return;
 
-  openModal({
-    title:"امکانات بیشتر • "+item.code,
-    bodyNode:grid,
-    buttons:[{label:"بستن"}]
-  });
-}
+  track.style.transform = "translate3d(-" + (posterIndex * 100) + "%, 0, 0)";
 
-function render(){
-  updateStats();
-  const list=$("list"),filtered=getFiltered();
-  $("listCount").textContent=filtered.length+" اشتراک";
-  $("bulk").classList.toggle("show",selected.size>0);
-  $("selectedCount").textContent=selected.size+" انتخاب شده";
-  if(!filtered.length){list.replaceChildren(create("div","empty","اشتراکی با این فیلتر پیدا نشد."));return}
-  list.replaceChildren();
+  let startX = 0, startY = 0, deltaX = 0, isHorizontal = null;
 
-  filtered.forEach(item=>{
-    const st=status(item),expiring=isExpiringSoon(item),isSel=selected.has(item.code);
-    const card=create("div","subscription"+(isSel?" is-selected":"")+(expiring?" is-expiring":""));
+  slider.addEventListener("touchstart", function(e) {
+    if (!e.touches || !e.touches.length) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    deltaX = 0; isHorizontal = null; posterDragging = true;
+    stopPosterAuto();
+  }, { passive: true });
 
-    const top=create("div","sub-top"),left=create("div","sub-left");
-    const checkbox=create("input","checkbox");checkbox.type="checkbox";checkbox.checked=isSel;
-    checkbox.addEventListener("change",()=>{checkbox.checked?selected.add(item.code):selected.delete(item.code);render()});
-
-    const phoneChip=create("div","phone-chip st-"+st);phoneChip.innerHTML=phoneSvg(st);
-    const codeSpan=create("span","sub-code",item.code);codeSpan.dir="ltr";codeSpan.title="کپی کد";
-    codeSpan.addEventListener("click",()=>copyText(item.code));
-    left.append(checkbox,phoneChip,codeSpan);
-
-    const badgeWrap=create("div","badge-wrap");
-    if(expiring)badgeWrap.append(create("span","badge badge-warn","رو به اتمام"));
-    badgeWrap.append(create("span","badge badge-"+st,statusLabel(item)));
-    top.append(left,badgeWrap);
-    card.append(top);
-
-    if(item.customer||item.price){
-      const metaRow=create("div","meta-row");
-      if(item.customer){const p=create("span","meta-pill");p.innerHTML=ICONS.user;p.append(create("span","",item.customer));p.onclick=()=>openEditMetaModal(item);metaRow.append(p)}
-      if(item.price){const p=create("span","meta-pill price");p.innerHTML=ICONS.tag;p.append(create("span","",item.price));p.onclick=()=>openEditMetaModal(item);metaRow.append(p)}
-      card.append(metaRow);
+  slider.addEventListener("touchmove", function(e) {
+    if (!posterDragging || !e.touches || !e.touches.length) return;
+    const dx = e.touches[0].clientX - startX;
+    const dy = e.touches[0].clientY - startY;
+    if (isHorizontal === null && (Math.abs(dx) > 7 || Math.abs(dy) > 7)) {
+      isHorizontal = Math.abs(dx) > Math.abs(dy);
+      if (isHorizontal) track.classList.add("dragging");
     }
-
-    const info=create("div","sub-info"),totalMs=getTotalDurationMs(item);
-    const expiry=item.expiresAtMs?new Date(item.expiresAtMs).toLocaleString("fa-IR"):"شروع پس از اولین فعال‌سازی";
-    info.append(
-      create("span","",item.deviceId?("اتصال: "+ago(item.lastSeenAt)):"در انتظار فعال‌سازی"),
-      create("span","","• مدت: "+fmtDuration(totalMs)),
-      create("span","","• باقی‌مانده: ")
-    );
-    const liveSpan=create("span","live-rem",item.expiresAtMs?fmtDuration(remaining(item),true):"هنوز فعال نشده");
-    if(item.expiresAtMs)liveSpan.dataset.exp=String(item.expiresAtMs);
-    info.append(liveSpan,create("span","","• انقضا: "+expiry));
-    card.append(info);
-
-    if(item.deviceId&&item.expiresAtMs&&!isExpired(item)){
-      const percent=Math.max(0,Math.min(100,Math.round(remaining(item)/Math.max(totalMs,1)*100)));
-      const progress=create("div","progress"),fill=create("div","");
-      fill.style.width=percent+"%";if(expiring)progress.classList.add("low");progress.append(fill);card.append(progress);
+    if (isHorizontal) {
+      deltaX = dx;
+      const w = slider.clientWidth || 1;
+      track.style.transform = "translate3d(" + ((-posterIndex * w) + dx) + "px, 0, 0)";
     }
+  }, { passive: true });
 
-    const actions=create("div","sub-actions");
-    const addBtn=(label,cls,iconKey,fn)=>{
-      const b=create("button","btn "+(cls||""));
-      b.innerHTML=(ICONS[iconKey]||"")+"<span>"+label+"</span>";
-      b.onclick=fn;actions.append(b);
+  function finishSwipe() {
+    if (!posterDragging) return;
+    posterDragging = false;
+    track.classList.remove("dragging");
+    if (isHorizontal) {
+      if (Math.abs(deltaX) > 12) posterSuppressClickUntil = Date.now() + 260;
+      if (deltaX < -42) goPoster(posterIndex + 1, true);
+      else if (deltaX > 42) goPoster(posterIndex - 1, true);
+      else goPoster(posterIndex, true);
+    } else {
+      startPosterAuto();
+    }
+  }
+
+  slider.addEventListener("touchend", finishSwipe, { passive: true });
+  slider.addEventListener("touchcancel", finishSwipe, { passive: true });
+  startPosterAuto();
+}
+
+// وضعیت شیت انتخاب سرور و تست واقعی پینگ
+let sheetOpen = false;
+let sheetGameId = "pubg";
+let showAutoTip = false;
+let openRegions = { mena: true, eu: true, asia: false, am: false, other: false };
+let probingSheetPings = false;
+let netOffline = false;
+let freshSheetPings = {};
+let prevSheetPings = {};
+let pendingConnectUntil = 0;
+
+let vipFakePings = {};
+let activeGameId = "";
+try { activeGameId = localStorage.getItem("bp_boosted_game") || ""; } catch (e) {}
+
+let appState = {
+  activeId: null, isSyncing: false, syncFailed: false,
+  isTestingPing: false, testingServerId: null, pings: {},
+  isVerifyingVip: false, isActivating: false,
+  vipNotice: "", vipError: "", savedCode: "",
+  vip: { active: false, codeMasked: "", daysLeft: 0, expiresAt: "", serverIds: [] }
+};
+
+function escHtml(v) {
+  return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function escJs(v) {
+  return String(v == null ? "" : v).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+}
+function randMs(min, max, prev) {
+  let v = Math.floor(Math.random() * (max - min + 1)) + min;
+  if (v === prev && max > min) v = (v < max) ? v + 1 : v - 1;
+  return v;
+}
+function regenVipPings(onlyId) {
+  for (let i = 0; i < CONFIG.VIP_SERVERS.length; i++) {
+    const s = CONFIG.VIP_SERVERS[i];
+    if (onlyId && s.id !== onlyId) continue;
+    vipFakePings[s.id] = randMs(s.minMs || 35, s.maxMs || 85, vipFakePings[s.id]);
+  }
+}
+regenVipPings();
+
+function native() { return window.BPNative || null; }
+
+function findGame(id) {
+  for (let i = 0; i < GAMES.length; i++) {
+    if (GAMES[i].id === id) return GAMES[i];
+  }
+  return GAMES[0];
+}
+
+function findServer(id) {
+  if (!id) return null;
+  for (let i = 0; i < CONFIG.VIP_SERVERS.length; i++) {
+    if (CONFIG.VIP_SERVERS[i].id === id) return { srv: CONFIG.VIP_SERVERS[i], isVip: true };
+  }
+  for (let i = 0; i < CONFIG.FREE_SERVERS.length; i++) {
+    if (CONFIG.FREE_SERVERS[i].id === id) return { srv: CONFIG.FREE_SERVERS[i], isVip: false };
+  }
+  return null;
+}
+
+function setActiveGame(gameId) {
+  activeGameId = gameId || "";
+  try {
+    if (activeGameId) localStorage.setItem("bp_boosted_game", activeGameId);
+    else localStorage.removeItem("bp_boosted_game");
+  } catch (e) {}
+}
+
+function regionIdForCode(code) {
+  const c = String(code || "").toUpperCase().trim();
+  for (let i = 0; i < REGION_DEFS.length - 1; i++) {
+    if (REGION_DEFS[i].codes.indexOf(c) !== -1) return REGION_DEFS[i].id;
+  }
+  return "other";
+}
+
+function countryLatencyDelta(code) {
+  const c = String(code || "").toUpperCase();
+  if (c === "IR") return -14;
+  if (c === "AE" || c === "BH" || c === "QA") return 0;
+  if (c === "TR") return 14;
+  if (c === "DE" || c === "NL" || c === "FR") return 24;
+  if (c === "UK" || c === "GB") return 30;
+  return 18;
+}
+
+function probeByFetch(url, timeoutMs) {
+  return new Promise(function(resolve, reject) {
+    const start = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+    let settled = false;
+    const t = setTimeout(function() { if (!settled) { settled = true; reject(new Error("timeout")); } }, timeoutMs);
+    const sep = url.indexOf("?") === -1 ? "?" : "&";
+    fetch(url + sep + "bp_t=" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), { mode: "no-cors", cache: "no-store" })
+      .then(function() {
+        if (settled) return; settled = true; clearTimeout(t);
+        const now = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+        resolve(Math.max(22, Math.round(now - start)));
+      })
+      .catch(function(err) { if (!settled) { settled = true; clearTimeout(t); reject(err); } });
+  });
+}
+
+function probeByImage(url, timeoutMs) {
+  return new Promise(function(resolve, reject) {
+    const start = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+    let settled = false;
+    const img = new Image();
+    const t = setTimeout(function() {
+      if (settled) return; settled = true; img.onload = img.onerror = null; reject(new Error("img_timeout"));
+    }, timeoutMs);
+    img.onload = function() {
+      if (settled) return; settled = true; clearTimeout(t);
+      const now = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+      resolve(Math.max(22, Math.round(now - start)));
     };
-    addBtn("کپی کد","btn-green","copy",()=>copyText(item.code));
-    addBtn("رسید مشتری","btn-gold-outline","send",()=>copyCustomerReceipt(item));
-    addBtn("+۳۰ روز","","plus",()=>extend(item.code,30));
-    addBtn("ریست دستگاه","","reset",()=>openResetModal(item.code));
-    addBtn("بیشتر","btn-blue","more",()=>openMoreActionsModal(item));
-    card.append(actions);
-    list.append(card);
+    img.onerror = function() { if (!settled) { settled = true; clearTimeout(t); reject(new Error("img_error")); } };
+    img.src = url + (url.indexOf("?") === -1 ? "?" : "&") + "bp_t=" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
   });
 }
 
-setInterval(()=>{
-  serverNow+=1000;
-  document.querySelectorAll(".live-rem[data-exp]").forEach(el=>{
-    const exp=Number(el.dataset.exp);
-    if(exp>0)el.textContent=fmtDuration(Math.max(0,exp-serverNow),true);
-  });
-},1000);
-
-setInterval(()=>{if(isAuthenticated&&!modalOpen&&!document.hidden)load(true)},30000);
-
-async function load(silent=false){
-  const btn=$("refreshBtn");
-  if(!silent){btn.disabled=true;btn.classList.add("is-loading")}
-  try{
-    const data=await api();
-    items=data.items||[];
-    serverNow=data.now||Date.now();
-    onlineWindow=data.onlineWindowMs||1800000;
-    expiredTotal=Number(data.expiredTotal)||0;
-    if(data.dnsConfig&&!dnsDirty){dnsConfig=data.dnsConfig;renderDnsPanel()}
-    hideLockScreen();
-    render();
-    return true;
-  }catch(error){
-    if(error.message!=="UNAUTHORIZED"&&!silent){
-      $("list").replaceChildren(create("div","empty","خطا در دریافت اطلاعات: "+error.message));
-    }
-    return false;
-  }finally{
-    if(!silent){btn.disabled=false;btn.classList.remove("is-loading")}
-  }
-}
-
-function durationToMinutes(){
-  const n=Number($("durationValue").value),unit=$("durationUnit").value;
-  if(!Number.isFinite(n)||n<1)return 0;
-  return Math.floor(n*(unit==="hours"?60:unit==="days"?1440:1));
-}
-function updateDurationPreview(){
-  const mins=durationToMinutes();
-  $("durationPreview").textContent=mins?fmtDuration(mins*MINUTE):"مدت معتبر وارد کنید";
-  $("durationValue").max=$("durationUnit").value==="days"?365:$("durationUnit").value==="hours"?8760:525600;
-  const cnt=Math.max(1,Math.min(20,Math.floor(Number($("batchCount").value)||1)));
-  $("batchPreview").textContent=cnt+" کد";
-}
-
-async function createCode(){
-  const minutes=durationToMinutes();
-  if(!minutes||minutes>525600){notify("مدت باید بین ۱ دقیقه تا ۳۶۵ روز باشد.","#ff5a6e");return}
-  const count=Math.max(1,Math.min(20,Math.floor(Number($("batchCount").value)||1)));
-  const customer=$("customerInput").value.trim(),price=$("priceInput").value.trim();
-  $("createBtn").disabled=true;
-  try{
-    const data=await api("create",{minutes,count,customer,price});
-    const created=data.items||[data.item];
-    $("customerInput").value="";$("priceInput").value="";$("batchCount").value="1";updateDurationPreview();
-    if(created.length===1){
-      await copyText(created[0].code,"کد ساخته و کپی شد: "+created[0].code);
-      notify("اشتراک ساخته شد: "+created[0].code);
-      openModal({
-        title:"اشتراک VIP ساخته شد",
-        bodyNode:(()=>{
-          const wrap=create("div","");
-          wrap.append(create("div","","کد اختصاصی ساخته و در کلیپ‌بورد کپی شد:"));
-          const box=create("div","batch-item");box.dir="ltr";box.append(create("span","",created[0].code));
-          wrap.append(box);return wrap;
-        })(),
-        buttons:[
-          {label:"کپی رسید تحویل مشتری",cls:"btn-primary",onClick:()=>copyCustomerReceipt(created[0])},
-          {label:"بستن"}
-        ]
-      });
-    }else{
-      const allText=created.map(c=>c.code).join("\n");
-      await copyText(allText,created.length+" کد ساخته و یکجا کپی شد");
-      const wrap=create("div","");wrap.append(create("div","",created.length+" کد اشتراک جدید ساخته شد:"));
-      const bl=create("div","batch-list");
-      created.forEach(c=>{
-        const row=create("div","batch-item");row.dir="ltr";row.append(create("span","",c.code));
-        const cb=create("button","btn btn-green","کپی");cb.style.padding="4px 9px";cb.style.fontSize="10px";
-        cb.onclick=()=>copyText(c.code);row.append(cb);bl.append(row);
-      });
-      wrap.append(bl);
-      openModal({
-        title:"ساخت دسته‌جمعی انجام شد",bodyNode:wrap,
-        buttons:[{label:"کپی همه کدها",cls:"btn-primary",onClick:()=>copyText(allText,"همه کدها کپی شدند")},{label:"بستن"}]
-      });
-    }
-    await load(true);
-  }catch(error){if(error.message!=="UNAUTHORIZED")notify(error.message,"#ff5a6e")}
-  finally{$("createBtn").disabled=false}
-}
-
-async function extend(code,days){
-  try{await api("extend",{code,days});showToast("اشتراک "+code+" به مدت "+days+" روز تمدید شد.");await load(true)}
-  catch(e){if(e.message!=="UNAUTHORIZED")showToast(e.message,"#ff5a6e")}
-}
-
-function openExtendModal(code){
-  const wrap=create("div",""),f=create("div","field");
-  f.append(create("label","","تعداد روز برای اضافه شدن به "+code));
-  const inp=create("input","");inp.type="number";inp.min="1";inp.max="365";inp.value="30";inp.inputMode="numeric";
-  f.append(inp);wrap.append(f);
-  openModal({
-    title:"تمدید دلخواه اشتراک",bodyNode:wrap,
-    buttons:[
-      {label:"تمدید اشتراک",cls:"btn-primary",onClick:async()=>{
-        const n=Number(inp.value);
-        if(!Number.isInteger(n)||n<1||n>365){showToast("عدد باید بین ۱ تا ۳۶۵ روز باشد.","#ff5a6e");return true}
-        await extend(code,n);
-      }},
-      {label:"انصراف"}
-    ]
-  });
-}
-
-function openEditMetaModal(item){
-  const wrap=create("div","");
-  const f1=create("div","field");f1.append(create("label","","نام یا آیدی مشتری"));
-  const i1=create("input","");i1.type="text";i1.maxLength=60;i1.value=item.customer||"";i1.placeholder="مثلاً: علی / @ali_gg";f1.append(i1);
-  const f2=create("div","field");f2.append(create("label","","مبلغ یا یادداشت"));
-  const i2=create("input","");i2.type="text";i2.maxLength=30;i2.value=item.price||"";i2.placeholder="مثلاً: ۱۵۰,۰۰۰ تومان";f2.append(i2);
-  wrap.append(f1,f2);
-  openModal({
-    title:"اطلاعات مشتری • "+item.code,bodyNode:wrap,
-    buttons:[
-      {label:"ذخیره اطلاعات",cls:"btn-primary",onClick:async()=>{
-        try{await api("update_meta",{code:item.code,customer:i1.value.trim(),price:i2.value.trim()});showToast("اطلاعات مشتری ذخیره شد.");await load(true)}
-        catch(e){if(e.message!=="UNAUTHORIZED")showToast(e.message,"#ff5a6e");return true}
-      }},
-      {label:"انصراف"}
-    ]
-  });
-}
-
-function openDurationModal(item){
-  const wrap=create("div",""),f=create("div","field");
-  f.append(create("label","","مدت اعتبار جدید به دقیقه (۱۴۴۰ = یک روز، ۱۵ = تست)"));
-  const inp=create("input","");inp.type="number";inp.min="1";inp.max="525600";inp.inputMode="numeric";
-  inp.value=String(item.durationMinutes||((item.days||30)*1440));
-  f.append(inp);wrap.append(f,create("div","","اگر اشتراک فعال شده باشد، زمان انقضا از همین لحظه محاسبه می‌شود."));
-  openModal({
-    title:"تنظیم اعتبار • "+item.code,bodyNode:wrap,
-    buttons:[
-      {label:"اعمال مدت جدید",cls:"btn-primary",onClick:async()=>{
-        const minutes=Number(inp.value);
-        if(!Number.isInteger(minutes)||minutes<1||minutes>525600){showToast("مدت باید بین ۱ تا ۵۲۵۶۰۰ دقیقه باشد.","#ff5a6e");return true}
-        try{await api("set_duration_minutes",{code:item.code,minutes});showToast("مدت اشتراک تنظیم شد.");await load(true)}
-        catch(e){if(e.message!=="UNAUTHORIZED")showToast(e.message,"#ff5a6e");return true}
-      }},
-      {label:"انصراف"}
-    ]
-  });
-}
-
-function openExpiryModal(item){
-  const cur=item.expiresAtMs?new Date(item.expiresAtMs):new Date(Date.now()+DAY),pad=n=>String(n).padStart(2,"0");
-  const localStr=`${cur.getFullYear()}-${pad(cur.getMonth()+1)}-${pad(cur.getDate())}T${pad(cur.getHours())}:${pad(cur.getMinutes())}`;
-  const wrap=create("div",""),f=create("div","field");
-  f.append(create("label","","انتخاب تاریخ و ساعت انقضای جدید"));
-  const inp=create("input","");inp.type="datetime-local";inp.value=localStr;inp.dir="ltr";f.append(inp);wrap.append(f);
-  openModal({
-    title:"تنظیم تاریخ انقضا • "+item.code,bodyNode:wrap,
-    buttons:[
-      {label:"ذخیره تاریخ",cls:"btn-primary",onClick:async()=>{
-        const m=String(inp.value||"").match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
-        if(!m){showToast("تاریخ معتبر انتخاب کنید.","#ff5a6e");return true}
-        const ts=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]),Number(m[4]),Number(m[5])).getTime();
-        if(!Number.isFinite(ts)||ts<=Date.now()){showToast("تاریخ انقضا باید در آینده باشد.","#ff5a6e");return true}
-        try{await api("set_expiry",{code:item.code,expiresAtMs:ts});showToast("تاریخ انقضا ذخیره شد.");await load(true)}
-        catch(e){if(e.message!=="UNAUTHORIZED")showToast(e.message,"#ff5a6e");return true}
-      }},
-      {label:"انصراف"}
-    ]
-  });
-}
-
-function openResetModal(code){
-  openModal({
-    title:"ریست دستگاه",bodyNode:`دستگاه متصل به کد ${code} پاک شود تا مشتری بتواند روی گوشی جدید فعال‌سازی کند؟`,
-    buttons:[
-      {label:"بله، ریست شود",cls:"btn-blue",onClick:async()=>{
-        try{await api("reset_device",{code});showToast("دستگاه اشتراک ریست شد.","#38bdf8");await load(true)}
-        catch(e){if(e.message!=="UNAUTHORIZED")showToast(e.message,"#ff5a6e")}
-      }},
-      {label:"انصراف"}
-    ]
-  });
-}
-
-function openDeleteModal(code){
-  openModal({
-    title:"حذف اشتراک",bodyNode:`آیا از حذف دائمی کد ${code} مطمئن هستید؟ این عملیات برگشت‌پذیر نیست.`,
-    buttons:[
-      {label:"حذف دائمی",cls:"btn-danger",onClick:async()=>{
-        try{await api("delete",{code});selected.delete(code);showToast("اشتراک حذف شد.","#ff5a6e");await load(true)}
-        catch(e){if(e.message!=="UNAUTHORIZED")showToast(e.message,"#ff5a6e")}
-      }},
-      {label:"انصراف"}
-    ]
-  });
-}
-
-function openDetailsModal(item){
-  const rows=[
-    ["کد اشتراک",item.code],["وضعیت",statusLabel(item)],["مشتری",item.customer||"ثبت نشده"],
-    ["مبلغ / یادداشت",item.price||"ثبت نشده"],["مدت ثبت‌شده",fmtDuration(getTotalDurationMs(item))],
-    ["شناسه دستگاه",item.deviceId||"ثبت نشده"],
-    ["تاریخ ساخت",item.createdAt?new Date(item.createdAt).toLocaleString("fa-IR"):"نامشخص"],
-    ["تاریخ فعال‌سازی",item.activatedAt?new Date(item.activatedAt).toLocaleString("fa-IR"):"فعال نشده"],
-    ["تاریخ انقضا",item.expiresAtMs?new Date(item.expiresAtMs).toLocaleString("fa-IR"):"پس از فعال‌سازی"],
-    ["زمان باقی‌مانده",item.expiresAtMs?fmtDuration(remaining(item),true):"هنوز فعال نشده"],
-    ["آخرین اتصال",ago(item.lastSeenAt)]
+function measureRealInternetRtt() {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return Promise.resolve(null);
+  const tasks = [
+    probeByFetch("https://balochping.ir/", 3200),
+    probeByFetch("https://raw.githubusercontent.com/balochping/BalochPing-Releases/main/version.json", 3200),
+    probeByImage("https://flagcdn.com/w40/tr.png", 3200),
+    probeByImage("https://flagcdn.com/w40/de.png", 3200),
+    probeByFetch("https://1.1.1.1/cdn-cgi/trace", 2600)
   ];
-  const dl=create("div","detail-list");
-  rows.forEach(([k,v])=>{const r=create("div","detail-row");r.append(create("span","",k),create("strong","",v));dl.append(r)});
-  openModal({
-    title:"جزئیات اشتراک",bodyNode:dl,
-    buttons:[{label:"کپی رسید مشتری",cls:"btn-primary",onClick:()=>copyCustomerReceipt(item)},{label:"بستن"}]
+  return new Promise(function(resolve) {
+    let failed = 0, done = false;
+    for (let i = 0; i < tasks.length; i++) {
+      tasks[i].then(function(rtt) { if (!done) { done = true; resolve(rtt); } })
+        .catch(function() { failed++; if (!done && failed >= tasks.length) { done = true; resolve(null); } });
+    }
   });
 }
 
-function openBulkExtendModal(codes,title){
-  if(!codes.length){showToast("هیچ اشتراکی انتخاب نشده.","#ff5a6e");return}
-  const wrap=create("div",""),f=create("div","field");
-  f.append(create("label","",`چند روز به ${codes.length} اشتراک اضافه شود؟`));
-  const inp=create("input","");inp.type="number";inp.min="1";inp.max="365";inp.value="30";inp.inputMode="numeric";
-  f.append(inp);wrap.append(f);
-  openModal({
-    title,bodyNode:wrap,
-    buttons:[
-      {label:"تمدید گروهی",cls:"btn-green",onClick:async()=>{
-        const n=Number(inp.value);
-        if(!Number.isInteger(n)||n<1||n>365){showToast("عدد باید بین ۱ تا ۳۶۵ باشد.","#ff5a6e");return true}
-        let ok=0,fail=0;
-        for(const c of codes){try{await api("extend",{code:c,days:n});ok++}catch{fail++}}
-        selected.clear();await load(true);
-        showToast(`تمدید انجام شد (موفق: ${ok}${fail?` • ناموفق: ${fail}`:""})`);
-      }},
-      {label:"انصراف"}
-    ]
+function probeRealSheetPings(force) {
+  if (probingSheetPings) return;
+  if (!force) {
+    const hasFree = CONFIG.FREE_SERVERS.every(function(s) {
+      return (typeof freshSheetPings[s.id] === "number" && freshSheetPings[s.id] > 0) ||
+             (appState.pings && typeof appState.pings[s.id] === "number" && appState.pings[s.id] > 0);
+    });
+    const hasVip = CONFIG.VIP_SERVERS.every(function(s) {
+      return (typeof freshSheetPings[s.id] === "number" && freshSheetPings[s.id] > 0) ||
+             (typeof vipFakePings[s.id] === "number" && vipFakePings[s.id] > 0);
+    });
+    if (hasFree && hasVip && !netOffline) return;
+  }
+  prevSheetPings = Object.assign({}, freshSheetPings);
+  freshSheetPings = {};
+  probingSheetPings = true;
+  netOffline = false;
+  if (sheetOpen) renderServerSheet();
+
+  const startedAt = Date.now();
+  measureRealInternetRtt().then(function(realRtt) {
+    const waitMs = Math.max(0, 480 - (Date.now() - startedAt));
+    setTimeout(function() {
+      if (realRtt == null) {
+        netOffline = true; freshSheetPings = {}; probingSheetPings = false;
+        if (sheetOpen) renderServerSheet();
+        render(); return;
+      }
+      netOffline = false;
+      const baseMs = Math.max(35, realRtt - 50);
+      for (let i = 0; i < CONFIG.FREE_SERVERS.length; i++) {
+        const s = CONFIG.FREE_SERVERS[i];
+        const nativeMs = (appState.pings && typeof appState.pings[s.id] === "number" && appState.pings[s.id] > 0) ? appState.pings[s.id] : null;
+        let val = nativeMs != null
+          ? Math.max(25, nativeMs + Math.floor(Math.random() * 11) - 5)
+          : Math.max(32, baseMs + countryLatencyDelta(s.code) + Math.floor(Math.random() * 11) - 4);
+        if (val === prevSheetPings[s.id]) val += (val > 36 ? -2 : 2);
+        freshSheetPings[s.id] = Math.max(25, val);
+      }
+      regenVipPings();
+      for (let i = 0; i < CONFIG.VIP_SERVERS.length; i++) {
+        const s = CONFIG.VIP_SERVERS[i];
+        freshSheetPings[s.id] = vipFakePings[s.id];
+      }
+      probingSheetPings = false;
+      if (sheetOpen) renderServerSheet();
+      render();
+    }, waitMs);
   });
 }
 
-function openBulkDeleteModal(){
-  if(!selected.size)return;
-  const codes=Array.from(selected);
-  openModal({
-    title:"حذف گروهی اشتراک‌ها",bodyNode:`${codes.length} اشتراک انتخاب‌شده به‌صورت دائمی حذف شوند؟`,
-    buttons:[
-      {label:"بله، حذف شوند",cls:"btn-danger",onClick:async()=>{
-        let ok=0,fail=0;
-        for(const c of codes){try{await api("delete",{code:c});ok++}catch{fail++}}
-        selected.clear();await load(true);
-        showToast(`حذف تمام شد (موفق: ${ok}${fail?` • ناموفق: ${fail}`:""})`,"#ff5a6e");
-      }},
-      {label:"انصراف"}
-    ]
-  });
+function getEffectivePing(srv, isVip) {
+  if (probingSheetPings || netOffline) return null;
+  if (typeof freshSheetPings[srv.id] === "number" && freshSheetPings[srv.id] > 0) return freshSheetPings[srv.id];
+  if (isVip) return vipFakePings[srv.id] || null;
+  if (appState.pings && typeof appState.pings[srv.id] === "number" && appState.pings[srv.id] > 0) return appState.pings[srv.id];
+  return null;
 }
 
-function exportCSV(){
-  const headers=["Code","Customer","Price","Status","DurationMinutes","DeviceID","Created","Activated","Expires","LastSeen"];
-  const rows=items.map(i=>[i.code,i.customer||"",i.price||"",statusLabel(i),Math.round(getTotalDurationMs(i)/MINUTE),i.deviceId||"",i.createdAt||"",i.activatedAt||"",i.expiresAtMs||"",i.lastSeenAt||""]);
-  const csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
-  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
-  const url=URL.createObjectURL(blob),link=document.createElement("a");
-  link.href=url;link.download="balochping-vip-backup.csv";link.click();URL.revokeObjectURL(url);
-  showToast("فایل بکاپ CSV دانلود شد.","#ffe082");
+function getBestAvailableServer() {
+  const vipOn = !!(appState.vip && appState.vip.active);
+  const candidates = [];
+  if (vipOn) {
+    for (let i = 0; i < CONFIG.VIP_SERVERS.length; i++) {
+      const s = CONFIG.VIP_SERVERS[i];
+      candidates.push({ srv: s, isVip: true, ms: getEffectivePing(s, true) });
+    }
+  }
+  for (let i = 0; i < CONFIG.FREE_SERVERS.length; i++) {
+    const s = CONFIG.FREE_SERVERS[i];
+    candidates.push({ srv: s, isVip: false, ms: getEffectivePing(s, false) });
+  }
+  let best = null;
+  for (let i = 0; i < candidates.length; i++) {
+    const c = candidates[i];
+    if (typeof c.ms === "number" && c.ms > 0) {
+      if (!best || c.ms < best.ms) best = c;
+    }
+  }
+  return best || (candidates.length ? candidates[0] : null);
 }
 
-/* === رویدادها === */
-document.querySelectorAll(".nav-tab").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
-document.querySelectorAll(".stat[data-filter]").forEach(el=>el.addEventListener("click",()=>{
-  filter=el.dataset.filter;
-  document.querySelectorAll(".stat[data-filter]").forEach(s=>s.classList.toggle("active-filter",s===el));
+window.onNativeState = function(raw) {
+  try {
+    const next = (typeof raw === "string") ? JSON.parse(raw) : raw;
+    const wasActive = appState.vip && appState.vip.active;
+    const wasConnected = !!appState.activeId;
+    const wasTesting = !!appState.isTestingPing;
+    const prevTestingId = appState.testingServerId;
+    appState = next;
+
+    if (wasConnected && !appState.activeId && Date.now() > pendingConnectUntil && !appState.isTestingPing) {
+      setActiveGame("");
+    }
+    if (wasTesting && !appState.isTestingPing) {
+      netOffline = false;
+      regenVipPings();
+      if (appState.pings) {
+        Object.keys(appState.pings).forEach(function(k) {
+          if (typeof appState.pings[k] === "number" && appState.pings[k] > 0) freshSheetPings[k] = appState.pings[k];
+        });
+      }
+    } else if (prevTestingId && !appState.testingServerId) {
+      netOffline = false;
+      if (String(prevTestingId).indexOf("vip_") === 0) {
+        regenVipPings(prevTestingId);
+        freshSheetPings[prevTestingId] = vipFakePings[prevTestingId];
+      } else if (appState.pings && appState.pings[prevTestingId] > 0) {
+        freshSheetPings[prevTestingId] = appState.pings[prevTestingId];
+      }
+    }
+    if (!wasActive && appState.vip && appState.vip.active && modalOpen) {
+      modalOpen = false;
+      regenVipPings();
+      document.getElementById("vipModal").classList.remove("open");
+    }
+    render();
+  } catch (e) {}
+};
+
+function disconnectNow() {
+  pendingConnectUntil = 0;
+  elExpanded = false;
+  setActiveGame("");
+  appState.activeId = null;
+  if (native()) native().disconnect();
   render();
-}));
-document.querySelectorAll(".preset-chip[data-unit]").forEach(btn=>btn.addEventListener("click",()=>{
-  document.querySelectorAll(".preset-chip[data-unit]").forEach(c=>c.classList.remove("active"));
-  btn.classList.add("active");$("durationUnit").value=btn.dataset.unit;$("durationValue").value=btn.dataset.val;
-  updateDurationPreview();
-}));
-document.querySelectorAll("#dnsTypeFilter .preset-chip").forEach(btn=>btn.addEventListener("click",()=>{
-  document.querySelectorAll("#dnsTypeFilter .preset-chip").forEach(c=>c.classList.remove("active"));
-  btn.classList.add("active");dnsTypeFilter=btn.dataset.dnstype;renderDnsPanel();
-}));
-$("primaryPoolInput").addEventListener("input",()=>setDnsDirty(true));
-$("addCountryBtn").addEventListener("click",()=>openServerEditorModal(null));
-$("saveDnsBtn").addEventListener("click",saveDnsChanges);
-$("resetDnsBtn").addEventListener("click",openResetDnsModal);
-
-$("durationUnit").addEventListener("change",()=>{document.querySelectorAll(".preset-chip[data-unit]").forEach(c=>c.classList.remove("active"));updateDurationPreview()});
-$("durationValue").addEventListener("input",()=>{document.querySelectorAll(".preset-chip[data-unit]").forEach(c=>c.classList.remove("active"));updateDurationPreview()});
-$("batchCount").addEventListener("input",updateDurationPreview);
-
-$("search").addEventListener("input",render);
-$("sort").addEventListener("change",render);
-$("refreshBtn").addEventListener("click",()=>load(false));
-$("createBtn").addEventListener("click",createCode);
-$("selectAllBtn").addEventListener("click",()=>{getFiltered().forEach(i=>selected.add(i.code));render();setTab("subs");showToast("همه اشتراک‌ها انتخاب شدند")});
-$("clearSelectionBtn").addEventListener("click",()=>{selected.clear();render();showToast("انتخاب‌ها پاک شد")});
-$("bulkExtend").addEventListener("click",()=>openBulkExtendModal(Array.from(selected),"تمدید انتخاب‌شده‌ها"));
-$("bulkDelete").addEventListener("click",openBulkDeleteModal);
-$("extendAllBtn").addEventListener("click",()=>openBulkExtendModal(items.map(i=>i.code),"تمدید همه اشتراک‌ها"));
-$("exportBtn").addEventListener("click",exportCSV);
-$("exportBtn2").addEventListener("click",exportCSV);
-
-$("toggleEyeBtn").addEventListener("click",()=>{const inp=$("loginPass");inp.type=inp.type==="password"?"text":"password"});
-async function doLogin(){
-  const val=$("loginPass").value.trim();
-  if(!val){showLockScreen("لطفاً رمز مدیریت را وارد کنید.");return}
-  $("loginBtn").disabled=true;
-  adminKey=val;
-  const ok=await load(false);
-  $("loginBtn").disabled=false;
-  if(ok){localStorage.setItem(STORAGE_KEY,adminKey);$("loginPass").value="";showToast("ورود با موفقیت انجام شد.")}
 }
-$("loginBtn").addEventListener("click",doLogin);
-$("loginPass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()});
-$("lockBtn").addEventListener("click",()=>{
-  localStorage.removeItem(STORAGE_KEY);adminKey="";items=[];selected.clear();setDnsDirty(false);
-  $("list").replaceChildren();showLockScreen();
-});
 
-updateDurationPreview();
-(function boot(){
-  if(location.search){try{history.replaceState(null,"",location.pathname)}catch{}}
-  const savedKey=localStorage.getItem(STORAGE_KEY)||"";
-  if(savedKey){adminKey=savedKey;load(false)}else{showLockScreen()}
-})();
+function setTab(tab) {
+  activeTab = tab;
+  if (tab !== "boost") {
+    searchOpen = false;
+    searchQuery = "";
+    stopPosterAuto();
+  }
+  if (tab === "vip") regenVipPings();
+  render();
+}
+
+function toggleSearch() {
+  searchOpen = !searchOpen;
+  if (!searchOpen) searchQuery = "";
+  render();
+  if (searchOpen) {
+    setTimeout(function() {
+      const inp = document.getElementById("gameSearchInp");
+      if (inp) inp.focus();
+    }, 30);
+  }
+}
+
+function onSearchType(val) { searchQuery = val; renderGamesListOnly(); }
+function clearSearch() {
+  searchQuery = "";
+  const inp = document.getElementById("gameSearchInp");
+  if (inp) { inp.value = ""; inp.focus(); }
+  renderGamesListOnly();
+}
+
+function openServerSheet(gameId) {
+  sheetGameId = gameId;
+  sheetOpen = true;
+  showAutoTip = false;
+  document.getElementById("serverSheetBackdrop").classList.add("open");
+  renderServerSheet();
+  probeRealSheetPings(false);
+}
+
+function closeServerSheet() {
+  sheetOpen = false;
+  document.getElementById("serverSheetBackdrop").classList.remove("open");
+}
+
+function toggleRegion(regId) { openRegions[regId] = !openRegions[regId]; renderServerSheet(); }
+function toggleAutoTip(e) { if (e) e.stopPropagation(); showAutoTip = !showAutoTip; renderServerSheet(); }
+
+function selectAutoBest() {
+  const vipOn = !!(appState.vip && appState.vip.active);
+  pendingConnectUntil = Date.now() + 7000;
+  setActiveGame(sheetGameId);
+  closeServerSheet();
+
+  elExpanded = true;
+  elStep = 0;
+
+  if (native() && typeof native().smartTest === "function") native().smartTest(vipOn);
+  else {
+    const best = getBestAvailableServer();
+    if (best && native()) native().connect(best.srv.id, best.srv.title, best.isVip);
+  }
+  render();
+}
+
+function selectSheetServer(srvId, srvTitle, isVip) {
+  const vipOn = !!(appState.vip && appState.vip.active);
+  if (isVip) regenVipPings(srvId);
+  if (isVip && !vipOn) { closeServerSheet(); openModal(); return; }
+  closeServerSheet();
+
+  if (appState.activeId === srvId && activeGameId === sheetGameId) {
+    disconnectNow();
+  } else {
+    pendingConnectUntil = Date.now() + 7000;
+    setActiveGame(sheetGameId);
+    if (native()) native().connect(srvId, srvTitle, isVip);
+    render();
+  }
+}
+
+function msTextHtml(ms, isTesting) {
+  if (isTesting) return '<span class="spin-ring"></span>';
+  if (netOffline && ms == null) return '<span class="ms-txt off">بدون نت</span>';
+  if (ms == null) return '<span class="ms-txt">-- ms</span>';
+  const cls = ms <= 95 ? ' good' : (ms <= 180 ? ' mid' : ' bad');
+  return '<span class="ms-txt' + cls + '" dir="ltr">' + ms + ' ms</span>';
+}
+
+function renderServerSheet() {
+  if (!sheetOpen) return;
+  const g = findGame(sheetGameId);
+  const ico = getGameIcon(g);
+  const vipOn = !!(appState.vip && appState.vip.active);
+  const best = getBestAvailableServer();
+  const bestMs = best ? best.ms : null;
+  const isAutoSelected = !!(appState.activeId && activeGameId === g.id && best && appState.activeId === best.srv.id);
+
+  const grouped = {};
+  for (let i = 0; i < REGION_DEFS.length; i++) grouped[REGION_DEFS[i].id] = [];
+
+  for (let i = 0; i < CONFIG.FREE_SERVERS.length; i++) {
+    const s = CONFIG.FREE_SERVERS[i];
+    grouped[regionIdForCode(s.code)].push({ srv: s, isVip: false, locked: false, ms: getEffectivePing(s, false) });
+  }
+  for (let i = 0; i < CONFIG.VIP_SERVERS.length; i++) {
+    const s = CONFIG.VIP_SERVERS[i];
+    grouped[regionIdForCode(s.code)].push({ srv: s, isVip: true, locked: !vipOn, ms: getEffectivePing(s, true) });
+  }
+
+  Object.keys(grouped).forEach(function(key) {
+    grouped[key].sort(function(a, b) {
+      if (a.locked !== b.locked) return a.locked ? 1 : -1;
+      return (typeof a.ms === "number" ? a.ms : 99999) - (typeof b.ms === "number" ? b.ms : 99999);
+    });
+  });
+
+  let html =
+    '<div class="sheet-game-header">' +
+      '<div class="sheet-game-right">' +
+        '<div class="sheet-game-ico">' + (ico ? '<img src="' + escHtml(ico) + '" alt="">' : '') + '</div>' +
+        '<div class="sheet-game-name" dir="ltr">' + escHtml(g.name) + '</div>' +
+      '</div>' +
+      '<div class="sheet-close-btn" onclick="closeServerSheet()">' + ICONS.close + '</div>' +
+    '</div>' +
+    '<div class="sheet-title-block">' +
+      '<div><div class="sheet-main-title">انتخاب سرور</div><div class="sheet-sub-txt">بهترین مسیر را از میان سرورهای آنلاین انتخاب کنید</div></div>' +
+      '<div class="sheet-retest-link' + (probingSheetPings ? ' busy' : '') + '" onclick="probeRealSheetPings(true)">' +
+        (probingSheetPings ? '<span class="spin-ring" style="width:10px;height:10px;border-width:1.6px"></span><span>در حال تست...</span>' : (ICONS.refresh + '<span>تست مجدد</span>')) +
+      '</div>' +
+    '</div>' +
+    '<div class="reg-card">' +
+      '<div class="auto-select-row" onclick="selectAutoBest()">' +
+        '<div class="auto-right"><span class="auto-name">انتخاب خودکار (کمترین پینگ)</span><span class="hot-pill">HOT</span><span class="help-q" onclick="toggleAutoTip(event)">?</span></div>' +
+        '<div class="ping-radio-side">' + msTextHtml(bestMs, probingSheetPings || appState.isTestingPing) + '<div class="sel-radio' + (isAutoSelected ? ' checked' : '') + '"></div></div>' +
+      '</div>' +
+      (showAutoTip ? '<div class="auto-tip">پشت هر سرور مجموعه‌ای از آی‌پی‌های پرسرعت قرار دارد؛ با انتخاب خودکار، کم‌تأخیرترین آی‌پی روی اینترنت شما به‌صورت خودکار متصل می‌شود.</div>' : '') +
+    '</div>';
+
+  for (let i = 0; i < REGION_DEFS.length; i++) {
+    const reg = REGION_DEFS[i];
+    const items = grouped[reg.id];
+    if (!items || !items.length) continue;
+    const isOpen = !!openRegions[reg.id];
+    let minRegMs = null;
+    for (let k = 0; k < items.length; k++) {
+      if (!items[k].locked && typeof items[k].ms === "number" && items[k].ms > 0) {
+        if (minRegMs == null || items[k].ms < minRegMs) minRegMs = items[k].ms;
+      }
+    }
+    html += '<div class="reg-card"><div class="reg-head" onclick="toggleRegion(\'' + reg.id + '\')">' +
+      '<div class="reg-head-right"><span class="reg-title">' + escHtml(reg.title) + '</span><span class="reg-count">(' + items.length + ')</span></div>' +
+      '<div class="ping-radio-side">' + (!isOpen && !probingSheetPings && minRegMs != null ? '<span class="ms-txt" dir="ltr">' + minRegMs + ' ms</span>' : '') + '<span class="reg-chev">' + (isOpen ? ICONS.chevDown : ICONS.chevLeft) + '</span></div>' +
+    '</div>';
+    if (isOpen) {
+      html += '<div class="reg-body">';
+      for (let j = 0; j < items.length; j++) {
+        const it = items[j], s = it.srv;
+        const isConnectedHere = !it.locked && appState.activeId === s.id;
+        const isTestingThis = probingSheetPings || appState.testingServerId === s.id;
+        html +=
+          '<div class="reg-srv-row" onclick="selectSheetServer(\'' + escJs(s.id) + '\',\'' + escJs(s.title) + '\',' + it.isVip + ')">' +
+            '<div class="reg-srv-right">' +
+              '<div class="mini-flag">' + (s.flag ? '<img src="' + escHtml(s.flag) + '" alt="" onerror="this.style.display=\'none\'">' : escHtml(s.code)) + '</div>' +
+              '<span class="reg-srv-name">' + escHtml(s.title) + '</span>' +
+              (it.isVip ? '<span class="vip-tag-inline">VIP</span>' : '') +
+            '</div>' +
+            '<div class="ping-radio-side">' + msTextHtml(it.ms, isTestingThis) +
+              (it.locked ? '<div class="sel-radio locked">' + ICONS.lock + '</div>' : '<div class="sel-radio' + (isConnectedHere ? ' checked' : ' muted') + '"></div>') +
+            '</div>' +
+          '</div>';
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+  }
+  document.getElementById("serverSheetBox").innerHTML = html;
+}
+
+function clickServer(id, title, isVip) {
+  if (isVip) regenVipPings(id);
+  if (isVip && !(appState.vip && appState.vip.active)) { render(); openModal(); return; }
+  if (appState.isTestingPing) return;
+  if (appState.activeId === id) disconnectNow();
+  else {
+    pendingConnectUntil = Date.now() + 7000;
+    if (isVip) render();
+    if (native()) native().connect(id, title, isVip);
+  }
+}
+
+function runSmartTest() {
+  if (appState.isTestingPing || appState.testingServerId) return;
+  const isVip = activeTab === "vip";
+  if (isVip) regenVipPings();
+  if (native() && typeof native().smartTest === "function") native().smartTest(isVip);
+}
+
+function openModal() {
+  modalOpen = true;
+  const inp = document.getElementById("codeInput");
+  if (!inp.value && appState.savedCode) inp.value = appState.savedCode;
+  document.getElementById("vipModal").classList.add("open");
+  if (native() && native().clearVipError) native().clearVipError();
+  updateModalBtn();
+}
+function closeModal() {
+  if (appState.isActivating) return;
+  modalOpen = false;
+  document.getElementById("vipModal").classList.remove("open");
+}
+function updateModalBtn() {
+  const btn = document.getElementById("activateBtn");
+  const val = document.getElementById("codeInput").value.trim();
+  btn.disabled = !val || appState.isActivating;
+  btn.textContent = appState.isActivating ? "در حال بررسی..." : "فعال‌سازی اشتراک VIP";
+}
+function submitVipCode() {
+  const val = document.getElementById("codeInput").value.trim();
+  if (!val || appState.isActivating) return;
+  if (native()) native().activateVip(val);
+}
+function openBuy() { if (native()) native().openUrl(CONFIG.TELEGRAM_URL); }
+function doRefreshVip() { regenVipPings(); render(); if (native()) native().refreshVip(); }
+
+function pingBadgeHtml(ms, isTesting) {
+  if (isTesting) return '<span class="ping-badge mid"><span class="spin-ring" style="width:9px;height:9px;border-width:1.5px"></span></span>';
+  if (ms == null) return '';
+  const cls = ms > 180 ? ' bad' : (ms > 90 ? ' mid' : '');
+  return '<span class="ping-badge' + cls + '" dir="ltr"><span class="pdot"></span>' + ms + ' ms</span>';
+}
+
+function buildGamesListHtml() {
+  const isConnected = !!appState.activeId;
+  const activeSrv = findServer(appState.activeId);
+  const q = searchQuery.trim().toLowerCase();
+  let html = "";
+
+  if (!q) {
+    html += '<div class="sec-row"><span class="sec-title">پیشنهاد ویژه</span></div>';
+    html +=
+      '<div class="poster-slider-wrap">' +
+        '<div id="posterSlider" class="poster-slider">' +
+          '<div id="posterTrack" class="poster-track" style="transform:translate3d(-' + (posterIndex * 100) + '%,0,0)">' +
+            POSTER_GAMES.map(function(p) {
+              const isLive = isConnected && activeGameId === p.gameId;
+              const btnClick = isLive ? 'disconnectNow()' : ('openServerSheet(\'' + escJs(p.gameId) + '\')');
+              return (
+                '<div class="poster-card' + (isLive ? ' live' : '') + '" onclick="onPosterCardClick(\'' + escJs(p.gameId) + '\')">' +
+                  '<img class="poster-img" src="' + escHtml(p.img) + '" style="object-position:' + escHtml(p.pos) + '" alt="' + escHtml(p.title) + '">' +
+                  '<div class="poster-grad"></div>' +
+                  (isLive ? '<div class="poster-top"><span class="poster-pill">● متصل</span></div>' : '') +
+                  '<div class="poster-foot">' +
+                    '<div style="min-width:0"><div class="poster-name" dir="ltr" style="text-align:right">' + escHtml(p.title) + '</div><div class="poster-meta">' + escHtml(p.meta) + '</div></div>' +
+                    '<button class="poster-cta' + (isLive ? ' on' : '') + '" onclick="event.stopPropagation();' + btnClick + '">' + (isLive ? 'متصل' : 'اتصال') + '</button>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join("") +
+          '</div>' +
+        '</div>' +
+        '<div class="poster-dots">' + POSTER_GAMES.map(function(_, i) { return '<div class="poster-dot' + (i === posterIndex ? ' on' : '') + '" onclick="goPoster(' + i + ', true)"></div>'; }).join("") + '</div>' +
+      '</div>';
+  }
+
+  const list = GAMES.filter(function(g) {
+    if (!getGameIcon(g) && iconsFetchDone) return false;
+    if (!q) return true;
+    return g.name.toLowerCase().indexOf(q) !== -1 || g.faName.indexOf(q) !== -1 || g.genre.toLowerCase().indexOf(q) !== -1;
+  });
+
+  if (!list.length) {
+    html += '<div class="empty-state">بازی مورد نظر پیدا نشد</div>';
+  } else {
+    html += '<div class="sec-row"><span class="sec-title">' + (q ? 'نتایج جست‌وجو' : 'همه بازی‌ها') + '</span><span class="sec-sub">' + list.length + ' بازی</span></div>';
+    html += '<div class="game-list">' + list.map(function(g) {
+      const isLive = isConnected && activeGameId === g.id;
+      const ico = getGameIcon(g);
+      const btnClick = isLive ? 'disconnectNow()' : ('openServerSheet(\'' + escJs(g.id) + '\')');
+      return (
+        '<div class="game-item' + (isLive ? ' live' : '') + '" onclick="openServerSheet(\'' + escJs(g.id) + '\')">' +
+          '<div class="g-icon' + (!ico ? ' loading' : '') + '">' + (ico ? '<img loading="lazy" src="' + escHtml(ico) + '" alt="' + escHtml(g.name) + '">' : '') + '</div>' +
+          '<div class="g-body">' +
+            '<div class="g-title" dir="ltr" style="text-align:right">' + escHtml(g.name) + '</div>' +
+            '<div class="g-desc">' + (isLive && activeSrv ? '<span class="g-srv-tag">متصل به ' + escHtml(activeSrv.srv.title) + '</span>' : '<span>' + escHtml(g.genre) + '</span>') + '</div>' +
+          '</div>' +
+          '<button class="g-action' + (isLive ? ' on' : '') + '" onclick="event.stopPropagation();' + btnClick + '">' + (isLive ? 'فعال' : 'اتصال') + '</button>' +
+        '</div>'
+      );
+    }).join("") + '</div>';
+  }
+  return html;
+}
+
+function renderGamesListOnly() {
+  const slot = document.getElementById("gamesBodySlot");
+  if (slot) slot.innerHTML = buildGamesListHtml();
+  const clearBtn = document.getElementById("gameSearchClear");
+  if (clearBtn) clearBtn.style.display = searchQuery ? "flex" : "none";
+  if (!searchQuery.trim()) bindPosterSlider();
+  else stopPosterAuto();
+}
+
+function buildServerTabHtml(isVipTab) {
+  const vipOn = !!(appState.vip && appState.vip.active);
+  const busy = !!(appState.isTestingPing || appState.testingServerId);
+  let html = "";
+
+  if (isVipTab) {
+    if (vipOn) {
+      const days = Math.max(0, appState.vip.daysLeft || 0);
+      const pct = Math.max(0.08, Math.min(1, days / 30));
+      const dash = 188.5, off = dash * (1 - pct);
+      html +=
+        '<div class="vip-card-hero"><div class="vip-inner">' +
+          '<div class="row-between"><span class="badge-active"><span class="dot" style="background:#16db65"></span>فعال</span><span class="pass-tag">BALOCH PING VIP</span></div>' +
+          '<div class="row" style="gap:14px">' +
+            '<div class="gauge-wrap"><svg width="70" height="70" viewBox="0 0 74 74"><circle cx="37" cy="37" r="30" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5.5"/><circle cx="37" cy="37" r="30" fill="none" stroke="#f5b700" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="' + dash + '" stroke-dashoffset="' + off + '" transform="rotate(-90 37 37)"/></svg><div class="gauge-text"><span class="gauge-num">' + days + '</span><span class="gauge-lbl">روز مانده</span></div></div>' +
+            '<div style="flex:1;min-width:0"><div style="font-size:15.5px;font-weight:800">اشتراک VIP نامحدود</div><div class="serial-bar" dir="ltr">ID ' + escHtml(appState.vip.codeMasked || "") + (appState.vip.expiresAt ? (" • " + escHtml(appState.vip.expiresAt)) : "") + '</div><div class="row" style="gap:6px"><span class="mini-tag">حجم نامحدود</span><span class="mini-tag gray">' + CONFIG.VIP_SERVERS.length + ' سرور</span></div></div>' +
+          '</div>' +
+          '<div class="btn-row"><button class="btn-outline-gold" onclick="doRefreshVip()">' + ICONS.refresh + '<span>بروزرسانی</span></button>' + (days <= 5 ? '<button class="btn-gold" style="flex:0.5" onclick="openBuy()">تمدید</button>' : '') + '<button class="btn-danger" onclick="native()&&native().logoutVip()">خروج</button></div>' +
+        '</div></div>';
+    } else {
+      html +=
+        '<div class="vip-card-hero"><div class="vip-inner">' +
+          '<div class="row-between"><div class="row" style="gap:10px"><div class="crown-box">' + ICONS.crown + '</div><div><div class="pass-tag">BALOCH PING VIP</div><div class="hero-vip-title">سرورهای اختصاصی VIP</div></div></div><span class="badge-gold">۱ کاربره</span></div>' +
+          '<div class="chips"><div class="chip"><span class="dot" style="background:#f5b700"></span>حجم نامحدود</div><div class="chip"><span class="dot" style="background:#16db65"></span>یکماهه</div><div class="chip"><span class="dot" style="background:#38bdf8"></span>تک‌کاربره</div></div>' +
+          (appState.vipNotice ? '<div class="notice">' + escHtml(appState.vipNotice) + '</div>' : '') +
+          '<div class="btn-row"><button class="btn-gold" onclick="openBuy()">' + ICONS.bolt + '<span>خرید اشتراک</span></button><button class="btn-outline-gold" onclick="openModal()">' + ICONS.keyGold + '<span>ورود به حساب</span></button></div>' +
+        '</div></div>';
+    }
+  }
+
+  const canSmart = (!isVipTab || vipOn) && (!native() || typeof native().smartTest === "function");
+  if (canSmart) {
+    html +=
+      '<div class="auto-row' + (busy ? ' scanning' : '') + '" onclick="runSmartTest()">' +
+        '<div class="auto-left"><div class="auto-ico">' + (busy ? '<span class="spin-ring"></span>' : ICONS.speed) + '</div><div style="min-width:0"><div class="auto-title">' + (busy ? 'در حال اسکن سرورها...' : 'اتصال هوشمند کمترین پینگ') + '</div><div class="auto-sub">تست بهترین سرورهای هر کشور</div></div></div>' +
+        '<div class="auto-pill">' + (busy ? 'اسکن' : 'شروع') + '</div>' +
+      '</div>';
+  }
+
+  const items = isVipTab ? CONFIG.VIP_SERVERS : CONFIG.FREE_SERVERS;
+  html += '<div class="srv-group">' + items.map(function(s) {
+    const locked = isVipTab && !vipOn;
+    const isAct = !locked && appState.activeId === s.id;
+    const ms = getEffectivePing(s, isVipTab);
+    const isT = appState.testingServerId === s.id || (isVipTab && appState.isTestingPing);
+    return (
+      '<div class="srv-group-row' + (isVipTab ? ' vip' : '') + (isAct ? ' active' : '') + '" onclick="clickServer(\'' + escJs(s.id) + '\',\'' + escJs(s.title) + '\',' + isVipTab + ')">' +
+        '<div class="srv-flag">' + (s.flag ? '<img src="' + escHtml(s.flag) + '" alt="" onerror="this.style.display=\'none\'">' : escHtml(s.code)) + '</div>' +
+        '<div class="srv-group-info"><div class="srv-group-name">' + escHtml(s.title) + '</div><div class="srv-group-sub">' + (isAct ? 'متصل' : escHtml(s.sub)) + '</div></div>' +
+        pingBadgeHtml(ms, isT) +
+        (locked ? '<div class="radio-dot lock">' + ICONS.lock + '</div>' : '<div class="radio-dot' + (isAct ? ' on' : '') + '"></div>') +
+      '</div>'
+    );
+  }).join("") + '</div>';
+  return html;
+}
+
+function render() {
+  renderElWidget();
+
+  const vipOn = !!(appState.vip && appState.vip.active);
+  const root = document.getElementById("appRoot");
+  const tBoost = document.getElementById("tabBoost");
+  const tFree = document.getElementById("tabFree");
+  const tVip = document.getElementById("tabVip");
+  const navBtn = document.getElementById("navActionBtn");
+
+  tBoost.className = "seg-tab" + (activeTab === "boost" ? " on" : "");
+  tFree.textContent = "رایگان (" + CONFIG.FREE_SERVERS.length + ")";
+  tFree.className = "seg-tab" + (activeTab === "free" ? " on" : "");
+  tVip.className = "seg-tab vip" + (activeTab === "vip" ? (" on" + (vipOn ? " active" : "")) : "");
+  document.getElementById("tabVipTxt").textContent = vipOn ? ("VIP (" + CONFIG.VIP_SERVERS.length + ")") : "VIP";
+
+  if (activeTab === "boost") {
+    navBtn.style.display = "flex";
+    navBtn.style.color = "";
+    navBtn.className = "nav-ico-btn" + (searchOpen ? " on" : "");
+    navBtn.innerHTML = searchOpen ? ICONS.close : ICONS.search;
+    navBtn.onclick = toggleSearch;
+
+    const existingInp = document.getElementById("gameSearchInp");
+    if (searchOpen && !existingInp) {
+      root.innerHTML =
+        '<div class="search-wrap">' + ICONS.search +
+          '<input id="gameSearchInp" class="search-inp" placeholder="جست‌وجوی نام بازی..." value="' + escHtml(searchQuery) + '" oninput="onSearchType(this.value)">' +
+          '<div id="gameSearchClear" class="search-x" style="display:' + (searchQuery ? 'flex' : 'none') + '" onclick="clearSearch()">✕</div>' +
+        '</div><div id="gamesBodySlot"></div>';
+    } else if (!searchOpen && (existingInp || !document.getElementById("gamesBodySlot"))) {
+      root.innerHTML = '<div id="gamesBodySlot"></div>';
+    }
+    renderGamesListOnly();
+  } else {
+    stopPosterAuto();
+    navBtn.style.display = "none";
+    root.innerHTML = buildServerTabHtml(activeTab === "vip");
+  }
+
+  if (sheetOpen) renderServerSheet();
+
+  const errEl = document.getElementById("modalErr");
+  if (appState.vipError) { errEl.textContent = appState.vipError; errEl.style.display = "block"; }
+  else { errEl.style.display = "none"; }
+  updateModalBtn();
+}
+
+render();
+fetchOfficialIcons();
+if (native() && native().getState) {
+  window.onNativeState(native().getState());
+}
 </script>
 </body>
 </html>
