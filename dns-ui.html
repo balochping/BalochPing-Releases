@@ -42,7 +42,7 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* ===================== ویجت تایم‌لاین نرم (دستی + مورف آهسته) ===================== */
+  /* ===================== ویجت تایم‌لاین گیمینگ (مورف خودکار هر ۲ ثانیه) ===================== */
   .el-wrap {
     margin: 4px 0 16px;
   }
@@ -54,9 +54,9 @@
     opacity: 1;
     transform: translateY(0) scale(1);
     transition:
-      max-height 0.56s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.38s ease,
-      transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height 0.54s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.36s ease,
+      transform 0.54s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .el-closed-shell.hidden {
     max-height: 0;
@@ -68,55 +68,57 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 8px;
   }
   .el-pill {
     flex: 1;
     min-width: 0;
     height: 44px;
-    padding: 0 14px;
+    padding: 0 10px 0 12px;
     border-radius: 999px;
-    background: #050608;
+    background: linear-gradient(180deg, #12151d 0%, #090b10 100%);
     border: 1px solid rgba(255,255,255,0.10);
-    position: relative;
-    overflow: hidden;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    align-items: center;
+    gap: 8px;
     cursor: pointer;
-    box-shadow: 0 10px 24px rgba(0,0,0,0.65);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.52), inset 0 1px 0 rgba(255,255,255,0.06);
     transition: transform .15s ease, border-color .35s ease;
   }
-  .el-pill::before {
-    content: "";
-    position: absolute;
-    top: -14px;
-    left: 18%;
-    right: 18%;
-    height: 22px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(245,183,0,0.52) 0%, transparent 72%);
-    pointer-events: none;
-    transition: background .45s ease;
-  }
-  .el-pill.live::before {
-    background: radial-gradient(ellipse, rgba(22,219,101,0.55) 0%, transparent 72%);
+  .el-pill.live {
+    border-color: rgba(22,219,101,0.36);
   }
   .el-pill:active { transform: scale(0.96); }
-  .el-pill-lbl {
+  .el-pill-ico {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
     font-size: 9px;
-    font-weight: 600;
-    color: #7c8396;
-    line-height: 1.1;
+    font-weight: 800;
+  }
+  .el-pill-ico img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
   .el-pill-val {
+    flex: 1;
+    min-width: 0;
     font-size: 12px;
     font-weight: 800;
     color: #f3f5fa;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    line-height: 1.35;
   }
 
   .el-go {
@@ -126,7 +128,7 @@
     padding: 0 14px;
     border-radius: 999px;
     border: 1px solid rgba(255,224,130,0.45);
-    background: radial-gradient(circle at 50% 15%, #ffe082 0%, #f5b700 58%, #9c6e00 100%);
+    background: radial-gradient(circle at 50% 15%, #ffe082 0%, #f5b700 58%, #a67600 100%);
     color: #090a0d;
     font-family: ui-monospace, "Vazirmatn", sans-serif;
     font-size: 13px;
@@ -136,7 +138,7 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    box-shadow: 0 6px 20px rgba(245,183,0,0.32), inset 0 1px 1px rgba(255,255,255,0.55);
+    box-shadow: 0 6px 20px rgba(245,183,0,0.28), inset 0 1px 1px rgba(255,255,255,0.52);
     transition: transform .16s cubic-bezier(0.22,1.2,0.36,1), background .4s ease, box-shadow .4s ease, border-color .4s ease;
   }
   .el-go:active { transform: scale(0.92); }
@@ -144,7 +146,7 @@
     background: radial-gradient(circle at 50% 15%, #4ef08e 0%, #16db65 55%, #0a6e32 100%);
     border-color: rgba(110,245,164,0.55);
     color: #031509;
-    box-shadow: 0 6px 22px rgba(22,219,101,0.35), inset 0 1px 1px rgba(255,255,255,0.45);
+    box-shadow: 0 6px 22px rgba(22,219,101,0.34), inset 0 1px 1px rgba(255,255,255,0.45);
     font-size: 12px;
   }
 
@@ -156,12 +158,12 @@
     transform: translateY(-8px) scale(0.96);
     pointer-events: none;
     transition:
-      max-height 0.66s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.44s ease,
-      transform 0.66s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height 0.64s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.42s ease,
+      transform 0.64s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .el-open-shell.open {
-    max-height: 360px;
+    max-height: 370px;
     opacity: 1;
     transform: translateY(0) scale(1);
     pointer-events: auto;
@@ -178,44 +180,51 @@
   .el-item {
     position: relative;
     overflow: hidden;
-    background: #050608;
+    background: #07090d;
     border: 1px solid rgba(255,255,255,0.10);
     box-shadow: 0 10px 24px rgba(0,0,0,0.62);
     will-change: width, max-height, border-radius, opacity;
     transition:
-      width 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-      max-height 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-      min-height 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-      border-radius 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.52s ease,
-      border-color 0.45s ease,
-      box-shadow 0.55s ease,
+      width 0.64s cubic-bezier(0.22, 1, 0.36, 1),
+      max-height 0.64s cubic-bezier(0.22, 1, 0.36, 1),
+      min-height 0.64s cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 0.64s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.48s ease,
+      border-color 0.42s ease,
+      box-shadow 0.52s ease,
       transform 0.16s ease;
   }
   .el-item::before {
     content: "";
     position: absolute;
-    top: -40px;
-    left: 14%;
-    right: 14%;
-    height: 88px;
+    top: -46px;
+    left: 16%;
+    right: 16%;
+    height: 82px;
     border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(245,183,0,0.44) 0%, rgba(245,183,0,0.09) 46%, transparent 75%);
+    background: radial-gradient(ellipse, rgba(245,183,0,0.24) 0%, rgba(245,183,0,0.05) 48%, transparent 76%);
     pointer-events: none;
-    transition: background 0.45s ease;
+    transition: background 0.45s ease, opacity 0.4s ease;
+    opacity: 0.45;
+  }
+  .el-item.is-active::before {
+    opacity: 1;
   }
   .el-item.live::before {
-    background: radial-gradient(ellipse, rgba(22,219,101,0.46) 0%, rgba(22,219,101,0.09) 46%, transparent 75%);
+    background: radial-gradient(ellipse, rgba(22,219,101,0.34) 0%, rgba(22,219,101,0.07) 48%, transparent 76%);
   }
 
   .el-item.is-active {
     width: 100%;
-    min-height: 184px;
-    max-height: 250px;
-    border-radius: 26px;
+    min-height: 186px;
+    max-height: 256px;
+    border-radius: 24px;
     opacity: 1;
     border-color: rgba(255,255,255,0.13);
-    box-shadow: 0 20px 44px rgba(0,0,0,0.78), inset 0 1px 0 rgba(255,255,255,0.14);
+    box-shadow: 0 20px 44px rgba(0,0,0,0.78), inset 0 1px 0 rgba(255,255,255,0.12);
+  }
+  .el-item.live.is-active {
+    border-color: rgba(22,219,101,0.34);
   }
   .el-item.is-near {
     width: 76%;
@@ -238,7 +247,7 @@
     transform: scale(0.965);
   }
 
-  /* نمای کپسولی (وقتی آیتم جمع است) */
+  /* نمای کپسولی */
   .el-mini-view {
     position: absolute;
     top: 0;
@@ -250,13 +259,13 @@
     justify-content: space-between;
     gap: 10px;
     opacity: 1;
-    transition: opacity 0.34s ease 0.22s;
+    transition: opacity 0.34s ease 0.2s;
     pointer-events: auto;
     z-index: 2;
   }
   .el-item.is-active .el-mini-view {
     opacity: 0;
-    transition: opacity 0.2s ease 0s;
+    transition: opacity 0.18s ease 0s;
     pointer-events: none;
   }
   .el-mini-r {
@@ -276,23 +285,21 @@
     white-space: nowrap;
   }
 
-  /* نمای کامل کارت (وقتی آیتم فعال است) */
+  /* نمای کامل کارت */
   .el-card-view {
     padding: 15px 16px 15px;
     opacity: 0;
     transform: translateY(8px) scale(0.97);
     pointer-events: none;
-    transition:
-      opacity 0.22s ease 0s,
-      transform 0.32s ease 0s;
+    transition: opacity 0.2s ease 0s, transform 0.3s ease 0s;
   }
   .el-item.is-active .el-card-view {
     opacity: 1;
     transform: translateY(0) scale(1);
     pointer-events: auto;
     transition:
-      opacity 0.46s ease 0.18s,
-      transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+      opacity 0.44s ease 0.16s,
+      transform 0.54s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
   }
 
   /* هدر سه‌تایی کارت */
@@ -310,15 +317,15 @@
     align-items: center;
     gap: 6px;
     font-size: 11.5px;
-    font-weight: 700;
-    color: #d8dde9;
+    font-weight: 800;
+    color: #dfe4ee;
     white-space: nowrap;
   }
   .el-pct {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    border: 1.5px solid rgba(255,224,130,0.52);
+    border: 1.5px solid rgba(255,224,130,0.48);
     background: rgba(245,183,0,0.10);
     color: #fff;
     font-family: ui-monospace, monospace;
@@ -327,13 +334,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 14px rgba(245,183,0,0.28);
+    box-shadow: 0 0 12px rgba(245,183,0,0.22);
     transition: border-color .4s ease, background .4s ease, box-shadow .4s ease;
   }
   .el-item.live .el-pct {
-    border-color: rgba(110,245,164,0.62);
+    border-color: rgba(110,245,164,0.58);
     background: rgba(22,219,101,0.14);
-    box-shadow: 0 0 16px rgba(22,219,101,0.34);
+    box-shadow: 0 0 14px rgba(22,219,101,0.30);
   }
   .el-next-wrap {
     display: flex;
@@ -343,9 +350,9 @@
     height: 28px;
     padding: 0 11px;
     border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.13);
     background: rgba(255,255,255,0.06);
-    color: #eef1f7;
+    color: #dce2ee;
     font-family: inherit;
     font-size: 10.5px;
     font-weight: 700;
@@ -362,7 +369,7 @@
     gap: 10px;
     position: relative;
     z-index: 1;
-    margin-bottom: 14px;
+    margin-bottom: 13px;
   }
   .el-stat-lbl {
     font-size: 9.5px;
@@ -371,7 +378,7 @@
     margin-bottom: 2px;
   }
   .el-stat-val {
-    font-size: 20px;
+    font-size: 19.5px;
     font-weight: 900;
     color: #fff;
     line-height: 1.1;
@@ -379,14 +386,14 @@
     transition: color .35s ease;
   }
 
-  /* ویژوال کارت ۱: نوار پیشرفت افقی با گوی نورانی */
+  /* ویژوال کارت ۱: نوار اسکن پینگ گیمینگ */
   .el-bar-track {
     position: relative;
     width: 100%;
-    height: 10px;
+    height: 9px;
     border-radius: 999px;
     background: rgba(255,255,255,0.08);
-    margin: 4px 0 10px;
+    margin: 4px 0 11px;
   }
   .el-bar-fill {
     height: 100%;
@@ -403,44 +410,73 @@
     left: -7px;
     top: 50%;
     transform: translateY(-50%);
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 0 14px 3px rgba(245,183,0,0.85);
+    box-shadow: 0 0 12px 2px rgba(245,183,0,0.8);
     transition: box-shadow 0.45s ease;
   }
   .el-item.live .el-bar-orb {
-    box-shadow: 0 0 14px 3px rgba(22,219,101,0.85);
+    box-shadow: 0 0 12px 2px rgba(22,219,101,0.85);
   }
 
-  /* ویژوال کارت ۲: جاده سه‌بعدی با پیکان نورانی */
-  .el-road-box {
+  /* ویژوال کارت ۲: تونل و مسیریابی گیمینگ (بجای جاده) */
+  .el-hop-box {
+    border-radius: 15px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    margin-bottom: 8px;
+  }
+  .el-hop-svg {
+    width: 100%;
+    height: 36px;
+    display: block;
+    overflow: visible;
+  }
+  .el-hop-pulse {
+    animation: hopSlide 1.5s linear infinite;
+  }
+  @keyframes hopSlide {
+    0% { stroke-dashoffset: 24; }
+    100% { stroke-dashoffset: 0; }
+  }
+  .el-hop-tags {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin: 2px 0 4px;
+    gap: 6px;
+    margin-top: 6px;
   }
-  .el-road-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    font-size: 10.5px;
-    color: #8e96a8;
-    min-width: 0;
+  .el-gtag {
+    flex: 1;
+    text-align: center;
+    padding: 3.5px 6px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.06);
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #c8d0e0;
+    font-family: ui-monospace, "Vazirmatn", sans-serif;
+    white-space: nowrap;
   }
-  .el-road-meta strong { color: #eef1f7; font-weight: 800; }
-  .el-road-svg {
-    width: 108px;
-    height: 62px;
-    flex-shrink: 0;
+  .el-item.live .el-gtag.hi {
+    background: rgba(22,219,101,0.12);
+    border-color: rgba(22,219,101,0.28);
+    color: var(--green);
+  }
+  .el-gtag.hi {
+    background: rgba(245,183,0,0.12);
+    border-color: rgba(245,183,0,0.26);
+    color: var(--gold-soft);
   }
 
-  /* ویژوال کارت ۳: قوس نقطه‌چین */
+  /* ویژوال کارت ۳: قوس مسیر مستقیم بازی */
   .el-arc-svg {
     width: 100%;
-    height: 62px;
+    height: 58px;
     display: block;
     overflow: visible;
     margin: 2px 0 0;
@@ -456,7 +492,7 @@
   }
   .el-bottom-row strong { color: #e8ecf5; font-weight: 800; }
   .el-action-link {
-    padding: 4px 10px;
+    padding: 4px 11px;
     border-radius: 999px;
     background: rgba(255,82,82,0.16);
     color: #ff8f8f;
@@ -880,7 +916,7 @@
 </head>
 <body>
 
-<!-- ویجت تایم‌لاین سبک ویدیو -->
+<!-- ویجت تایم‌لاین گیمینگ -->
 <div id="elWidget" class="el-wrap"></div>
 
 <!-- نوار تب‌های شیشه‌ای -->
@@ -949,7 +985,7 @@ const ICONS = {
   keyGold: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffe082" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.2" cy="12" r="4.4"/><line x1="11.6" y1="12" x2="21.2" y2="12"/><line x1="17.8" y1="12" x2="17.8" y2="16.2"/><line x1="20.6" y1="12" x2="20.6" y2="15.3"/></svg>',
   crown: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#ffe082"><path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/><rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/></svg>',
   refresh: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
-  route: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>',
+  gamepad: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/></svg>',
   globe: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
 };
 
@@ -1049,10 +1085,41 @@ let searchOpen = false;
 let searchQuery = "";
 let modalOpen = false;
 
-// ===================== وضعیت ویجت تایم‌لاین (تعویض فقط دستی + مورف نرم) =====================
+// ===================== وضعیت ویجت تایم‌لاین گیمینگ (خودکار هر ۲ ثانیه) =====================
 let elExpanded = false;
-let elStep = 0; // 0: اسکن پینگ، 1: مسیریابی، 2: مسیر مستقیم
+let elStep = 0; // 0: اسکن پینگ، 1: تونل گیمینگ، 2: مسیر مستقیم
 let elDomReady = false;
+let elAutoTimers = [];
+let pendingServerTitle = "";
+
+function clearElAutoTimers() {
+  for (let i = 0; i < elAutoTimers.length; i++) clearTimeout(elAutoTimers[i]);
+  elAutoTimers = [];
+}
+
+function startElAutoSequence(targetSrvTitle) {
+  clearElAutoTimers();
+  if (targetSrvTitle) pendingServerTitle = targetSrvTitle;
+  elExpanded = true;
+  elStep = 0;
+  renderElWidget();
+
+  try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+
+  elAutoTimers.push(setTimeout(function() {
+    if (elExpanded) {
+      elStep = 1;
+      renderElWidget();
+    }
+  }, 2000));
+
+  elAutoTimers.push(setTimeout(function() {
+    if (elExpanded) {
+      elStep = 2;
+      renderElWidget();
+    }
+  }, 4000));
+}
 
 function ensureElWidgetDom() {
   if (elDomReady) return;
@@ -1064,12 +1131,12 @@ function ensureElWidgetDom() {
     '<div id="elClosedShell" class="el-closed-shell">' +
       '<div class="el-closed">' +
         '<div id="elCapGame" class="el-pill" onclick="openServerSheet(activeGameId || \'pubg\')">' +
-          '<span class="el-pill-lbl">بازی</span>' +
+          '<div id="elCapGameIco" class="el-pill-ico">' + ICONS.gamepad + '</div>' +
           '<span id="elCapGameVal" class="el-pill-val" dir="ltr" style="text-align:right">PUBG Mobile</span>' +
         '</div>' +
         '<button id="elGoBtn" class="el-go" type="button" onclick="onElGoTap()"><span>Go!</span></button>' +
         '<div id="elCapSrv" class="el-pill" onclick="openServerSheet(activeGameId || \'pubg\')">' +
-          '<span class="el-pill-lbl">به سرور</span>' +
+          '<div id="elCapSrvIco" class="el-pill-ico">' + ICONS.globe + '</div>' +
           '<span id="elCapSrvVal" class="el-pill-val" dir="ltr" style="text-align:right">خودکار</span>' +
         '</div>' +
       '</div>' +
@@ -1078,7 +1145,7 @@ function ensureElWidgetDom() {
     '<div id="elOpenShell" class="el-open-shell">' +
       '<div class="el-open">' +
 
-        /* آیتم ۲: مسیر مستقیم (بالاترین در پشته) */
+        /* آیتم ۲: مسیر مستقیم بازی (بالاترین در پشته) */
         '<div id="elNode2" class="el-item is-far" onclick="if(elStep!==2) setElStep(2)">' +
           '<div class="el-mini-view">' +
             '<span class="el-mini-r">' + ICONS.globe + '<span>مسیر مستقیم</span></span>' +
@@ -1087,20 +1154,20 @@ function ensureElWidgetDom() {
           '<div class="el-card-view">' +
             '<div class="el-head">' +
               '<span class="el-stage">' + ICONS.globe + '<span>مسیر مستقیم</span></span>' +
-              '<div id="elPct2" class="el-pct">92%</div>' +
+              '<div id="elPct2" class="el-pct">100%</div>' +
               '<div class="el-next-wrap"><button class="el-next-btn" type="button" onclick="event.stopPropagation();closeElWidget()">بستن</button></div>' +
             '</div>' +
             '<div class="el-stats">' +
               '<div><div class="el-stat-lbl">پینگ زنده</div><div id="elArcMs" class="el-stat-val" dir="ltr">آماده</div></div>' +
               '<div style="text-align:left"><div class="el-stat-lbl">سرور فعال</div><div id="elArcSrv" class="el-stat-val" style="font-size:17px" dir="ltr">خودکار</div></div>' +
             '</div>' +
-            '<svg class="el-arc-svg" viewBox="0 0 280 62">' +
-              '<path d="M 16 52 Q 140 -6 264 52" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.8" stroke-dasharray="3 5"/>' +
-              '<path id="elArcProgress" d="M 16 52 Q 100 10 176 26" fill="none" stroke="#f5b700" stroke-width="2.4" stroke-linecap="round"/>' +
-              '<circle id="elArcDot1" cx="16" cy="52" r="3.5" fill="#f5b700"/>' +
-              '<circle cx="264" cy="52" r="3.5" fill="rgba(255,255,255,0.45)"/>' +
-              '<circle id="elArcGlow" cx="176" cy="26" r="9" fill="#f5b700" opacity="0.22"/>' +
-              '<circle cx="176" cy="26" r="4" fill="#fff"/>' +
+            '<svg class="el-arc-svg" viewBox="0 0 280 58">' +
+              '<path d="M 16 48 Q 140 -6 264 48" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.8" stroke-dasharray="3 5"/>' +
+              '<path id="elArcProgress" d="M 16 48 Q 140 -6 264 48" fill="none" stroke="#f5b700" stroke-width="2.4" stroke-linecap="round"/>' +
+              '<circle id="elArcDot1" cx="16" cy="48" r="4" fill="#f5b700"/>' +
+              '<circle id="elArcDot2" cx="264" cy="48" r="4" fill="#f5b700"/>' +
+              '<circle id="elArcGlow" cx="140" cy="21" r="9" fill="#f5b700" opacity="0.22"/>' +
+              '<circle cx="140" cy="21" r="3.8" fill="#fff"/>' +
             '</svg>' +
             '<div class="el-bottom-row">' +
               '<span>اینترنت شما</span>' +
@@ -1110,38 +1177,41 @@ function ensureElWidgetDom() {
           '</div>' +
         '</div>' +
 
-        /* آیتم ۱: مسیریابی (میانی در پشته) */
+        /* آیتم ۱: تونل گیمینگ (بجای جاده ماشین) */
         '<div id="elNode1" class="el-item is-near" onclick="if(elStep!==1) setElStep(1)">' +
           '<div class="el-mini-view">' +
-            '<span class="el-mini-r">' + ICONS.route + '<span>مسیریابی</span></span>' +
-            '<span class="el-mini-l">بهینه‌سازی IP</span>' +
+            '<span class="el-mini-r">' + ICONS.gamepad + '<span>تونل گیمینگ</span></span>' +
+            '<span id="elMini1Val" class="el-mini-l" dir="ltr">UDP TURBO</span>' +
           '</div>' +
           '<div class="el-card-view">' +
             '<div class="el-head">' +
-              '<span class="el-stage">' + ICONS.route + '<span>مسیریابی</span></span>' +
-              '<div id="elPct1" class="el-pct">50%</div>' +
-              '<div class="el-next-wrap"><button class="el-next-btn" type="button" onclick="event.stopPropagation();setElStep(2)">مرحله بعد</button></div>' +
+              '<span class="el-stage">' + ICONS.gamepad + '<span>تونل گیمینگ</span></span>' +
+              '<div id="elPct1" class="el-pct">70%</div>' +
+              '<div class="el-next-wrap"><button class="el-next-btn" type="button" onclick="event.stopPropagation();closeElWidget()">بستن</button></div>' +
             '</div>' +
             '<div class="el-stats">' +
-              '<div><div class="el-stat-lbl">آی‌پی بهینه</div><div id="elRoadSrv" class="el-stat-val" style="font-size:18px" dir="ltr">خودکار</div></div>' +
-              '<div style="text-align:left"><div class="el-stat-lbl">پایداری مسیر</div><div id="elRoadStab" class="el-stat-val" dir="ltr">~96%</div></div>' +
+              '<div><div class="el-stat-lbl">گیت‌وی بهینه</div><div id="elHopSrv" class="el-stat-val" style="font-size:17.5px" dir="ltr">خودکار</div></div>' +
+              '<div style="text-align:left"><div class="el-stat-lbl">پایداری پکت</div><div id="elHopStab" class="el-stat-val" dir="ltr">99%</div></div>' +
             '</div>' +
-            '<div class="el-road-box">' +
-              '<div class="el-road-meta">' +
-                '<div>مبدا: <strong>اینترنت شما</strong></div>' +
-                '<div>مقصد: <strong id="elRoadDest" dir="ltr">خودکار</strong></div>' +
-                '<div>پینگ: <strong id="elRoadMs" dir="ltr" style="color:#f5b700">آماده</strong></div>' +
-              '</div>' +
-              '<svg class="el-road-svg" viewBox="0 0 110 64">' +
-                '<defs><linearGradient id="roadG" x1="0" y1="0" x2="0" y2="1">' +
-                  '<stop id="roadStop1" offset="0%" stop-color="#f5b700" stop-opacity="0.06"/>' +
-                  '<stop id="roadStop2" offset="100%" stop-color="#f5b700" stop-opacity="0.28"/>' +
-                '</linearGradient></defs>' +
-                '<polygon points="38,4 72,4 102,60 8,60" fill="url(#roadG)"/>' +
-                '<line x1="38" y1="4" x2="8" y2="60" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-linecap="round"/>' +
-                '<line x1="72" y1="4" x2="102" y2="60" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-linecap="round"/>' +
-                '<path id="elRoadArrow" d="M55 24 L67 48 L55 42 L43 48 Z" fill="#f5b700"/>' +
+            '<div class="el-hop-box">' +
+              '<svg class="el-hop-svg" viewBox="0 0 280 36">' +
+                '<line x1="28" y1="18" x2="140" y2="18" stroke="rgba(255,255,255,0.14)" stroke-width="2" stroke-linecap="round"/>' +
+                '<line x1="140" y1="18" x2="252" y2="18" stroke="rgba(255,255,255,0.14)" stroke-width="2" stroke-linecap="round"/>' +
+                '<line id="elHopPulse1" class="el-hop-pulse" x1="28" y1="18" x2="140" y2="18" stroke="#f5b700" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round"/>' +
+                '<line id="elHopPulse2" class="el-hop-pulse" x1="140" y1="18" x2="252" y2="18" stroke="#f5b700" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round"/>' +
+                '<circle id="elHopN1" cx="28" cy="18" r="7" fill="#12151e" stroke="#f5b700" stroke-width="2"/>' +
+                '<circle cx="28" cy="18" r="2.5" fill="#fff"/>' +
+                '<circle id="elHopN2Glow" cx="140" cy="18" r="13" fill="#f5b700" opacity="0.18"/>' +
+                '<circle id="elHopN2" cx="140" cy="18" r="8" fill="#12151e" stroke="#f5b700" stroke-width="2.2"/>' +
+                '<circle cx="140" cy="18" r="3" fill="#fff"/>' +
+                '<circle id="elHopN3" cx="252" cy="18" r="7" fill="#12151e" stroke="#f5b700" stroke-width="2"/>' +
+                '<circle cx="252" cy="18" r="2.5" fill="#fff"/>' +
               '</svg>' +
+              '<div class="el-hop-tags">' +
+                '<span class="el-gtag hi" dir="ltr">UDP GAMING</span>' +
+                '<span class="el-gtag" dir="ltr">0% LOSS</span>' +
+                '<span id="elHopMsTag" class="el-gtag hi" dir="ltr">ANTI-JITTER</span>' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -1155,14 +1225,14 @@ function ensureElWidgetDom() {
           '<div class="el-card-view">' +
             '<div class="el-head">' +
               '<span class="el-stage">' + ICONS.bolt + '<span>اسکن پینگ</span></span>' +
-              '<div id="elPct0" class="el-pct">12%</div>' +
-              '<div class="el-next-wrap"><button class="el-next-btn" type="button" onclick="event.stopPropagation();setElStep(1)">مرحله بعد</button></div>' +
+              '<div id="elPct0" class="el-pct">35%</div>' +
+              '<div class="el-next-wrap"><button class="el-next-btn" type="button" onclick="event.stopPropagation();closeElWidget()">بستن</button></div>' +
             '</div>' +
             '<div class="el-stats">' +
               '<div><div class="el-stat-lbl">تاخیر فعلی</div><div id="elScanMs" class="el-stat-val" dir="ltr">آماده</div></div>' +
-              '<div style="text-align:left"><div class="el-stat-lbl">وضعیت شبکه</div><div id="elScanStatus" class="el-stat-val" style="font-size:17px">در حال تست</div></div>' +
+              '<div style="text-align:left"><div class="el-stat-lbl">وضعیت شبکه</div><div id="elScanStatus" class="el-stat-val" style="font-size:17px">در حال اسکن</div></div>' +
             '</div>' +
-            '<div class="el-bar-track"><div id="elBarFill" class="el-bar-fill" style="width:24%"><div class="el-bar-orb"></div></div></div>' +
+            '<div class="el-bar-track"><div id="elBarFill" class="el-bar-fill" style="width:36%"><div class="el-bar-orb"></div></div></div>' +
             '<div class="el-bottom-row">' +
               '<span>بازی: <strong id="elScanGame" dir="ltr">PUBG Mobile</strong></span>' +
               '<span>سرور: <strong id="elScanSrv" dir="ltr">خودکار</strong></span>' +
@@ -1175,11 +1245,13 @@ function ensureElWidgetDom() {
 }
 
 function setElStep(idx) {
+  clearElAutoTimers();
   elStep = ((idx % 3) + 3) % 3;
   renderElWidget();
 }
 
 function closeElWidget() {
+  clearElAutoTimers();
   elExpanded = false;
   renderElWidget();
 }
@@ -1187,18 +1259,17 @@ function closeElWidget() {
 function onElGoTap() {
   const activeSrv = findServer(appState.activeId);
   if (activeSrv) {
+    clearElAutoTimers();
     elExpanded = true;
     elStep = 2;
     renderElWidget();
     return;
   }
-  elExpanded = true;
-  elStep = 0;
-  renderElWidget();
 
   const vipOn = !!(appState.vip && appState.vip.active);
   pendingConnectUntil = Date.now() + 7000;
   if (!activeGameId) setActiveGame("pubg");
+  startElAutoSequence("خودکار");
 
   if (native() && typeof native().smartTest === "function") {
     native().smartTest(vipOn);
@@ -1220,26 +1291,41 @@ function renderElWidget() {
   const activeSrv = findServer(appState.activeId);
   const isConnected = !!activeSrv;
   const g = findGame(activeGameId || "pubg");
-  const srvTitle = isConnected ? activeSrv.srv.title : "خودکار";
+  const gIco = getGameIcon(g);
+  const srvTitle = isConnected ? activeSrv.srv.title : (pendingServerTitle || "خودکار");
+  const srvFlag = isConnected ? (activeSrv.srv.flag || "") : "";
   const rawMs = isConnected ? getEffectivePing(activeSrv.srv, activeSrv.isVip) : null;
-  const msStr = rawMs ? (rawMs + " ms") : (isConnected ? "آنلاین" : "آماده");
+  const msStr = rawMs ? (rawMs + " ms") : (isConnected ? "آنلاین" : "در حال اسکن");
   const liveCls = isConnected ? " live" : "";
   const accent = isConnected ? "#16db65" : "#f5b700";
 
-  // حالت باز/بسته بدون حذف DOM (تا انیمیشن کاملاً نرم اجرا شود)
+  // حالت باز/بسته بدون حذف DOM
   const closedShell = document.getElementById("elClosedShell");
   const openShell = document.getElementById("elOpenShell");
   if (closedShell) closedShell.className = "el-closed-shell" + (elExpanded ? " hidden" : "");
   if (openShell) openShell.className = "el-open-shell" + (elExpanded ? " open" : "");
 
-  // آپدیت نوار بسته
+  // آپدیت نوار بسته (بدون متن ریز بالای اسم)
   const capGame = document.getElementById("elCapGame");
   const capSrv = document.getElementById("elCapSrv");
+  const capGameIco = document.getElementById("elCapGameIco");
+  const capSrvIco = document.getElementById("elCapSrvIco");
   const goBtn = document.getElementById("elGoBtn");
+
   if (capGame) capGame.className = "el-pill" + liveCls;
   if (capSrv) capSrv.className = "el-pill" + liveCls;
   setTxt("elCapGameVal", g.name);
   setTxt("elCapSrvVal", srvTitle);
+
+  if (capGameIco) {
+    const gHtml = gIco ? ('<img src="' + escHtml(gIco) + '" alt="">') : ICONS.gamepad;
+    if (capGameIco.innerHTML !== gHtml) capGameIco.innerHTML = gHtml;
+  }
+  if (capSrvIco) {
+    const sHtml = srvFlag ? ('<img src="' + escHtml(srvFlag) + '" alt="">') : ICONS.globe;
+    if (capSrvIco.innerHTML !== sHtml) capSrvIco.innerHTML = sHtml;
+  }
+
   if (goBtn) {
     goBtn.className = "el-go" + liveCls;
     const goHtml = isScanning
@@ -1248,7 +1334,7 @@ function renderElWidget() {
     if (goBtn.innerHTML !== goHtml) goBtn.innerHTML = goHtml;
   }
 
-  // کلاس‌های وضعیت ۳ آیتم پشته (مورف نرم و آهسته بین is-active / is-near / is-far)
+  // کلاس‌های وضعیت ۳ آیتم پشته
   const n0 = document.getElementById("elNode0");
   const n1 = document.getElementById("elNode1");
   const n2 = document.getElementById("elNode2");
@@ -1258,34 +1344,35 @@ function renderElWidget() {
 
   // آپدیت مقادیر کارت ۰ (اسکن پینگ)
   setTxt("elMini0Val", isConnected ? msStr : "مرحله ۱");
-  setTxt("elPct0", isConnected ? "100%" : (isScanning ? "36%" : "12%"));
+  setTxt("elPct0", isConnected ? "100%" : (isScanning ? "42%" : "35%"));
   setTxt("elScanMs", msStr);
-  setTxt("elScanStatus", isConnected ? "بهینه شد" : (isScanning ? "در حال تست" : "آماده"));
+  setTxt("elScanStatus", isConnected ? "بهینه شد" : "در حال اسکن");
   setTxt("elScanGame", g.name);
   setTxt("elScanSrv", srvTitle);
   const barFill = document.getElementById("elBarFill");
-  if (barFill) barFill.style.width = isConnected ? "92%" : (isScanning ? "52%" : "24%");
+  if (barFill) barFill.style.width = isConnected ? "94%" : (isScanning ? "58%" : "36%");
 
-  // آپدیت مقادیر کارت ۱ (مسیریابی)
-  setTxt("elPct1", isConnected ? "100%" : (isScanning ? "68%" : "50%"));
-  setTxt("elRoadSrv", srvTitle);
-  setTxt("elRoadStab", isConnected ? "99%" : "~96%");
-  setTxt("elRoadDest", srvTitle);
-  const roadMs = document.getElementById("elRoadMs");
-  if (roadMs) {
-    roadMs.textContent = msStr;
-    roadMs.style.color = accent;
-  }
-  const rStop1 = document.getElementById("roadStop1");
-  const rStop2 = document.getElementById("roadStop2");
-  const rArrow = document.getElementById("elRoadArrow");
-  if (rStop1) rStop1.setAttribute("stop-color", accent);
-  if (rStop2) rStop2.setAttribute("stop-color", accent);
-  if (rArrow) rArrow.setAttribute("fill", accent);
+  // آپدیت مقادیر کارت ۱ (تونل گیمینگ)
+  setTxt("elPct1", isConnected ? "100%" : "70%");
+  setTxt("elHopSrv", srvTitle);
+  setTxt("elHopStab", isConnected ? "99%" : "97%");
+  setTxt("elHopMsTag", rawMs ? (rawMs + " ms") : "ANTI-JITTER");
+  const hopP1 = document.getElementById("elHopPulse1");
+  const hopP2 = document.getElementById("elHopPulse2");
+  const hopN1 = document.getElementById("elHopN1");
+  const hopN2 = document.getElementById("elHopN2");
+  const hopN2G = document.getElementById("elHopN2Glow");
+  const hopN3 = document.getElementById("elHopN3");
+  if (hopP1) hopP1.setAttribute("stroke", accent);
+  if (hopP2) hopP2.setAttribute("stroke", accent);
+  if (hopN1) hopN1.setAttribute("stroke", accent);
+  if (hopN2) hopN2.setAttribute("stroke", accent);
+  if (hopN2G) hopN2G.setAttribute("fill", accent);
+  if (hopN3) hopN3.setAttribute("stroke", accent);
 
   // آپدیت مقادیر کارت ۲ (مسیر مستقیم)
   setTxt("elMini2Val", srvTitle);
-  setTxt("elPct2", isConnected ? "100%" : "92%");
+  setTxt("elPct2", isConnected ? "100%" : "96%");
   const arcMs = document.getElementById("elArcMs");
   if (arcMs) {
     arcMs.textContent = msStr;
@@ -1295,9 +1382,11 @@ function renderElWidget() {
   setTxt("elArcDest", srvTitle);
   const arcProg = document.getElementById("elArcProgress");
   const arcDot1 = document.getElementById("elArcDot1");
+  const arcDot2 = document.getElementById("elArcDot2");
   const arcGlow = document.getElementById("elArcGlow");
   if (arcProg) arcProg.setAttribute("stroke", accent);
   if (arcDot1) arcDot1.setAttribute("fill", accent);
+  if (arcDot2) arcDot2.setAttribute("fill", accent);
   if (arcGlow) arcGlow.setAttribute("fill", accent);
 
   const arcMid = document.getElementById("elArcMidSlot");
@@ -1632,6 +1721,9 @@ window.onNativeState = function(raw) {
     const prevTestingId = appState.testingServerId;
     appState = next;
 
+    if (appState.activeId) {
+      pendingServerTitle = "";
+    }
     if (wasConnected && !appState.activeId && Date.now() > pendingConnectUntil && !appState.isTestingPing) {
       setActiveGame("");
     }
@@ -1663,6 +1755,8 @@ window.onNativeState = function(raw) {
 
 function disconnectNow() {
   pendingConnectUntil = 0;
+  pendingServerTitle = "";
+  clearElAutoTimers();
   elExpanded = false;
   setActiveGame("");
   appState.activeId = null;
@@ -1723,9 +1817,7 @@ function selectAutoBest() {
   pendingConnectUntil = Date.now() + 7000;
   setActiveGame(sheetGameId);
   closeServerSheet();
-
-  elExpanded = true;
-  elStep = 0;
+  startElAutoSequence("خودکار");
 
   if (native() && typeof native().smartTest === "function") native().smartTest(vipOn);
   else {
@@ -1746,6 +1838,7 @@ function selectSheetServer(srvId, srvTitle, isVip) {
   } else {
     pendingConnectUntil = Date.now() + 7000;
     setActiveGame(sheetGameId);
+    startElAutoSequence(srvTitle);
     if (native()) native().connect(srvId, srvTitle, isVip);
     render();
   }
@@ -1853,9 +1946,11 @@ function clickServer(id, title, isVip) {
   if (isVip) regenVipPings(id);
   if (isVip && !(appState.vip && appState.vip.active)) { render(); openModal(); return; }
   if (appState.isTestingPing) return;
-  if (appState.activeId === id) disconnectNow();
-  else {
+  if (appState.activeId === id) {
+    disconnectNow();
+  } else {
     pendingConnectUntil = Date.now() + 7000;
+    startElAutoSequence(title);
     if (isVip) render();
     if (native()) native().connect(id, title, isVip);
   }
@@ -1865,6 +1960,8 @@ function runSmartTest() {
   if (appState.isTestingPing || appState.testingServerId) return;
   const isVip = activeTab === "vip";
   if (isVip) regenVipPings();
+  pendingConnectUntil = Date.now() + 7000;
+  startElAutoSequence("خودکار");
   if (native() && typeof native().smartTest === "function") native().smartTest(isVip);
 }
 
