@@ -5,42 +5,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   :root {
-    --bg: #090A0E;
-    --surface: #12141B;
-    --surface-2: #181B24;
-    --surface-3: #202430;
-    --line: rgba(255, 255, 255, 0.07);
-    --line-2: rgba(255, 255, 255, 0.12);
-    --text: #F4F6FA;
-    --muted: #868D9E;
-    --muted-2: #5E6576;
-
-    /* رنگ پویا (از تنظیمات برنامه تغییر می‌کند) */
-    --ac: #EAB308;
-    --ac-r: 234;
-    --ac-g: 179;
-    --ac-b: 8;
-    --ac-ink: #090A0E;
-
-    --live: #16DB65;
-    --live-r: 22;
-    --live-g: 219;
-    --live-b: 101;
-    --gold: #F5B700;
-    --gold-soft: #FFE082;
-    --red: #FF5252;
+    --ac: #f5b700;
+    --ac-r: 245;
+    --ac-g: 183;
+    --ac-b: 0;
+    --ac-bright: #ffe082;
+    --ac-deep: #9e7300;
+    --ok: #14f172;
+    --gold: #f5b700;
+    --gold-soft: #ffe082;
+    --red: #ff4d5a;
+    --bg: #050709;
+    --text: #f4f7f6;
+    --muted: #8c9995;
+    --line-dim: rgba(255, 255, 255, 0.08);
   }
-
   * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
     -webkit-user-select: none;
   }
-
   html, body {
     margin: 0;
     padding: 0;
@@ -51,759 +39,709 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
-
   body {
-    padding: 12px 16px 138px;
+    padding: 10px 14px 128px;
+    position: relative;
+    background:
+      radial-gradient(ellipse 88% 30% at 50% 24%, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.22) 0%, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.06) 48%, transparent 76%),
+      radial-gradient(circle at 8% 24%, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.14), transparent 36%),
+      radial-gradient(circle at 92% 24%, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.14), transparent 36%),
+      linear-gradient(180deg, #070a0d 0%, #040608 48%, #06080b 100%);
+    transition: background .35s ease;
   }
-
-  .wrap {
-    max-width: 450px;
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.032) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(circle at 50% 28%, rgba(0,0,0,0.8), transparent 76%);
+    -webkit-mask-image: radial-gradient(circle at 50% 28%, rgba(0,0,0,0.8), transparent 76%);
+  }
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 460px;
     margin: 0 auto;
   }
 
-  .num {
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: "tnum";
-  }
-
-  /* ===================== پیام کوتاه ===================== */
-  .toast {
+  /* ===================== پیام شناور ===================== */
+  .bp-toast {
     position: fixed;
     top: 14px;
     left: 50%;
-    transform: translate(-50%, -16px);
+    transform: translate(-50%, -18px);
     z-index: 1200;
-    padding: 8px 15px;
-    border-radius: 12px;
-    background: #1B1F2A;
-    border: 1px solid var(--line-2);
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(10, 14, 18, 0.96);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.58);
     color: #fff;
     font-size: 11.5px;
-    font-weight: 700;
+    font-weight: 800;
     white-space: nowrap;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6), 0 0 18px rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.22);
     opacity: 0;
     pointer-events: none;
-    transition: opacity .18s ease, transform .18s ease;
+    transition: opacity .2s ease, transform .2s ease;
   }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .bp-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  /* ===================== تب‌های بالای صفحه ===================== */
-  .seg-bar {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 4px;
-    padding: 4px;
-    border-radius: 14px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    margin-bottom: 16px;
+  /* ===================== استایل پایه کادرها ===================== */
+  .pro-card {
+    position: relative;
+    border-radius: 20px;
+    background:
+      linear-gradient(155deg, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.11) 0%, rgba(12, 16, 20, 0.90) 42%, rgba(8, 11, 14, 0.95) 100%);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.28);
+    box-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.52),
+      inset 0 1px 0 rgba(255, 255, 255, 0.11),
+      inset 0 -1px 0 rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.10);
+    overflow: hidden;
   }
-  .seg-btn {
-    height: 36px;
-    border-radius: 10px;
+  .pro-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16%;
+    right: 16%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.65), transparent);
+    pointer-events: none;
+  }
+
+  /* ===================== نوار ۳ تب بالا ===================== */
+  .top-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr 1fr;
+    align-items: center;
+    padding: 3.5px;
+    border-radius: 17px;
+    background: rgba(11, 15, 19, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 22px rgba(0,0,0,0.45);
+    margin-bottom: 12px;
+  }
+  .seg-tab {
+    height: 38px;
+    border-radius: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    font-size: 12px;
+    gap: 6px;
+    font-size: 12.5px;
     font-weight: 700;
-    color: var(--muted);
+    color: #9eaba6;
     cursor: pointer;
-    transition: background .16s ease, color .16s ease;
+    transition: all .2s ease;
     white-space: nowrap;
   }
-  .seg-btn.on {
-    background: var(--surface-3);
+  .seg-tab.on {
     color: #fff;
     font-weight: 800;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    background: linear-gradient(180deg, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.28) 0%, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.12) 100%);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.62);
+    box-shadow: 0 0 16px rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.24), inset 0 1px 0 rgba(255,255,255,0.22);
   }
-  .seg-btn.vip.on {
-    background: rgba(245, 183, 0, 0.14);
+  .seg-tab.vip.on {
     color: var(--gold-soft);
+    background: linear-gradient(180deg, rgba(245, 183, 0, 0.26) 0%, rgba(145, 100, 6, 0.22) 100%);
+    border: 1px solid rgba(245, 183, 0, 0.62);
+    box-shadow: 0 0 16px rgba(245, 183, 0, 0.22), inset 0 1px 0 rgba(255,255,255,0.20);
   }
 
-  /* ===================== بخش اتصال مرکزی (تک‌تایم و مینیمال) ===================== */
-  .connect-hero {
-    position: relative;
-    border-radius: 22px;
-    padding: 18px 16px 16px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    margin-bottom: 12px;
-    overflow: hidden;
-  }
-  .connect-hero::before {
-    content: "";
-    position: absolute;
-    top: -40px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 240px;
-    height: 150px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.16), transparent 72%);
-    pointer-events: none;
-    transition: background .3s ease;
-  }
-  .connect-hero.live::before {
-    background: radial-gradient(circle, rgba(var(--live-r), var(--live-g), var(--live-b), 0.18), transparent 72%);
-  }
-
-  .hero-top {
-    position: relative;
-    z-index: 1;
+  /* ===================== کارت برند و وضعیت بالا ===================== */
+  .brand-status-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    gap: 10px;
+    padding: 11px 13px;
+    margin-bottom: 16px;
   }
-  .status-chip {
-    display: inline-flex;
+  .brand-right {
+    display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    font-size: 11px;
-    font-weight: 700;
-    color: #CBD2E0;
-  }
-  .status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--muted-2);
-    flex-shrink: 0;
-  }
-  .status-chip.live {
-    background: rgba(22, 219, 101, 0.10);
-    border-color: rgba(22, 219, 101, 0.28);
-    color: var(--live);
-  }
-  .status-chip.live .status-dot {
-    background: var(--live);
-    box-shadow: 0 0 0 0 rgba(22, 219, 101, 0.65);
-    animation: dotPulse 1.8s infinite;
-  }
-  @keyframes dotPulse {
-    0% { box-shadow: 0 0 0 0 rgba(22, 219, 101, 0.65); }
-    70% { box-shadow: 0 0 0 7px rgba(22, 219, 101, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(22, 219, 101, 0); }
-  }
-  .dns-type-tag {
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--muted);
-    letter-spacing: 0.4px;
-    direction: ltr;
-  }
-
-  /* دکمه سخت‌افزاری اتصال */
-  .dial-stage {
+    gap: 10px;
     position: relative;
     z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 4px 0 8px;
   }
-  .dial-well {
-    position: relative;
-    width: 152px;
-    height: 152px;
-    border-radius: 50%;
-    background: #0B0D12;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.75);
+  .brand-logo-wrap {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.13);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.36);
+    box-shadow: 0 0 14px rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.22);
+    flex-shrink: 0;
+  }
+  .brand-logo-svg {
+    width: 24px;
+    height: 24px;
+    color: var(--ac);
+  }
+  .brand-title {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    color: #fff;
+    line-height: 1.15;
+    direction: ltr;
+    text-align: left;
+  }
+  .brand-sub {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ac-bright);
+    margin-top: 2px;
+    direction: ltr;
+    text-align: left;
+  }
+  .status-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+  .status-ready-row { display: flex; align-items: center; gap: 8px; }
+  .shield-badge {
+    width: 30px; height: 30px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.12);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.30);
+    color: var(--ac); flex-shrink: 0;
+  }
+  .status-ready-title { font-size: 12px; font-weight: 800; color: #fff; line-height: 1.25; }
+  .status-ready-sub { font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  .connected-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px 4px 8px;
+    border-radius: 999px;
+    background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.18);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.62);
+    box-shadow: 0 0 14px rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.22);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .connected-pill-check {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--ac); color: #05120a;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .timer-row {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 11.5px; font-weight: 700; color: #cbd8d2; padding-left: 3px;
+  }
+
+  /* ===================== بخش مرکزی: گوی اتصال و دو کارت کناری ===================== */
+  .hero-stage {
+    display: grid;
+    grid-template-columns: 88px 1fr 88px;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 18px;
+    position: relative;
+  }
+  .hero-stage::before {
+    content: "";
+    position: absolute;
+    left: -14px; right: -14px; top: 50%; height: 124px;
+    transform: translateY(-50%);
+    background: radial-gradient(ellipse 64% 56% at 50% 50%, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.24), transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .side-metric {
+    position: relative;
+    z-index: 1;
+    border-radius: 18px;
+    padding: 13px 6px 12px;
+    text-align: center;
+    background: linear-gradient(175deg, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.10) 0%, rgba(10, 14, 18, 0.92) 55%, rgba(7, 10, 13, 0.96) 100%);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.28);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.10);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .side-metric-ico {
+    width: 30px; height: 30px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.13);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.25);
+    color: var(--ac);
+    filter: drop-shadow(0 0 6px rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.45));
+  }
+  .side-metric-lbl { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .side-metric-val {
+    font-size: 14.5px; font-weight: 900; color: #fff;
+    direction: ltr; font-family: ui-monospace, system-ui, sans-serif;
+  }
+
+  /* دکمه مرکزی */
+  .orb-wrap {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center; padding: 4px 0;
+  }
+  .power-orb {
+    position: relative;
+    width: 168px; height: 168px; border-radius: 50%;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: transform .14s ease;
+  }
+  .power-orb:active { transform: scale(0.94); }
+  .orb-halo {
+    position: absolute; inset: -12px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.30) 0%, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.08) 54%, transparent 72%);
+    animation: orbBreathe 2.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes orbBreathe {
+    0%, 100% { transform: scale(0.95); opacity: 0.78; }
+    50% { transform: scale(1.06); opacity: 1; }
+  }
+  .orb-ring-outer {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 1.5px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.34);
+    box-shadow: 0 0 26px rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.22);
+  }
+  .orb-ring-spin {
+    position: absolute; inset: 5px; border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.04) 0deg,
+      rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.95) 75deg,
+      rgba(255, 255, 255, 0.92) 105deg,
+      rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.14) 165deg,
+      rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.04) 220deg,
+      rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.72) 295deg,
+      rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.04) 360deg
+    );
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6.5px), #000 calc(100% - 5.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 6.5px), #000 calc(100% - 5.5px));
+    animation: spinRing 4.5s linear infinite;
+    filter: drop-shadow(0 0 7px rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.8));
+  }
+  .power-orb.scanning .orb-ring-spin { animation-duration: 1.1s; }
+  @keyframes spinRing { to { transform: rotate(360deg); } }
+  .orb-core {
+    position: relative;
+    width: 136px; height: 136px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 26%, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.24) 0%, #090e12 62%, #05080a 100%);
+    border: 2px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.65);
+    box-shadow: inset 0 0 24px rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.25), 0 0 24px rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.30);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 10px;
+  }
+  .orb-power-ico { color: #fff; filter: drop-shadow(0 0 10px rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.5)); margin-bottom: 4px; }
+  .orb-ready-txt { font-size: 11.5px; font-weight: 800; color: #ebf3ef; line-height: 1.4; }
+  .orb-arrows { color: var(--ac); margin-top: 2px; animation: bounceDown 1.4s ease-in-out infinite; }
+  @keyframes bounceDown {
+    0%, 100% { transform: translateY(0); opacity: 0.7; }
+    50% { transform: translateY(3px); opacity: 1; }
+  }
+  .orb-gamepad-ico { color: var(--ac-bright); filter: drop-shadow(0 0 10px rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.7)); margin-bottom: 2px; }
+  .orb-ping-row { display: flex; align-items: baseline; justify-content: center; gap: 3px; direction: ltr; line-height: 1.05; }
+  .orb-ping-num { font-size: 31px; font-weight: 900; color: #fff; font-family: ui-monospace, system-ui, sans-serif; }
+  .orb-ping-unit { font-size: 15px; font-weight: 800; color: var(--ac); }
+  .orb-drop-pct { margin-top: 2px; font-size: 12.5px; font-weight: 900; color: var(--ac-bright); direction: ltr; }
+
+  /* ===================== بنر حالت گیم بوستر ===================== */
+  .boost-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    background: linear-gradient(95deg, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.16) 0%, rgba(11, 15, 19, 0.94) 52%, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.14) 100%);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.45);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255,255,255,0.12);
     cursor: pointer;
     transition: transform .12s ease;
   }
-  .dial-well:active { transform: scale(0.96); }
+  .boost-banner:active { transform: scale(0.985); }
+  .banner-rocket {
+    width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.14);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.30);
+    color: var(--ac-bright);
+    filter: drop-shadow(0 0 8px rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.5));
+  }
+  .banner-center { flex: 1; text-align: right; min-width: 0; }
+  .banner-title { font-size: 13.5px; font-weight: 900; color: #fff; }
+  .banner-sub { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .banner-chev {
+    width: 32px; height: 32px; border-radius: 10px;
+    background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.12);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.28);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ac); flex-shrink: 0;
+  }
+  .toggle-pill {
+    width: 50px; height: 28px; border-radius: 999px; padding: 3px;
+    background: linear-gradient(90deg, var(--ac), var(--ac-bright));
+    box-shadow: 0 0 14px rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.48);
+    display: flex; align-items: center; justify-content: flex-start; flex-shrink: 0;
+  }
+  .toggle-knob {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; color: #05120a;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+  }
 
-  .dial-track {
-    position: absolute;
-    inset: 8px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.05);
+  /* ===================== کارت بازی‌های محبوب ===================== */
+  .games-strip-card {
+    padding: 13px 12px 12px;
+    margin-bottom: 14px;
   }
-  .dial-arc {
-    position: absolute;
-    inset: 8px;
-    border-radius: 50%;
-    background: conic-gradient(
-      from 0deg,
-      transparent 0deg,
-      rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.15) 180deg,
-      var(--ac) 340deg,
-      transparent 360deg
-    );
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-    mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-    animation: dialSpin 3.6s linear infinite;
+  .games-strip-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 11px; padding: 0 2px;
   }
-  .connect-hero.live .dial-arc {
-    background: conic-gradient(
-      from 0deg,
-      transparent 0deg,
-      rgba(var(--live-r), var(--live-g), var(--live-b), 0.22) 150deg,
-      var(--live) 340deg,
-      transparent 360deg
-    );
-    animation-duration: 5.2s;
+  .games-strip-title { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; color: #fff; }
+  .games-strip-title svg { color: var(--ac); }
+  .games-all-link {
+    font-size: 11px; font-weight: 800; color: var(--ac-bright);
+    background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.12);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.25);
+    padding: 3px 10px; border-radius: 999px; cursor: pointer;
   }
-  .dial-well.busy .dial-arc { animation-duration: 0.9s; }
-  @keyframes dialSpin { to { transform: rotate(360deg); } }
-
-  .dial-core {
-    position: relative;
-    width: 118px;
-    height: 118px;
-    border-radius: 50%;
-    background: linear-gradient(160deg, #1B1F2A 0%, #11141B 100%);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  .pop-games-row {
+    display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding: 2px 1px;
+  }
+  .pop-games-row::-webkit-scrollbar { display: none; }
+  .pop-item {
+    flex: 0 0 68px;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: transform .12s ease;
+  }
+  .pop-item:active { transform: scale(0.93); }
+  .pop-tile {
+    position: relative;
+    width: 64px; height: 64px;
+    border-radius: 17px;
+    overflow: hidden;
+    background: #0c1216;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .pop-item.active .pop-tile {
+    border-color: var(--ac);
+    box-shadow: 0 0 14px rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.50);
+  }
+  .pop-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pop-tile-fallback {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 900; color: var(--ac-bright);
+    background: radial-gradient(circle at 50% 35%, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.24), #080d11);
+  }
+  .pop-active-dot {
+    position: absolute; top: 5px; right: 5px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--ac); border: 1.5px solid #04080a;
+    box-shadow: 0 0 8px var(--ac);
+  }
+  .pop-name {
+    width: 100%;
+    text-align: center;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #c5d1cd;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    direction: ltr;
+  }
+  .pop-item.active .pop-name { color: var(--ac-bright); }
+
+  /* ===================== نوار پایینی سه‌بخشی DNS ===================== */
+  .info-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.15fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .info-pill-card {
+    position: relative;
+    border-radius: 17px;
+    padding: 11px 9px;
+    background: linear-gradient(165deg, rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.09) 0%, rgba(10, 14, 18, 0.94) 100%);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.26);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255,255,255,0.09);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .info-pill-card.clickable {
+    cursor: pointer;
+    border-color: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.42);
+  }
+  .info-pill-card.clickable:active { transform: scale(0.96); }
+  .info-top-row {
+    display: flex;
     align-items: center;
     justify-content: center;
     gap: 4px;
-  }
-  .connect-hero.live .dial-core {
-    border-color: rgba(22, 219, 101, 0.35);
-    background: linear-gradient(160deg, #13221B 0%, #0E1513 100%);
-  }
-  .dial-power-ico {
-    color: var(--ac);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .dial-cta-lbl {
-    font-size: 11.5px;
-    font-weight: 800;
-    color: #DCE1EC;
-  }
-  .dial-ms-row {
-    display: flex;
-    align-items: baseline;
-    gap: 3px;
-    direction: ltr;
-    line-height: 1;
-  }
-  .dial-ms-val {
-    font-size: 31px;
-    font-weight: 900;
-    color: #fff;
-    letter-spacing: -0.5px;
-  }
-  .dial-ms-unit {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--live);
-  }
-  .dial-sub-lbl {
-    font-size: 10px;
-    font-weight: 700;
     color: var(--muted);
-  }
-
-  /* ردیف انتخاب مسیر زیر دکمه اتصال */
-  .route-strip {
-    position: relative;
-    z-index: 1;
-    margin-top: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    cursor: pointer;
-    transition: border-color .15s ease, background .15s ease;
-  }
-  .route-strip:active { background: var(--surface-3); }
-  .route-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-    flex: 1;
-  }
-  .route-flag {
-    width: 34px;
-    height: 23px;
-    border-radius: 5px;
-    overflow: hidden;
-    background: var(--surface-3);
-    border: 1px solid rgba(255,255,255,0.10);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 800;
-    color: var(--muted);
-    flex-shrink: 0;
-  }
-  .route-flag img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .route-info { min-width: 0; }
-  .route-name {
-    font-size: 13px;
-    font-weight: 800;
-    color: #fff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .route-meta {
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-top: 1px;
-  }
-  .route-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-  .route-ping {
-    padding: 3px 8px;
-    border-radius: 7px;
-    background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.12);
-    color: var(--ac);
-    font-size: 11px;
-    font-weight: 800;
-    direction: ltr;
-  }
-  .connect-hero.live .route-ping {
-    background: rgba(22, 219, 101, 0.12);
-    color: var(--live);
-  }
-  .route-chev {
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-  }
-
-  /* ===================== کارت نمودار زنده ===================== */
-  .card {
-    border-radius: 18px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    padding: 14px;
-    margin-bottom: 12px;
-  }
-  .card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-  }
-  .card-title {
-    font-size: 13px;
-    font-weight: 800;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .card-title-sub {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--muted);
-  }
-  .chart-live-read {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 800;
-    color: #fff;
-    direction: ltr;
-  }
-  .chart-box {
-    position: relative;
-    height: 92px;
-    border-radius: 12px;
-    background: #0C0E13;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 6px 8px 6px 6px;
-    display: flex;
-    align-items: stretch;
-    gap: 6px;
-    direction: ltr;
-    overflow: hidden;
-  }
-  .y-axis {
-    width: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
     font-size: 9.5px;
     font-weight: 700;
-    color: var(--muted-2);
-    padding: 2px 0;
   }
-  .chart-svg-slot {
-    flex: 1;
-    position: relative;
-  }
-  .chart-svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .chart-empty-txt {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted-2);
-    direction: rtl;
-  }
-
-  .telemetry-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin-top: 11px;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
-  }
-  .t-cell {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    position: relative;
-  }
-  .t-cell + .t-cell::before {
-    content: "";
-    position: absolute;
-    right: 0;
-    top: 4px;
-    bottom: 4px;
-    width: 1px;
-    background: var(--line);
-  }
-  .t-lbl { font-size: 10px; font-weight: 600; color: var(--muted); }
-  .t-val { font-size: 12.5px; font-weight: 800; color: #fff; direction: ltr; }
-
-  /* ===================== ردیف بازی‌های سریع ===================== */
-  .link-btn {
+  .info-top-row svg { color: var(--ac); flex-shrink: 0; }
+  .info-val {
     font-size: 11.5px;
-    font-weight: 700;
-    color: var(--ac);
-    cursor: pointer;
-    padding: 2px 4px;
-  }
-  .games-row {
-    display: flex;
-    gap: 11px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 2px 1px;
-  }
-  .games-row::-webkit-scrollbar { display: none; }
-  .game-tile {
-    flex: 0 0 64px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    transition: transform .1s ease;
-  }
-  .game-tile:active { transform: scale(0.93); }
-  .game-ico-box {
-    position: relative;
-    width: 58px;
-    height: 58px;
-    border-radius: 15px;
-    overflow: hidden;
-    background: var(--surface-2);
-    border: 1.5px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
     font-weight: 900;
-    color: var(--muted);
-    transition: border-color .15s ease;
-  }
-  .game-tile.on .game-ico-box {
-    border-color: var(--ac);
-  }
-  .game-ico-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .game-on-dot {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--live);
-    border: 1.5px solid #090A0E;
-  }
-  .game-tile-lbl {
-    width: 100%;
-    text-align: center;
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    direction: ltr;
-  }
-  .game-tile.on .game-tile-lbl { color: #fff; font-weight: 800; }
-
-  /* ===================== نوار اطلاعات DNS پایین ===================== */
-  .meta-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .meta-box {
-    border-radius: 16px;
-    padding: 12px 13px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .meta-box.clickable { cursor: pointer; }
-  .meta-box.clickable:active { background: var(--surface-2); }
-  .meta-lbl { font-size: 10.5px; font-weight: 600; color: var(--muted); }
-  .meta-val {
-    font-size: 12.5px;
-    font-weight: 800;
     color: #fff;
-    margin-top: 2px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .meta-ico {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    color: var(--ac);
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
+    gap: 5px;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+  .mini-dot-ac {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--ac); box-shadow: 0 0 8px var(--ac); flex-shrink: 0;
+  }
+  .mini-badge-ok {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--ac); color: #05120a;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .mini-badge-off {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: rgba(255, 77, 90, 0.22); color: #ff7a84;
+    border: 1px solid rgba(255, 77, 90, 0.5);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 9px; flex-shrink: 0;
+  }
+  .route-flag {
+    width: 19px; height: 13px; border-radius: 3px; overflow: hidden;
+    display: inline-block; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.16);
+  }
+  .route-flag img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .route-chev {
+    width: 16px; height: 16px; border-radius: 5px;
+    background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.16);
+    color: var(--ac);
+    display: inline-flex; align-items: center; justify-content: center;
   }
 
-  /* ===================== تب بازی‌ها و جست‌وجو ===================== */
-  .search-box {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    height: 44px;
-    padding: 0 13px;
-    border-radius: 13px;
-    background: var(--surface);
-    border: 1px solid var(--line-2);
+  /* ===================== تب بازی‌ها و سرورها ===================== */
+  .sec-row { display: flex; align-items: center; justify-content: space-between; margin: 6px 4px 10px; }
+  .sec-title { font-size: 13.5px; font-weight: 800; color: #fff; }
+  .sec-sub { font-size: 11px; font-weight: 700; color: var(--muted); }
+
+  .search-wrap {
+    display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 14px;
+    border-radius: 15px; background: rgba(11, 16, 20, 0.9);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.34);
     margin-bottom: 12px;
   }
-  .search-box svg { color: var(--muted); flex-shrink: 0; }
+  .search-wrap svg { color: var(--ac); flex-shrink: 0; }
   .search-inp {
-    flex: 1;
-    border: none;
-    background: transparent;
-    color: #fff;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    outline: none;
-    user-select: text;
-    -webkit-user-select: text;
+    flex: 1; border: none; background: transparent; color: #fff;
+    font-family: inherit; font-size: 13px; font-weight: 600; outline: none;
+    user-select: text; -webkit-user-select: text;
   }
-  .search-inp::placeholder { color: var(--muted-2); }
-  .search-clear {
+  .search-inp::placeholder { color: #6e7d78; }
+  .search-x {
     width: 22px; height: 22px; border-radius: 50%;
-    background: rgba(255,255,255,0.08); color: #CBD2E0;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; cursor: pointer;
+    background: rgba(255,255,255,0.1); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 11px; cursor: pointer;
   }
 
-  .list-card {
-    border-radius: 18px;
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--line);
+  .srv-group {
+    border-radius: 18px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(12, 17, 21, 0.9) 0%, rgba(7, 10, 13, 0.95) 100%);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.28);
     margin-bottom: 14px;
   }
-  .list-row {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 11px 13px;
-    border-bottom: 1px solid var(--line);
-    cursor: pointer;
+  .srv-group-row {
+    display: flex; align-items: center; gap: 11px; padding: 12px 13px;
+    border-bottom: 1px solid rgba(255,255,255,0.06); cursor: pointer;
   }
-  .list-row:last-child { border-bottom: none; }
-  .list-row:active { background: var(--surface-2); }
-  .list-row.active { background: rgba(22, 219, 101, 0.07); }
-  .g-ico {
-    width: 44px; height: 44px; border-radius: 12px; overflow: hidden; flex-shrink: 0;
-    background: var(--surface-2); border: 1px solid var(--line);
+  .srv-group-row:last-child { border-bottom: none; }
+  .srv-group-row.active { background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.13); }
+  .srv-flag {
+    width: 38px; height: 25px; border-radius: 6px; overflow: hidden; flex-shrink: 0;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
     display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 900; color: var(--muted);
+    font-size: 10.5px; font-weight: 800; color: var(--gold-soft);
   }
-  .g-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .row-body { flex: 1; min-width: 0; }
-  .row-title { font-size: 13.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row-sub.live { color: var(--live); font-weight: 700; }
-  .pin-btn {
-    width: 30px; height: 30px; border-radius: 9px;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--muted-2); cursor: pointer; flex-shrink: 0;
-  }
-  .pin-btn.on { color: var(--ac); background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.12); }
-  .pill-cta {
-    height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2);
-    background: var(--surface-2); color: #fff; font-family: inherit;
-    font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0;
-  }
-  .pill-cta.on { background: rgba(22, 219, 101, 0.14); border-color: rgba(22, 219, 101, 0.4); color: var(--live); }
+  .srv-flag img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .srv-group-info { flex: 1; min-width: 0; }
+  .srv-group-name { font-size: 13.5px; font-weight: 800; color: #fff; }
+  .srv-group-row.vip .srv-group-name { color: var(--gold-soft); }
+  .srv-group-row.active .srv-group-name { color: var(--ac-bright); }
+  .srv-group-sub { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
 
-  /* ===================== VIP ===================== */
-  .vip-box {
-    border-radius: 20px;
-    padding: 16px;
-    background: linear-gradient(155deg, #191610 0%, #12141B 65%);
-    border: 1px solid rgba(245, 183, 0, 0.36);
-    margin-bottom: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
+  .ping-badge {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3.5px 8px; border-radius: 8px;
+    font-size: 10.5px; font-weight: 800; font-family: ui-monospace, monospace;
+    background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.14); color: var(--ac-bright); white-space: nowrap;
+  }
+  .ping-badge.mid { background: rgba(245, 183, 0, 0.15); color: var(--gold-soft); }
+  .ping-badge.bad { background: rgba(255, 77, 90, 0.15); color: #ff8a92; }
+  .radio-dot {
+    width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+    border: 1.8px solid #4d5d58; display: flex; align-items: center; justify-content: center;
+  }
+  .radio-dot.on { border-color: var(--ac); }
+  .radio-dot.on::after {
+    content: ""; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--ac); box-shadow: 0 0 8px var(--ac);
+  }
+  .radio-dot.lock { border: none; background: rgba(245,183,0,0.16); color: var(--gold-soft); width: 25px; height: 25px; }
+
+  .game-list {
+    border-radius: 18px; overflow: hidden;
+    background: rgba(10, 14, 18, 0.9);
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.26);
+  }
+  .game-item {
+    display: flex; align-items: center; gap: 12px; padding: 11px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.06); cursor: pointer;
+  }
+  .game-item:last-child { border-bottom: none; }
+  .game-item.live { background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.10); }
+  .g-icon {
+    width: 48px; height: 48px; border-radius: 13px; overflow: hidden; flex-shrink: 0;
+    background: #10161c; border: 1px solid rgba(255,255,255,0.11);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; color: var(--ac-bright);
+  }
+  .game-item.live .g-icon { border-color: var(--ac); }
+  .g-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .g-body { flex: 1; min-width: 0; }
+  .g-title { font-size: 13.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .g-desc { font-size: 10.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .g-srv-tag { color: var(--ac-bright); font-weight: 700; }
+  .g-action {
+    flex-shrink: 0; height: 31px; padding: 0 13px; border-radius: 999px;
+    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.42);
+    background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.12);
+    color: var(--ac-bright); font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+  .g-action.on { background: var(--ac); color: #05120a; border-color: var(--ac); }
+
+  /* کارت VIP */
+  .vip-card-hero {
+    border-radius: 20px; padding: 16px; margin-bottom: 14px;
+    background: linear-gradient(145deg, rgba(36, 28, 10, 0.92) 0%, rgba(12, 16, 20, 0.95) 100%);
+    border: 1px solid rgba(245, 183, 0, 0.56);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.5), 0 0 20px rgba(245,183,0,0.12);
+    display: flex; flex-direction: column; gap: 13px;
   }
   .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .row-inline { display: flex; align-items: center; gap: 9px; }
-  .crown-ico {
+  .row { display: flex; align-items: center; gap: 9px; }
+  .crown-box {
     width: 40px; height: 40px; border-radius: 12px;
-    background: rgba(245, 183, 0, 0.14);
-    border: 1px solid rgba(245, 183, 0, 0.35);
-    color: var(--gold-soft);
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    background: rgba(245,183,0,0.16); border: 1px solid rgba(245,183,0,0.5);
+    color: var(--gold-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
-  .btn-row { display: flex; gap: 8px; }
-  .btn-primary {
-    flex: 1.1; height: 42px; border-radius: 12px; border: none;
-    background: var(--gold); color: #090A0E;
+  .btn-row { display: flex; gap: 9px; }
+  .btn-gold {
+    flex: 1.1; height: 41px; border-radius: 13px; border: none;
+    background: linear-gradient(90deg, #f5b700, #ffd54f); color: #0a0c0a;
     font-family: inherit; font-size: 12.5px; font-weight: 900;
     display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
   }
-  .btn-ghost {
-    flex: 1; height: 42px; border-radius: 12px;
-    background: var(--surface-2); border: 1px solid var(--line-2); color: #fff;
+  .btn-outline-gold {
+    flex: 1; height: 41px; border-radius: 13px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(245,183,0,0.5); color: var(--gold-soft);
     font-family: inherit; font-size: 12px; font-weight: 800;
     display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
   }
   .btn-danger {
-    height: 42px; padding: 0 14px; border-radius: 12px; border: none;
-    background: rgba(255, 82, 82, 0.13); color: #FF8A8A;
+    height: 41px; padding: 0 14px; border-radius: 13px; border: none;
+    background: rgba(255, 77, 90, 0.14); color: #ff8a92;
     font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
   }
 
-  .srv-ping {
-    padding: 3px 8px; border-radius: 7px; font-size: 11px; font-weight: 800;
-    background: rgba(22, 219, 101, 0.11); color: var(--live); direction: ltr; white-space: nowrap;
-  }
-  .srv-ping.mid { background: rgba(245, 183, 0, 0.12); color: var(--gold-soft); }
-  .srv-ping.bad { background: rgba(255, 82, 82, 0.12); color: #FF8A8A; }
-  .radio {
-    width: 19px; height: 19px; border-radius: 50%; flex-shrink: 0;
-    border: 1.8px solid #4A5162; display: flex; align-items: center; justify-content: center;
-  }
-  .radio.on { border-color: var(--live); }
-  .radio.on::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--live); }
-  .radio.lock { border: none; background: rgba(245, 183, 0, 0.14); color: var(--gold-soft); width: 24px; height: 24px; }
-
-  /* ===================== شیت انتخاب سرور ===================== */
-  .sheet-bg {
+  /* ===================== پنجره کشویی انتخاب سرور ===================== */
+  .srv-sheet-backdrop {
     position: fixed; inset: 0; z-index: 985;
-    background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(5px);
     display: none; align-items: flex-end; justify-content: center;
   }
-  .sheet-bg.open { display: flex; }
-  .sheet {
-    width: 100%; max-width: 450px; max-height: 82vh; overflow-y: auto;
-    border-radius: 22px 22px 0 0;
-    background: #12141B;
-    border-top: 1px solid var(--line-2);
-    padding: 10px 16px 104px;
-    animation: sheetRise .18s ease-out;
+  .srv-sheet-backdrop.open { display: flex; }
+  .srv-sheet {
+    width: 100%; max-width: 460px; max-height: 82vh; overflow-y: auto;
+    border-radius: 24px 24px 0 0;
+    background: #0a0e12;
+    border-top: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.55);
+    padding: 10px 16px 110px;
+    animation: sheetUp .2s ease-out;
   }
-  @keyframes sheetRise { from { transform: translateY(28px); opacity: 0.4; } to { transform: translateY(0); opacity: 1; } }
-  .sheet-bar { width: 38px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.18); margin: 0 auto 12px; }
-  .sec-lbl {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 11.5px; font-weight: 800; color: var(--muted);
-    margin: 12px 4px 8px;
-  }
-  .auto-card {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 12px 13px; border-radius: 15px; margin-bottom: 8px;
-    background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.10);
-    border: 1px solid rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.30);
-    cursor: pointer;
-  }
+  @keyframes sheetUp { from { transform: translateY(36px); opacity: 0.4; } to { transform: translateY(0); opacity: 1; } }
+  .sheet-handle { width: 42px; height: 4px; border-radius: 999px; background: rgba(var(--ac-r), var(--ac-g), var(--ac-b), 0.4); margin: 0 auto 12px; }
 
-  /* ===================== مودال کد VIP ===================== */
+  /* مودال VIP */
   .modal-bg {
     position: fixed; inset: 0; z-index: 999;
-    background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px);
+    background: rgba(0,0,0,0.82); backdrop-filter: blur(8px);
     display: none; align-items: center; justify-content: center; padding: 18px;
   }
   .modal-bg.open { display: flex; }
   .modal {
-    width: 100%; max-width: 380px; border-radius: 20px; padding: 18px;
-    background: var(--surface); border: 1px solid var(--line-2);
+    width: 100%; max-width: 390px; border-radius: 22px; padding: 18px;
+    background: #0b1014; border: 1px solid rgba(245,183,0,0.58);
     display: flex; flex-direction: column; gap: 13px;
   }
-  .code-inp {
-    width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; text-align: center;
-    background: var(--bg); border: 1px solid rgba(245, 183, 0, 0.45); color: var(--gold-soft);
-    font-family: ui-monospace, monospace; font-size: 15.5px; font-weight: 800; letter-spacing: 1.4px;
+  .code-input {
+    width: 100%; padding: 14px; border-radius: 13px; text-align: center;
+    background: #05080b; border: 1px solid rgba(245,183,0,0.55); color: var(--gold-soft);
+    font-family: monospace; font-size: 16px; font-weight: 800; letter-spacing: 1.5px;
     outline: none; user-select: text; -webkit-user-select: text;
   }
-  .err-box { padding: 8px 10px; border-radius: 10px; font-size: 11.5px; font-weight: 700; background: rgba(255,82,82,0.14); color: #FF8A8A; }
-  .btn-submit {
-    width: 100%; height: 44px; border-radius: 12px; border: none;
-    background: var(--ac); color: var(--ac-ink);
-    font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer;
+  .err-box { padding: 8px 10px; border-radius: 10px; font-size: 11.5px; font-weight: 600; background: rgba(255,77,90,0.16); color: #ff8a92; }
+  .btn-activate {
+    width: 100%; height: 45px; border-radius: 13px; border: none;
+    font-family: inherit; font-size: 13px; font-weight: 900;
+    color: #05120a; background: var(--ac); cursor: pointer;
   }
-  .btn-submit:disabled { background: var(--surface-2); color: var(--muted-2); }
+  .btn-activate:disabled { background: #182026; color: #677774; }
 </style>
 </head>
 <body>
 
-<div id="toast" class="toast"></div>
+<div id="bpToast" class="bp-toast"></div>
 
-<div class="wrap">
-  <div class="seg-bar">
-    <div id="tabBooster" class="seg-btn on" onclick="setTab('booster')">بوستر</div>
-    <div id="tabGames" class="seg-btn" onclick="setTab('games')">بازی‌ها</div>
-    <div id="tabVip" class="seg-btn vip" onclick="setTab('vip')">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+<div class="page-wrap">
+  <div class="top-tabs">
+    <div id="tabBoost" class="seg-tab" onclick="setTab('boost')">بازی‌ها</div>
+    <div id="tabFree" class="seg-tab on" onclick="setTab('free')">رایگان (3)</div>
+    <div id="tabVip" class="seg-tab vip" onclick="setTab('vip')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
         <path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/>
         <rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/>
       </svg>
@@ -814,151 +752,194 @@
   <div id="appRoot"></div>
 </div>
 
-<!-- شیت انتخاب سرور DNS -->
-<div id="sheetBg" class="sheet-bg" onclick="if(event.target===this) closeSheet()">
-  <div id="sheetBox" class="sheet"></div>
+<!-- پنجره کشویی انتخاب سرور -->
+<div id="serverSheetBackdrop" class="srv-sheet-backdrop" onclick="if(event.target===this) closeServerSheet()">
+  <div id="serverSheetBox" class="srv-sheet"></div>
 </div>
 
 <!-- مودال فعال‌سازی VIP -->
 <div id="vipModal" class="modal-bg" onclick="if(event.target===this) closeModal()">
   <div class="modal">
     <div class="row-between">
-      <div class="row-inline">
-        <div class="crown-ico">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <div class="row">
+        <div class="crown-box">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="#ffe082">
             <path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/>
             <rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/>
           </svg>
         </div>
         <div>
-          <div style="font-size:14.5px;font-weight:800">ورود کد اشتراک VIP</div>
-          <div style="font-size:11px;color:var(--muted)">تایید آنلاین</div>
+          <div style="font-size:15px;font-weight:800">فعال‌سازی اشتراک VIP</div>
+          <div style="font-size:11px;color:#ffe082">تایید آنلاین و فوری</div>
         </div>
       </div>
-      <div onclick="closeModal()" style="width:30px;height:30px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      <div onclick="closeModal()" style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </div>
     </div>
-    <input id="codeInput" class="code-inp" dir="ltr" placeholder="BP-8492-X7" maxlength="32"
+    <div style="font-size:12px;color:#9bb0a4;line-height:1.65">
+      کد اشتراک دریافت‌شده را وارد کنید تا تمام سرورهای اختصاصی VIP بلافاصله فعال شوند.
+    </div>
+    <input id="codeInput" class="code-input" dir="ltr" placeholder="مثال: BP-8492-X7" maxlength="32"
       oninput="this.value=this.value.toUpperCase().replace(/\s+/g,''); updateModalBtn()">
     <div id="modalErr" class="err-box" style="display:none"></div>
-    <button id="activateBtn" class="btn-submit" onclick="submitVipCode()">فعال‌سازی</button>
-    <button class="btn-ghost" style="width:100%" onclick="openBuy()">خرید اشتراک VIP</button>
+    <button id="activateBtn" class="btn-activate" onclick="submitVipCode()">فعال‌سازی اشتراک VIP</button>
+    <button class="btn-outline-gold" style="width:100%" onclick="openBuy()">هنوز اشتراک ندارید؟ خرید اشتراک</button>
   </div>
 </div>
 
 <script>
-const ICO = {
-  power: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>',
-  chevLeft: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
-  dns: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7.5" cy="7" r="1" fill="currentColor"/><circle cx="7.5" cy="17" r="1" fill="currentColor"/></svg>',
-  clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
-  bolt: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4.8 13.3h6.4L9.8 22l9.4-11.5h-6.4L13.5 2z"/></svg>',
-  search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+const SVG = {
+  logoB: '<svg class="brand-logo-svg" viewBox="0 0 48 48" fill="none"><path d="M13 8h17c6.5 0 10.5 3.3 9.7 8.4-.5 3.4-2.6 5.5-5.6 6.5 3.6 1 5.6 3.7 4.9 7.9-.9 5.7-5.6 9.2-12.5 9.2H8.5L13 8zm8.6 12.2h6.8c2.3 0 3.7-1.1 4-2.9.3-1.8-.9-2.8-3.2-2.8h-6.6l-1 5.7zm-2.4 13.2h7.6c2.7 0 4.3-1.2 4.6-3.3.3-2-1-3.2-3.7-3.2h-7.4l-1.1 6.5z" fill="currentColor"/><path d="M5 17h11M3 24h10M6 31h9" stroke="#06090c" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  shield: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5.5v6.1c0 5.1 3.4 9.7 8 10.9 4.6-1.2 8-5.8 8-10.9V5.5L12 2zm-1.2 13.6L7.3 12l1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6.1z"/></svg>',
+  checkSm: '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  clock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+  power: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>',
+  gamepad: '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 6h11A4.5 4.5 0 0 1 22 10.5v2.2c0 2.9-1.9 5.3-4.2 5.3-1.5 0-2.4-.9-3.2-2h-5.2c-.8 1.1-1.7 2-3.2 2C3.9 18 2 15.6 2 12.7v-2.2A4.5 4.5 0 0 1 6.5 6zm1.2 3.2v1.8H6v1.6h1.7v1.8h1.6v-1.8H11V11H9.3V9.2H7.7zm7.8.5a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm2.4 2.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></svg>',
+  gamepadSm: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 6h11A4.5 4.5 0 0 1 22 10.5v2.2c0 2.9-1.9 5.3-4.2 5.3-1.5 0-2.4-.9-3.2-2h-5.2c-.8 1.1-1.7 2-3.2 2C3.9 18 2 15.6 2 12.7v-2.2A4.5 4.5 0 0 1 6.5 6zm1.2 3.2v1.8H6v1.6h1.7v1.8h1.6v-1.8H11V11H9.3V9.2H7.7zm7.8.5a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm2.4 2.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></svg>',
+  bolt: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4.8 13.3h6.4L9.8 22l9.4-11.5h-6.4L13.5 2z"/></svg>',
+  bars: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="14" width="3.5" height="7" rx="1.4"/><rect x="8.2" y="10.5" width="3.5" height="10.5" rx="1.4"/><rect x="13.4" y="7" width="3.5" height="14" rx="1.4"/><rect x="18.6" y="3.5" width="3.5" height="17.5" rx="1.4"/></svg>',
+  doubleDown: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 7 12 12 17 7"/><polyline points="7 13 12 18 17 13"/></svg>',
+  rocket: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 3.5c-4.3.2-8.1 2-10.7 5.2L5.3 9c-.6.1-1.1.5-1.3 1l-1.3 3.2c-.2.5.1 1.1.7 1.2l3.4.5 2.4 2.4.5 3.4c.1.6.7.9 1.2.7l3.2-1.3c.5-.2.9-.7 1-1.3l.3-3.5c3.2-2.6 5-6.4 5.2-10.7 0-.6-.5-1.1-1.1-1.1zm-5.2 7.2a1.7 1.7 0 1 1 2.4-2.4 1.7 1.7 0 0 1-2.4 2.4z"/><path d="M4.2 19.8c.4-1.8 1.4-2.8 3.2-3.2-.4 1.8-1.4 2.8-3.2 3.2z" opacity="0.85"/></svg>',
+  pulse: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 13 6 13 9 5 13.5 19 16.5 11 18.5 13 22 13"/></svg>',
+  globe: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/></svg>',
+  dns: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7.5" cy="7" r="1" fill="currentColor"/><circle cx="7.5" cy="17" r="1" fill="currentColor"/></svg>',
+  chevLeft: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></svg>',
+  chevDownSm: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+  search: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
   lock: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>',
-  starOff: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-  starOn: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-  crown: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/><rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/></svg>',
-  close: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>'
+  crown: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#ffe082"><path d="M2.9 17.3L4.1 6.7l4.5 4.8L12 4.3l3.4 7.2 4.5-4.8 1.2 10.6H2.9z"/><rect x="3.4" y="18.5" width="17.2" height="2.6" rx="1.3"/></svg>',
+  close: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>'
 };
 
 const DEFAULT_FREE = [
-  { id: "free_tr", code: "TR", title: "TURKIYE", sub: "سرور رایگان ترکیه", tag: "FREE", flag: "https://flagcdn.com/w160/tr.png" },
-  { id: "free_ae", code: "AE", title: "UAE",     sub: "سرور رایگان امارات", tag: "FREE", flag: "https://flagcdn.com/w160/ae.png" },
-  { id: "free_de", code: "DE", title: "GERMANY", sub: "سرور رایگان آلمان", tag: "FREE", flag: "https://flagcdn.com/w160/de.png" }
+  { id: "free_tr", code: "TR", title: "TURKIYE", sub: "سرور رایگان ترکیه • اتصال پایدار", tag: "FREE", flag: "https://flagcdn.com/w160/tr.png" },
+  { id: "free_ae", code: "AE", title: "UAE",     sub: "سرور رایگان امارات • خاورمیانه",  tag: "FREE", flag: "https://flagcdn.com/w160/ae.png" },
+  { id: "free_de", code: "DE", title: "GERMANY", sub: "سرور رایگان آلمان • سرور اروپا",   tag: "FREE", flag: "https://flagcdn.com/w160/de.png" }
 ];
 
 const DEFAULT_VIP = [
-  { id: "vip_tr_1", code: "TR", title: "TURKIYE 1", sub: "مسیر اصلی گیمینگ", tag: "VIP", flag: "https://flagcdn.com/w160/tr.png", minMs: 38, maxMs: 68 },
-  { id: "vip_tr_2", code: "TR", title: "TURKIYE 2", sub: "مسیر دوم ترکیه",   tag: "VIP", flag: "https://flagcdn.com/w160/tr.png", minMs: 42, maxMs: 74 },
-  { id: "vip_ae_1", code: "AE", title: "UAE 1",     sub: "خاورمیانه",         tag: "VIP", flag: "https://flagcdn.com/w160/ae.png", minMs: 30, maxMs: 56 },
-  { id: "vip_ae_2", code: "AE", title: "UAE 2",     sub: "خاورمیانه ۲",       tag: "VIP", flag: "https://flagcdn.com/w160/ae.png", minMs: 34, maxMs: 62 },
-  { id: "vip_de_1", code: "DE", title: "GERMANY 1", sub: "سرور اروپا",        tag: "VIP", flag: "https://flagcdn.com/w160/de.png", minMs: 48, maxMs: 78 },
-  { id: "vip_qa_1", code: "QA", title: "QATAR 1",   sub: "خلیج فارس",         tag: "VIP", flag: "https://flagcdn.com/w160/qa.png", minMs: 32, maxMs: 60 },
-  { id: "vip_bh_1", code: "BH", title: "BAHRAIN 1", sub: "خلیج فارس",         tag: "VIP", flag: "https://flagcdn.com/w160/bh.png", minMs: 28, maxMs: 54 }
+  { id: "vip_tr_1", code: "TR", title: "TURKIYE 1", sub: "PRIMARY GAMING DNS", tag: "VIP", flag: "https://flagcdn.com/w160/tr.png", minMs: 42, maxMs: 76 },
+  { id: "vip_tr_2", code: "TR", title: "TURKIYE 2", sub: "ALTERNATE DNS",      tag: "VIP", flag: "https://flagcdn.com/w160/tr.png", minMs: 48, maxMs: 84 },
+  { id: "vip_de_1", code: "DE", title: "GERMANY 1", sub: "EUROPE DNS GATEWAY", tag: "VIP", flag: "https://flagcdn.com/w160/de.png", minMs: 52, maxMs: 88 },
+  { id: "vip_ae_1", code: "AE", title: "UAE 1",     sub: "MIDDLE EAST CORE",   tag: "VIP", flag: "https://flagcdn.com/w160/ae.png", minMs: 34, maxMs: 68 },
+  { id: "vip_ae_2", code: "AE", title: "UAE 2",     sub: "BACKUP DNS",         tag: "VIP", flag: "https://flagcdn.com/w160/ae.png", minMs: 38, maxMs: 74 },
+  { id: "vip_qa_1", code: "QA", title: "QATAR 1",   sub: "GULF DNS",           tag: "VIP", flag: "https://flagcdn.com/w160/qa.png", minMs: 36, maxMs: 72 },
+  { id: "vip_bh_1", code: "BH", title: "BAHRAIN 1", sub: "GULF EDGE DNS",      tag: "VIP", flag: "https://flagcdn.com/w160/bh.png", minMs: 32, maxMs: 64 }
 ];
 
 const GAMES = [
-  { id: "pubg", appId: "1330123889", shortName: "PUBG", name: "PUBG Mobile", faName: "پابجی موبایل", genre: "Battle Royale", fallbackImg: "https://raw.githubusercontent.com/balochping/App-Assets/refs/heads/main/Pubg.jpg" },
-  { id: "codm", appId: "1287282214", shortName: "CODM", name: "Call of Duty®: Mobile", faName: "کالاف دیوتی موبایل", genre: "FPS • Battle Royale", fallbackImg: "https://raw.githubusercontent.com/balochping/App-Assets/refs/heads/main/Calloff.jpg" },
-  { id: "freefire", appId: "1300146617", shortName: "Free Fire", name: "Free Fire", faName: "فری فایر", genre: "Battle Royale", fallbackImg: "" },
-  { id: "efootball", appId: "1117270703", shortName: "eFootball", name: "eFootball™", faName: "ای فوتبال پس", genre: "Football", fallbackImg: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1665460/library_600x900.jpg" },
-  { id: "fcmobile", appId: "1094930513", shortName: "FC Mobile", name: "EA SPORTS FC™ Mobile", faName: "فیفا موبایل اف سی", genre: "Football", fallbackImg: "https://cdn.akamai.steamstatic.com/steam/apps/2195250/library_600x900.jpg" },
-  { id: "wildrift", appId: "1480616990", shortName: "Wild Rift", name: "League of Legends: Wild Rift", faName: "وایلد ریفت", genre: "5v5 MOBA", fallbackImg: "" },
+  { id: "pubg", appId: "1330123889", shortName: "PUBG", name: "PUBG Mobile", faName: "پابجی موبایل", genre: "Battle Royale • خاورمیانه / اروپا", fallbackImg: "https://raw.githubusercontent.com/balochping/App-Assets/refs/heads/main/Pubg.jpg" },
+  { id: "codm", appId: "1287282214", shortName: "COD Mobile", name: "Call of Duty®: Mobile", faName: "کالاف دیوتی موبایل", genre: "FPS • Battle Royale", fallbackImg: "https://raw.githubusercontent.com/balochping/App-Assets/refs/heads/main/Calloff.jpg" },
+  { id: "freefire", appId: "1300146617", shortName: "Free Fire", name: "Free Fire", faName: "فری فایر", genre: "Battle Royale • MENA", fallbackImg: "" },
+  { id: "efootball", appId: "1117270703", shortName: "eFootball", name: "eFootball™", faName: "ای فوتبال پس", genre: "Football • اتصال مستقیم", fallbackImg: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1665460/library_600x900.jpg" },
+  { id: "wildrift", appId: "1480616990", shortName: "Wild Rift", name: "League of Legends: Wild Rift", faName: "وایلد ریفت", genre: "5v5 MOBA • خاورمیانه / اروپا", fallbackImg: "" },
+  { id: "fcmobile", appId: "1094930513", shortName: "FC Mobile", name: "EA SPORTS FC™ Mobile", faName: "فیفا موبایل اف سی", genre: "Football • اروپا", fallbackImg: "https://cdn.akamai.steamstatic.com/steam/apps/2195250/library_600x900.jpg" },
   { id: "mlbb", appId: "1160056295", shortName: "MLBB", name: "Mobile Legends: Bang Bang", faName: "موبایل لجندز", genre: "5v5 MOBA", fallbackImg: "" },
-  { id: "brawl", appId: "1229016807", shortName: "Brawl", name: "Brawl Stars", faName: "براول استارز", genre: "Supercell", fallbackImg: "" },
-  { id: "clash", appId: "1053012308", shortName: "Clash", name: "Clash Royale", faName: "کلش رویال", genre: "Strategy", fallbackImg: "" },
-  { id: "coc", appId: "529479190", shortName: "CoC", name: "Clash of Clans", faName: "کلش آف کلنز", genre: "Strategy", fallbackImg: "" },
-  { id: "arenabreakout", appId: "1560765304", shortName: "Arena", name: "Arena Breakout", faName: "آرنا بریک اوت", genre: "Tactical FPS", fallbackImg: "" },
+  { id: "brawl", appId: "1229016807", shortName: "Brawl Stars", name: "Brawl Stars", faName: "براول استارز", genre: "MOBA • Supercell", fallbackImg: "" },
+  { id: "clash", appId: "1053012308", shortName: "Clash Royale", name: "Clash Royale", faName: "کلش رویال", genre: "Strategy • Supercell", fallbackImg: "" },
+  { id: "coc", appId: "529479190", shortName: "Clash Clans", name: "Clash of Clans", faName: "کلش آف کلنز", genre: "Strategy • Supercell", fallbackImg: "" },
+  { id: "arenabreakout", appId: "1560765304", shortName: "Arena", name: "Arena Breakout", faName: "آرنا بریک اوت", genre: "Extraction FPS", fallbackImg: "" },
   { id: "standoff2", appId: "1359706682", shortName: "Standoff 2", name: "Standoff 2", faName: "استندآف ۲", genre: "Tactical FPS", fallbackImg: "" },
-  { id: "roblox", appId: "431946152", shortName: "Roblox", name: "Roblox", faName: "روبلاکس", genre: "Sandbox", fallbackImg: "" },
+  { id: "roblox", appId: "431946152", shortName: "Roblox", name: "Roblox", faName: "روبلاکس", genre: "Sandbox • آنلاین", fallbackImg: "" },
   { id: "genshin", appId: "1517783697", shortName: "Genshin", name: "Genshin Impact", faName: "گنشین ایمپکت", genre: "Action RPG", fallbackImg: "" },
   { id: "plato", appId: "1054747306", shortName: "Plato", name: "Plato", faName: "پلاتو", genre: "Multiplayer", fallbackImg: "" },
-  { id: "8ball", appId: "543186831", shortName: "8 Ball", name: "8 Ball Pool™", faName: "بیلیارد", genre: "Sports", fallbackImg: "" },
+  { id: "8ball", appId: "543186831", shortName: "8 Ball", name: "8 Ball Pool™", faName: "بیلیارد", genre: "Sports • آنلاین", fallbackImg: "" },
   { id: "minecraft", appId: "479516143", shortName: "Minecraft", name: "Minecraft", faName: "ماینکرفت", genre: "Sandbox", fallbackImg: "" }
 ];
 
-const QUICK_GAME_IDS = ["pubg", "codm", "freefire", "efootball", "fcmobile", "wildrift"];
+const POPULAR_IDS = ["pubg", "codm", "freefire", "efootball", "wildrift"];
 
-// ===================== سیستم رنگ پویا =====================
-const THEME_KEY = "bp_dynamic_theme_hex_v2";
-let userAccentHex = "";
+// ===================== سیستم رنگ پویا هماهنگ با تنظیمات برنامه =====================
+const THEME_CACHE_KEY = "bp_dynamic_theme_hex_v1";
+let customThemeHex = "";
 
 function normalizeHex(input) {
   if (input == null) return "";
-  if (typeof input === "number") return "#" + (input & 0x00FFFFFF).toString(16).padStart(6, "0");
+  if (typeof input === "number") {
+    return "#" + (input & 0x00FFFFFF).toString(16).padStart(6, "0");
+  }
   let s = String(input).trim().replace(/^0x/i, "").replace(/^#/, "");
   if (s.length === 8) s = s.slice(2);
   if (s.length === 3) s = s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
   return /^[0-9a-fA-F]{6}$/.test(s) ? ("#" + s.toLowerCase()) : "";
 }
 
-function applyAccent(hex) {
-  const valid = normalizeHex(hex) || "#eab308";
-  const n = parseInt(valid.slice(1), 16);
-  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-  const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-  const st = document.documentElement.style;
-  st.setProperty("--ac", valid);
-  st.setProperty("--ac-r", String(r));
-  st.setProperty("--ac-g", String(g));
-  st.setProperty("--ac-b", String(b));
-  st.setProperty("--ac-ink", lum > 145 ? "#090A0E" : "#FFFFFF");
+function hexToRgb(hex) {
+  const clean = normalizeHex(hex) || "#14f172";
+  const n = parseInt(clean.slice(1), 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
 }
 
-function initAccent() {
+function mixRgb(a, b, t) {
+  return {
+    r: Math.round(a.r + (b.r - a.r) * t),
+    g: Math.round(a.g + (b.g - a.g) * t),
+    b: Math.round(a.b + (b.b - a.b) * t)
+  };
+}
+
+function rgbToHex(c) {
+  return "#" + [c.r, c.g, c.b].map(function(v) {
+    return Math.max(0, Math.min(255, v)).toString(16).padStart(2, "0");
+  }).join("");
+}
+
+function applyAccentColor(hex) {
+  const valid = normalizeHex(hex) || "#14f172";
+  const rgb = hexToRgb(valid);
+  const bright = rgbToHex(mixRgb(rgb, { r: 255, g: 255, b: 255 }, 0.36));
+  const deep = rgbToHex(mixRgb(rgb, { r: 0, g: 0, b: 0 }, 0.38));
+  const root = document.documentElement.style;
+  root.setProperty("--ac", valid);
+  root.setProperty("--ac-r", String(rgb.r));
+  root.setProperty("--ac-g", String(rgb.g));
+  root.setProperty("--ac-b", String(rgb.b));
+  root.setProperty("--ac-bright", bright);
+  root.setProperty("--ac-deep", deep);
+}
+
+function detectInitialThemeColor() {
   try {
-    const q = new URLSearchParams(window.location.search || "");
-    const c = normalizeHex(q.get("accent") || q.get("color") || q.get("theme"));
-    if (c) { userAccentHex = c; return; }
+    const params = new URLSearchParams(window.location.search || "");
+    const qColor = normalizeHex(params.get("accent") || params.get("color") || params.get("theme"));
+    if (qColor) return qColor;
   } catch (e) {}
-  const w = normalizeHex(window.__BP_THEME_COLOR || window.__BP_ACCENT || window.__BP_PRIMARY_COLOR);
-  if (w) { userAccentHex = w; return; }
+  const winColor = normalizeHex(window.__BP_THEME_COLOR || window.__BP_ACCENT || window.__BP_PRIMARY_COLOR);
+  if (winColor) return winColor;
   try {
     if (window.BPNative && typeof window.BPNative.getThemeColor === "function") {
       const nc = normalizeHex(window.BPNative.getThemeColor());
-      if (nc) { userAccentHex = nc; return; }
+      if (nc) return nc;
     }
   } catch (e) {}
   try {
-    const saved = normalizeHex(localStorage.getItem(THEME_KEY));
-    if (saved) userAccentHex = saved;
+    const saved = normalizeHex(localStorage.getItem(THEME_CACHE_KEY));
+    if (saved) return saved;
   } catch (e) {}
+  return "";
 }
 
 window.setThemeColor = function(hex) {
   const clean = normalizeHex(hex);
   if (!clean) return;
-  userAccentHex = clean;
-  try { localStorage.setItem(THEME_KEY, clean); } catch (e) {}
-  applyAccent(clean);
-  updateChartInPlace();
+  customThemeHex = clean;
+  try { localStorage.setItem(THEME_CACHE_KEY, clean); } catch (e) {}
+  syncDynamicTheme();
 };
 
-initAccent();
-applyAccent(userAccentHex || "#eab308");
+function getCurrentAccentHex() {
+  if (customThemeHex) return customThemeHex;
+  return appState.activeId ? "#14f172" : "#f5b700";
+}
 
-// ===================== کش سرورها، آیکون‌ها و پین =====================
+function syncDynamicTheme() {
+  applyAccentColor(getCurrentAccentHex());
+}
+
+customThemeHex = detectInitialThemeColor();
+
+// ===================== لیست سرورها و کش =====================
 const SRV_CACHE_KEY = "bp_srv_lists_cache_v1";
 const INJECTED = (window.__BP_SERVER_LISTS && typeof window.__BP_SERVER_LISTS === "object") ? window.__BP_SERVER_LISTS : {};
 let cachedSrvs = {};
@@ -973,29 +954,22 @@ if ((Array.isArray(INJECTED.free) && INJECTED.free.length) || (Array.isArray(INJ
   try { localStorage.setItem(SRV_CACHE_KEY, JSON.stringify({ free: CONFIG.FREE_SERVERS, vip: CONFIG.VIP_SERVERS })); } catch (e) {}
 }
 
-const ICON_KEY = "bp_itunes_icons_v3";
-const PIN_KEY = "bp_pinned_games_v1";
+const ICON_CACHE_KEY = "bp_itunes_icons_v3";
 let itunesIcons = {};
-let pinnedGames = [];
-try { itunesIcons = JSON.parse(localStorage.getItem(ICON_KEY) || "{}") || {}; } catch (e) {}
-try {
-  const p = JSON.parse(localStorage.getItem(PIN_KEY) || "[]");
-  if (Array.isArray(p)) pinnedGames = p;
-} catch (e) {}
+try { itunesIcons = JSON.parse(localStorage.getItem(ICON_CACHE_KEY) || "{}") || {}; } catch (e) {}
 
-let activeTab = "booster";
+let activeTab = "free";
 let searchQuery = "";
 let sheetOpen = false;
+let sheetGameId = "pubg";
 let modalOpen = false;
-let selectedGameId = "pubg";
-let preferredServerId = CONFIG.FREE_SERVERS[0] ? CONFIG.FREE_SERVERS[0].id : "free_tr";
-try { selectedGameId = localStorage.getItem("bp_boosted_game") || "pubg"; } catch (e) {}
+let activeGameId = "pubg";
+try { activeGameId = localStorage.getItem("bp_boosted_game") || "pubg"; } catch (e) {}
 
 let vipFakePings = {};
-let livePoints = [];
 let connectedSince = 0;
-let timerLoop = null;
-let chartLoop = null;
+let timerInterval = null;
+let baselinePing = 138;
 
 let appState = {
   activeId: null, isSyncing: false, syncFailed: false,
@@ -1014,8 +988,8 @@ function regenVipPings(onlyId) {
   for (let i = 0; i < CONFIG.VIP_SERVERS.length; i++) {
     const s = CONFIG.VIP_SERVERS[i];
     if (onlyId && s.id !== onlyId) continue;
-    const lo = s.minMs || 32, hi = s.maxMs || 72;
-    vipFakePings[s.id] = Math.floor(Math.random() * (hi - lo + 1)) + lo;
+    const min = s.minMs || 34, max = s.maxMs || 78;
+    vipFakePings[s.id] = Math.floor(Math.random() * (max - min + 1)) + min;
   }
 }
 regenVipPings();
@@ -1036,194 +1010,75 @@ function getGameIcon(g) {
   return g.fallbackImg || "";
 }
 function getServerPing(srv, isVip) {
-  if (isVip) return vipFakePings[srv.id] || 40;
+  if (isVip) return vipFakePings[srv.id] || 42;
   if (appState.pings && typeof appState.pings[srv.id] === "number" && appState.pings[srv.id] > 0) return appState.pings[srv.id];
   return srv.code === "AE" ? 42 : (srv.code === "TR" ? 56 : 68);
+}
+function getActiveLivePing() {
+  const active = findServer(appState.activeId);
+  if (!active) return null;
+  return getServerPing(active.srv, active.isVip);
 }
 
 let toastTimer = null;
 function showToast(msg) {
-  const el = document.getElementById("toast");
+  const el = document.getElementById("bpToast");
   if (!el) return;
   el.textContent = msg;
   el.classList.add("show");
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(function() { el.classList.remove("show"); }, 2000);
+  toastTimer = setTimeout(function() { el.classList.remove("show"); }, 2200);
 }
 
-function fmtTime(sec) {
+function formatTimer(sec) {
   const s = Math.max(0, Math.floor(sec));
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
   const r = s % 60;
-  return h > 0
-    ? (String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0"))
-    : (String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0"));
-}
-
-function getStats() {
-  if (!livePoints.length) return { min: 0, max: 0, avg: 0, jitter: 0, cur: 0 };
-  let min = livePoints[0], max = livePoints[0], sum = 0, dsum = 0;
-  for (let i = 0; i < livePoints.length; i++) {
-    const v = livePoints[i];
-    if (v < min) min = v;
-    if (v > max) max = v;
-    sum += v;
-    if (i > 0) dsum += Math.abs(v - livePoints[i - 1]);
-  }
-  const avg = Math.round(sum / livePoints.length);
-  const jitter = livePoints.length > 1 ? Math.max(1, Math.min(10, Math.round(dsum / (livePoints.length - 1)))) : 2;
-  return { min: min, max: max, avg: avg, jitter: jitter, cur: livePoints[livePoints.length - 1] };
-}
-
-function getYRange() {
-  if (!livePoints.length) return { low: 0, mid: 50, high: 100 };
-  const st = getStats();
-  const pad = Math.max(10, Math.round((st.max - st.min) * 0.7));
-  const low = Math.max(0, Math.floor((st.min - pad) / 5) * 5);
-  const high = Math.max(low + 26, Math.ceil((st.max + pad) / 5) * 5);
-  return { low: low, mid: Math.round((low + high) / 2), high: high };
-}
-
-function buildChartSvg(isConn) {
-  const W = 300, H = 80;
-  const strokeColor = isConn ? "#16DB65" : (userAccentHex || "#EAB308");
-  if (!isConn || livePoints.length < 2) {
-    return (
-      '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
-        '<line x1="0" y1="22" x2="' + W + '" y2="22" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>' +
-        '<line x1="0" y1="52" x2="' + W + '" y2="52" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>' +
-      '</svg>' +
-      '<div class="chart-empty-txt">پس از اتصال، نوسان پینگ نمایش داده می‌شود</div>'
-    );
-  }
-
-  const r = getYRange();
-  const span = Math.max(10, r.high - r.low);
-  const st = getStats();
-  const padX = 4, padT = 8, padB = 8;
-  const uw = W - padX * 2, uh = H - padT * 2;
-  function yOf(v) {
-    const n = Math.max(0.05, Math.min(0.95, (v - r.low) / span));
-    return padT + uh * (1 - n);
-  }
-
-  const pts = livePoints.map(function(v, i) {
-    return { x: padX + (uw * i) / (livePoints.length - 1), y: yOf(v) };
-  });
-
-  let d = "M " + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
-  for (let i = 1; i < pts.length; i++) {
-    const p = pts[i - 1], c = pts[i];
-    const cx = ((p.x + c.x) / 2).toFixed(1);
-    d += " C " + cx + " " + p.y.toFixed(1) + ", " + cx + " " + c.y.toFixed(1) + ", " + c.x.toFixed(1) + " " + c.y.toFixed(1);
-  }
-  const last = pts[pts.length - 1];
-  const area = d + " L " + last.x.toFixed(1) + " " + H + " L " + pts[0].x.toFixed(1) + " " + H + " Z";
-  const avgY = yOf(st.avg).toFixed(1);
-
-  return (
-    '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
-      '<defs>' +
-        '<linearGradient id="cFill" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0%" stop-color="' + strokeColor + '" stop-opacity="0.24"/>' +
-          '<stop offset="100%" stop-color="' + strokeColor + '" stop-opacity="0"/>' +
-        '</linearGradient>' +
-      '</defs>' +
-      '<line x1="0" y1="22" x2="' + W + '" y2="22" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>' +
-      '<line x1="0" y1="54" x2="' + W + '" y2="54" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>' +
-      '<line x1="0" y1="' + avgY + '" x2="' + W + '" y2="' + avgY + '" stroke="' + strokeColor + '" stroke-width="1" stroke-dasharray="3 4" opacity="0.32"/>' +
-      '<path d="' + area + '" fill="url(#cFill)"/>' +
-      '<path d="' + d + '" fill="none" stroke="' + strokeColor + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<circle cx="' + last.x.toFixed(1) + '" cy="' + last.y.toFixed(1) + '" r="6.5" fill="' + strokeColor + '" opacity="0.22"/>' +
-      '<circle cx="' + last.x.toFixed(1) + '" cy="' + last.y.toFixed(1) + '" r="3.2" fill="#FFFFFF" stroke="' + strokeColor + '" stroke-width="2"/>' +
-    '</svg>'
-  );
-}
-
-function updateChartInPlace() {
-  const isConn = !!appState.activeId;
-  const slot = document.getElementById("chartSvgSlot");
-  if (slot) slot.innerHTML = buildChartSvg(isConn);
-  const r = getYRange();
-  const yh = document.getElementById("yH"), ym = document.getElementById("yM"), yl = document.getElementById("yL");
-  if (yh) yh.textContent = isConn ? String(r.high) : "100";
-  if (ym) ym.textContent = isConn ? String(r.mid) : "50";
-  if (yl) yl.textContent = isConn ? String(r.low) : "0";
-  if (isConn && livePoints.length) {
-    const st = getStats();
-    const a = document.getElementById("dialMsVal");
-    const b = document.getElementById("chartCurMs");
-    const c1 = document.getElementById("tMin");
-    const c2 = document.getElementById("tAvg");
-    const c3 = document.getElementById("tJit");
-    if (a) a.textContent = String(st.cur);
-    if (b) b.textContent = st.cur + " ms";
-    if (c1) c1.textContent = st.min + " ms";
-    if (c2) c2.textContent = st.avg + " ms";
-    if (c3) c3.textContent = st.jitter + " ms";
-  }
+  return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
 }
 
 function syncLoops() {
-  const isConn = !!appState.activeId;
-  if (isConn) {
-    const srvObj = findServer(appState.activeId);
-    const base = srvObj ? getServerPing(srvObj.srv, srvObj.isVip) : 44;
+  const connected = !!appState.activeId;
+  if (connected) {
     if (!connectedSince) {
       connectedSince = Date.now();
-      livePoints = [];
-      let cur = base;
-      for (let i = 0; i < 18; i++) {
-        cur = Math.max(Math.max(12, base - 7), Math.min(base + 8, cur + Math.round((Math.random() - 0.5) * 5)));
-        livePoints.push(cur);
-      }
+      const base = getActiveLivePing() || 44;
+      baselinePing = Math.max(base + 62, Math.min(176, Math.round(base * 2.4)));
     }
-    if (!timerLoop) {
-      timerLoop = setInterval(function() {
+    if (!timerInterval) {
+      timerInterval = setInterval(function() {
         const el = document.getElementById("liveTimerVal");
-        if (el && connectedSince) el.textContent = fmtTime((Date.now() - connectedSince) / 1000);
+        if (el && connectedSince) el.textContent = formatTimer((Date.now() - connectedSince) / 1000);
       }, 1000);
-    }
-    if (!chartLoop) {
-      chartLoop = setInterval(function() {
-        if (!appState.activeId || activeTab !== "booster") return;
-        const so = findServer(appState.activeId);
-        const b = so ? getServerPing(so.srv, so.isVip) : 44;
-        const prev = livePoints.length ? livePoints[livePoints.length - 1] : b;
-        const nextV = Math.max(Math.max(12, b - 8), Math.min(b + 9, Math.round(prev + (b - prev) * 0.35 + (Math.random() - 0.5) * 6)));
-        livePoints.push(nextV);
-        if (livePoints.length > 18) livePoints.shift();
-        updateChartInPlace();
-      }, 1300);
     }
   } else {
     connectedSince = 0;
-    livePoints = [];
-    if (timerLoop) { clearInterval(timerLoop); timerLoop = null; }
-    if (chartLoop) { clearInterval(chartLoop); chartLoop = null; }
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
   }
 }
 
-function toggleConnect() {
+function toggleMainBoost() {
   if (appState.isTestingPing) return;
   if (appState.activeId) {
     disconnectNow();
     return;
   }
   const vipOn = !!(appState.vip && appState.vip.active);
-  let target = findServer(preferredServerId);
-  if (!target || (target.isVip && !vipOn)) {
-    const list = vipOn ? CONFIG.VIP_SERVERS : CONFIG.FREE_SERVERS;
-    target = list[0] ? { srv: list[0], isVip: vipOn } : null;
-  }
+  const targetList = vipOn ? CONFIG.VIP_SERVERS : CONFIG.FREE_SERVERS;
+  const target = targetList[0];
   if (!target) return;
 
   if (native()) {
-    native().connect(target.srv.id, target.srv.title, target.isVip);
+    if (typeof native().smartTest === "function") {
+      native().smartTest(vipOn);
+    } else {
+      native().connect(target.id, target.title, vipOn);
+    }
+    showToast("در حال اتصال به بهترین سرور DNS...");
   } else {
-    appState.activeId = target.srv.id;
-    showToast("متصل به " + target.srv.title);
+    appState.activeId = target.id;
+    showToast("متصل به " + target.title);
     render();
   }
 }
@@ -1236,12 +1091,11 @@ function disconnectNow() {
 
 function connectServer(id, title, isVip) {
   if (isVip && !(appState.vip && appState.vip.active)) {
-    closeSheet();
+    closeServerSheet();
     openModal();
     return;
   }
-  preferredServerId = id;
-  closeSheet();
+  closeServerSheet();
   if (appState.activeId === id) {
     disconnectNow();
     return;
@@ -1251,26 +1105,8 @@ function connectServer(id, title, isVip) {
   } else {
     appState.activeId = id;
     showToast("متصل به " + title);
-    render();
   }
-}
-
-function connectAutoBest() {
-  const vipOn = !!(appState.vip && appState.vip.active);
-  closeSheet();
-  if (native() && typeof native().smartTest === "function") {
-    native().smartTest(vipOn);
-    showToast("در حال انتخاب کم‌پینگ‌ترین سرور...");
-  } else {
-    const list = vipOn ? CONFIG.VIP_SERVERS : CONFIG.FREE_SERVERS;
-    let best = list[0];
-    let bestMs = 9999;
-    for (let i = 0; i < list.length; i++) {
-      const m = getServerPing(list[i], vipOn);
-      if (m < bestMs) { bestMs = m; best = list[i]; }
-    }
-    if (best) connectServer(best.id, best.title, vipOn);
-  }
+  render();
 }
 
 function setTab(t) {
@@ -1279,193 +1115,234 @@ function setTab(t) {
   render();
 }
 
-function pickGame(id) {
-  selectedGameId = id;
-  try { localStorage.setItem("bp_boosted_game", id); } catch (e) {}
-  openSheet();
+function selectGameTile(gameId) {
+  activeGameId = gameId;
+  try { localStorage.setItem("bp_boosted_game", gameId); } catch (e) {}
+  openServerSheet(gameId);
 }
 
-function togglePin(id, e) {
-  if (e) e.stopPropagation();
-  const idx = pinnedGames.indexOf(id);
-  if (idx === -1) pinnedGames.unshift(id);
-  else pinnedGames.splice(idx, 1);
-  try { localStorage.setItem(PIN_KEY, JSON.stringify(pinnedGames)); } catch (e) {}
-  render();
-}
-
-function openSheet() {
+function openServerSheet(gameId) {
+  sheetGameId = gameId || activeGameId || "pubg";
   sheetOpen = true;
-  document.getElementById("sheetBg").classList.add("open");
-  renderSheet();
+  document.getElementById("serverSheetBackdrop").classList.add("open");
+  renderServerSheet();
 }
-function closeSheet() {
+function closeServerSheet() {
   sheetOpen = false;
-  document.getElementById("sheetBg").classList.remove("open");
+  document.getElementById("serverSheetBackdrop").classList.remove("open");
 }
 
-function buildSrvRows(list, isVip, unlocked) {
-  return '<div class="list-card">' + list.map(function(s) {
+function renderServerSheet() {
+  if (!sheetOpen) return;
+  const g = findGame(sheetGameId);
+  const vipOn = !!(appState.vip && appState.vip.active);
+  let html =
+    '<div class="sheet-handle"></div>' +
+    '<div class="row-between" style="margin-bottom:14px">' +
+      '<div>' +
+        '<div style="font-size:15.5px;font-weight:900;color:#fff">انتخاب سرور DNS</div>' +
+        '<div style="font-size:11px;color:#8c9995;margin-top:2px">بهینه برای <span dir="ltr" style="color:var(--ac-bright);font-weight:800">' + escHtml(g.name) + '</span></div>' +
+      '</div>' +
+      '<div onclick="closeServerSheet()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff">' + SVG.close + '</div>' +
+    '</div>';
+
+  html += '<div class="sec-row"><span class="sec-title">DNS رایگان</span><span class="sec-sub">' + CONFIG.FREE_SERVERS.length + ' سرور</span></div>';
+  html += buildServerRowsHtml(CONFIG.FREE_SERVERS, false, true);
+
+  html += '<div class="sec-row"><span class="sec-title" style="color:#ffe082">DNS اختصاصی VIP</span><span class="sec-sub">' + CONFIG.VIP_SERVERS.length + ' سرور</span></div>';
+  html += buildServerRowsHtml(CONFIG.VIP_SERVERS, true, vipOn);
+
+  document.getElementById("serverSheetBox").innerHTML = html;
+}
+
+function buildServerRowsHtml(list, isVip, unlocked) {
+  return '<div class="srv-group">' + list.map(function(s) {
     const isAct = unlocked && appState.activeId === s.id;
     const ms = getServerPing(s, isVip);
     const cls = ms > 150 ? ' bad' : (ms > 85 ? ' mid' : '');
     return (
-      '<div class="list-row' + (isAct ? ' active' : '') + '" onclick="connectServer(\'' + escJs(s.id) + '\',\'' + escJs(s.title) + '\',' + isVip + ')">' +
-        '<div class="route-flag">' + (s.flag ? '<img src="' + escHtml(s.flag) + '" alt="">' : escHtml(s.code)) + '</div>' +
-        '<div class="row-body">' +
-          '<div class="row-title" style="' + (isVip ? 'color:#FFE082' : '') + '">' + escHtml(s.title) + '</div>' +
-          '<div class="row-sub' + (isAct ? ' live' : '') + '">' + (isAct ? 'متصل' : escHtml(s.sub)) + '</div>' +
+      '<div class="srv-group-row' + (isVip ? ' vip' : '') + (isAct ? ' active' : '') + '" onclick="connectServer(\'' + escJs(s.id) + '\',\'' + escJs(s.title) + '\',' + isVip + ')">' +
+        '<div class="srv-flag">' + (s.flag ? '<img src="' + escHtml(s.flag) + '" alt="">' : escHtml(s.code)) + '</div>' +
+        '<div class="srv-group-info">' +
+          '<div class="srv-group-name">' + escHtml(s.title) + '</div>' +
+          '<div class="srv-group-sub">' + (isAct ? 'متصل و فعال' : escHtml(s.sub)) + '</div>' +
         '</div>' +
-        '<span class="srv-ping num' + cls + '">' + ms + ' ms</span>' +
+        '<span class="ping-badge' + cls + '" dir="ltr">' + ms + ' ms</span>' +
         (!unlocked
-          ? '<div class="radio lock">' + ICO.lock + '</div>'
-          : '<div class="radio' + (isAct ? ' on' : '') + '"></div>') +
+          ? '<div class="radio-dot lock">' + SVG.lock + '</div>'
+          : '<div class="radio-dot' + (isAct ? ' on' : '') + '"></div>') +
       '</div>'
     );
   }).join("") + '</div>';
 }
 
-function renderSheet() {
-  if (!sheetOpen) return;
-  const g = findGame(selectedGameId);
-  const vipOn = !!(appState.vip && appState.vip.active);
-  document.getElementById("sheetBox").innerHTML =
-    '<div class="sheet-bar"></div>' +
-    '<div class="row-between" style="margin-bottom:12px">' +
-      '<div>' +
-        '<div style="font-size:15px;font-weight:800">انتخاب سرور DNS</div>' +
-        '<div style="font-size:11px;color:var(--muted);margin-top:2px" dir="ltr">' + escHtml(g.name) + '</div>' +
-      '</div>' +
-      '<div onclick="closeSheet()" style="width:30px;height:30px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff">' + ICO.close + '</div>' +
-    '</div>' +
-    '<div class="auto-card" onclick="connectAutoBest()">' +
-      '<div class="row-inline">' +
-        '<span style="color:var(--ac);display:flex">' + ICO.bolt + '</span>' +
-        '<div>' +
-          '<div style="font-size:13px;font-weight:800;color:#fff">انتخاب خودکار</div>' +
-          '<div style="font-size:10.5px;color:var(--muted)">اتصال به کم‌پینگ‌ترین سرور روی نت فعلی</div>' +
-        '</div>' +
-      '</div>' +
-      '<span style="color:var(--ac);display:flex">' + ICO.chevLeft + '</span>' +
-    '</div>' +
-    '<div class="sec-lbl"><span>سرورهای رایگان</span><span>' + CONFIG.FREE_SERVERS.length + '</span></div>' +
-    buildSrvRows(CONFIG.FREE_SERVERS, false, true) +
-    '<div class="sec-lbl"><span style="color:var(--gold-soft)">سرورهای VIP</span><span>' + CONFIG.VIP_SERVERS.length + '</span></div>' +
-    buildSrvRows(CONFIG.VIP_SERVERS, true, vipOn);
-}
+function buildBoosterMainHtml() {
+  const isConnected = !!appState.activeId;
+  const isScanning = !!appState.isTestingPing;
+  const activeSrv = findServer(appState.activeId);
+  const liveMs = isConnected ? (getActiveLivePing() || 42) : null;
+  const dropPct = isConnected && liveMs ? Math.max(38, Math.min(93, Math.round((1 - liveMs / baselinePing) * 100))) : 0;
+  const speedBoost = isConnected && liveMs ? (liveMs <= 45 ? "2.5x" : (liveMs <= 75 ? "2.1x" : "1.7x")) : "-- x";
+  const timerStr = connectedSince ? formatTimer((Date.now() - connectedSince) / 1000) : "00:00:00";
+  const dnsModeLabel = isConnected ? (activeSrv && activeSrv.isVip ? "VIP DNS" : "Gaming DNS") : "Smart DNS";
 
-function buildBoosterHtml() {
-  const isConn = !!appState.activeId;
-  const isBusy = !!appState.isTestingPing;
-  const activeObj = findServer(appState.activeId) || findServer(preferredServerId) || (CONFIG.FREE_SERVERS[0] ? { srv: CONFIG.FREE_SERVERS[0], isVip: false } : null);
-  const st = getStats();
-  const displayMs = isConn ? (st.cur || (activeObj ? getServerPing(activeObj.srv, activeObj.isVip) : 42)) : (activeObj ? getServerPing(activeObj.srv, activeObj.isVip) : null);
-  const yR = getYRange();
-  const dnsMode = isConn ? (activeObj && activeObj.isVip ? "VIP DNS" : "Gaming DNS") : "Smart DNS";
-  const timerStr = connectedSince ? fmtTime((Date.now() - connectedSince) / 1000) : "00:00";
-
-  // لیست بازی‌های سریع (پین‌شده‌ها اول)
-  const quickIds = [];
-  for (let i = 0; i < pinnedGames.length; i++) if (quickIds.indexOf(pinnedGames[i]) === -1) quickIds.push(pinnedGames[i]);
-  for (let i = 0; i < QUICK_GAME_IDS.length; i++) if (quickIds.indexOf(QUICK_GAME_IDS[i]) === -1) quickIds.push(QUICK_GAME_IDS[i]);
-  const quickGames = quickIds.slice(0, 7).map(findGame);
+  const popGames = POPULAR_IDS.map(findGame);
 
   return (
-    /* ۱. کارت اصلی اتصال و مسیر */
-    '<div class="connect-hero' + (isConn ? ' live' : '') + '">' +
-      '<div class="hero-top">' +
-        '<div class="status-chip' + (isConn ? ' live' : '') + '">' +
-          '<span class="status-dot"></span>' +
-          '<span>' + (isConn ? 'متصل' : (isBusy ? 'در حال بررسی...' : 'آماده اتصال')) + '</span>' +
-        '</div>' +
-        '<span class="dns-type-tag">' + dnsMode + '</span>' +
-      '</div>' +
-
-      '<div class="dial-stage">' +
-        '<div class="dial-well' + (isBusy ? ' busy' : '') + '" onclick="toggleConnect()">' +
-          '<div class="dial-track"></div>' +
-          '<div class="dial-arc"></div>' +
-          '<div class="dial-core">' +
-            (isConn
-              ? '<div class="dial-ms-row"><span id="dialMsVal" class="dial-ms-val num">' + displayMs + '</span><span class="dial-ms-unit">ms</span></div>' +
-                '<div class="dial-sub-lbl">برای قطع لمس کنید</div>'
-              : '<div class="dial-power-ico">' + ICO.power + '</div>' +
-                '<div class="dial-cta-lbl">' + (isBusy ? 'صبر کنید...' : 'اتصال') + '</div>') +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-
-      '<div class="route-strip" onclick="openSheet()">' +
-        '<div class="route-right">' +
-          '<div class="route-flag">' + (activeObj && activeObj.srv.flag ? '<img src="' + escHtml(activeObj.srv.flag) + '" alt="">' : (activeObj ? escHtml(activeObj.srv.code) : 'DNS')) + '</div>' +
-          '<div class="route-info">' +
-            '<div class="route-name">' + (activeObj ? escHtml(activeObj.srv.title) : 'انتخاب سرور') + '</div>' +
-            '<div class="route-meta">' + (activeObj ? (activeObj.isVip ? 'سرور اختصاصی VIP' : 'سرور رایگان') : 'تغییر مسیر DNS') + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="route-left">' +
-          (displayMs != null ? '<span class="route-ping num">' + displayMs + ' ms</span>' : '') +
-          '<span class="route-chev">' + ICO.chevLeft + '</span>' +
-        '</div>' +
-      '</div>' +
-    '</div>' +
-
-    /* ۲. دو باکس خلاصه پایین دکمه (سرویس DNS + زمان اتصال) */
-    '<div class="meta-grid">' +
-      '<div class="meta-box">' +
+    /* ۱. کارت برند و وضعیت */
+    '<div class="pro-card brand-status-card">' +
+      '<div class="brand-right">' +
+        '<div class="brand-logo-wrap">' + SVG.logoB + '</div>' +
         '<div>' +
-          '<div class="meta-lbl">مدت اتصال</div>' +
-          '<div id="liveTimerVal" class="meta-val num" dir="ltr">' + (isConn ? timerStr : '--:--') + '</div>' +
+          '<div class="brand-title">BALOCH PING</div>' +
+          '<div class="brand-sub">Gaming DNS Booster</div>' +
         '</div>' +
-        '<div class="meta-ico">' + ICO.clock + '</div>' +
       '</div>' +
-      '<div class="meta-box clickable" onclick="openSheet()">' +
-        '<div>' +
-          '<div class="meta-lbl">سرویس فعال</div>' +
-          '<div class="meta-val" dir="ltr">' + dnsMode + '</div>' +
-        '</div>' +
-        '<div class="meta-ico">' + ICO.dns + '</div>' +
-      '</div>' +
-    '</div>' +
-
-    /* ۳. کارت نمودار پینگ زنده */
-    '<div class="card">' +
-      '<div class="card-head">' +
-        '<div class="card-title"><span>پینگ زنده</span></div>' +
-        '<div id="chartCurMs" class="chart-live-read num">' + (isConn ? (displayMs + ' ms') : '-- ms') + '</div>' +
-      '</div>' +
-      '<div class="chart-box">' +
-        '<div class="y-axis num">' +
-          '<span id="yH">' + (isConn ? yR.high : 100) + '</span>' +
-          '<span id="yM">' + (isConn ? yR.mid : 50) + '</span>' +
-          '<span id="yL">' + (isConn ? yR.low : 0) + '</span>' +
-        '</div>' +
-        '<div id="chartSvgSlot" class="chart-svg-slot">' + buildChartSvg(isConn) + '</div>' +
-      '</div>' +
-      '<div class="telemetry-row">' +
-        '<div class="t-cell"><span class="t-lbl">کمترین</span><span id="tMin" class="t-val num">' + (isConn ? (st.min + ' ms') : '--') + '</span></div>' +
-        '<div class="t-cell"><span class="t-lbl">میانگین</span><span id="tAvg" class="t-val num">' + (isConn ? (st.avg + ' ms') : '--') + '</span></div>' +
-        '<div class="t-cell"><span class="t-lbl">جیتر</span><span id="tJit" class="t-val num">' + (isConn ? (st.jitter + ' ms') : '--') + '</span></div>' +
-      '</div>' +
-    '</div>' +
-
-    /* ۴. ردیف بازی‌ها (آیکون تمیز بدون متن روی عکس) */
-    '<div class="card">' +
-      '<div class="card-head">' +
-        '<div class="card-title"><span>بازی‌ها</span></div>' +
-        '<div class="link-btn" onclick="setTab(\'games\')">همه بازی‌ها</div>' +
-      '</div>' +
-      '<div class="games-row">' +
-        quickGames.map(function(g) {
-          const ico = getGameIcon(g);
-          const isOn = selectedGameId === g.id;
-          return (
-            '<div class="game-tile' + (isOn ? ' on' : '') + '" onclick="pickGame(\'' + escJs(g.id) + '\')">' +
-              '<div class="game-ico-box">' +
-                (ico ? '<img src="' + escHtml(ico) + '" alt="">' : escHtml(g.shortName.slice(0, 2))) +
-                (isOn && isConn ? '<span class="game-on-dot"></span>' : '') +
+      '<div class="status-left">' +
+        (isConnected
+          ? '<div class="connected-pill">' +
+              '<span class="connected-pill-check">' + SVG.checkSm + '</span>' +
+              '<span>متصل هستید</span>' +
+            '</div>' +
+            '<div class="timer-row" dir="ltr">' +
+              SVG.clock +
+              '<span id="liveTimerVal">' + timerStr + '</span>' +
+            '</div>'
+          : '<div class="status-ready-row">' +
+              '<div style="text-align:right">' +
+                '<div class="status-ready-title">DNS امن و پرسرعت</div>' +
+                '<div class="status-ready-sub">بهینه برای بازی‌های آنلاین</div>' +
               '</div>' +
-              '<div class="game-tile-lbl">' + escHtml(g.shortName) + '</div>' +
+              '<div class="shield-badge">' + SVG.shield + '</div>' +
+            '</div>') +
+      '</div>' +
+    '</div>' +
+
+    /* ۲. بخش مرکزی: دو کارت کناری + گوی اتصال */
+    '<div class="hero-stage">' +
+      '<div class="side-metric">' +
+        '<div class="side-metric-ico">' + SVG.bolt + '</div>' +
+        '<div class="side-metric-lbl">' + (isConnected ? 'بهبود پاسخ' : 'سرعت تخمینی') + '</div>' +
+        '<div class="side-metric-val">' + speedBoost + '</div>' +
+      '</div>' +
+
+      '<div class="orb-wrap">' +
+        '<div class="power-orb' + (isScanning ? ' scanning' : '') + '" onclick="toggleMainBoost()">' +
+          '<div class="orb-halo"></div>' +
+          '<div class="orb-ring-outer"></div>' +
+          '<div class="orb-ring-spin"></div>' +
+          '<div class="orb-core">' +
+            (isConnected
+              ? '<div class="orb-gamepad-ico">' + SVG.gamepad + '</div>' +
+                '<div class="orb-ping-row"><span id="orbPingNum" class="orb-ping-num">' + liveMs + '</span><span class="orb-ping-unit">ms</span></div>' +
+                '<div class="orb-drop-pct">↓ ' + dropPct + '%</div>'
+              : '<div class="orb-power-ico">' + SVG.power + '</div>' +
+                '<div class="orb-ready-txt">' + (isScanning ? 'در حال اتصال...' : 'برای اتصال<br>ضربه بزنید') + '</div>' +
+                '<div class="orb-arrows">' + SVG.doubleDown + '</div>') +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="side-metric">' +
+        '<div class="side-metric-ico">' + SVG.bars + '</div>' +
+        '<div class="side-metric-lbl">' + (isConnected ? 'پینگ قبلی' : 'پینگ فعلی') + '</div>' +
+        '<div class="side-metric-val">' + (isConnected ? (baselinePing + ' ms') : '-- ms') + '</div>' +
+      '</div>' +
+    '</div>' +
+
+    /* ۳. بنر وضعیت گیم بوستر */
+    '<div class="boost-banner" onclick="toggleMainBoost()">' +
+      '<div class="banner-rocket">' + SVG.rocket + '</div>' +
+      '<div class="banner-center">' +
+        '<div class="banner-title">' + (isConnected ? 'حالت گیم بوستر فعال است' : 'گیم بوستر DNS آماده است') + '</div>' +
+        '<div class="banner-sub">' + (isConnected ? 'مسیر بازی با کمترین نوسان و لگ فعال شد' : 'برای کاهش لگ و تثبیت پینگ متصل شوید') + '</div>' +
+      '</div>' +
+      (isConnected
+        ? '<div class="toggle-pill"><div class="toggle-knob">' + SVG.checkSm + '</div></div>'
+        : '<div class="banner-chev">' + SVG.chevLeft + '</div>') +
+    '</div>' +
+
+    /* ۴. کارت بازی‌های محبوب */
+    '<div class="pro-card games-strip-card">' +
+      '<div class="games-strip-head">' +
+        '<div class="games-strip-title">' + SVG.gamepadSm + '<span>بازی‌های محبوب</span></div>' +
+        '<div class="games-all-link" onclick="setTab(\'boost\')">همه بازی‌ها</div>' +
+      '</div>' +
+      '<div class="pop-games-row">' +
+        popGames.map(function(g) {
+          const ico = getGameIcon(g);
+          const isSel = activeGameId === g.id;
+          return (
+            '<div class="pop-item' + (isSel ? ' active' : '') + '" onclick="selectGameTile(\'' + escJs(g.id) + '\')">' +
+              '<div class="pop-tile">' +
+                (ico ? '<img src="' + escHtml(ico) + '" alt="' + escHtml(g.name) + '">' : '<div class="pop-tile-fallback">' + escHtml(g.shortName.slice(0,2)) + '</div>') +
+                (isSel && isConnected ? '<span class="pop-active-dot"></span>' : '') +
+              '</div>' +
+              '<div class="pop-name">' + escHtml(g.shortName) + '</div>' +
+            '</div>'
+          );
+        }).join("") +
+      '</div>' +
+    '</div>' +
+
+    /* ۵. نوار سه‌کادری پایینی */
+    '<div class="info-strip">' +
+      '<div class="info-pill-card">' +
+        '<div class="info-top-row">' + SVG.pulse + '<span>' + (isConnected ? 'پایداری' : 'وضعیت') + '</span></div>' +
+        '<div class="info-val">' +
+          (isConnected
+            ? '<span>عالی</span><span class="mini-badge-ok">' + SVG.checkSm + '</span>'
+            : '<span>آفلاین</span><span class="mini-badge-off">✕</span>') +
+        '</div>' +
+      '</div>' +
+
+      '<div class="info-pill-card">' +
+        '<div class="info-top-row">' + SVG.dns + '<span>نوع سرویس</span></div>' +
+        '<div class="info-val" dir="ltr"><span class="mini-dot-ac"></span><span>' + dnsModeLabel + '</span></div>' +
+      '</div>' +
+
+      '<div class="info-pill-card clickable" onclick="openServerSheet(activeGameId)">' +
+        '<div class="info-top-row">' + SVG.globe + '<span>مسیر DNS</span></div>' +
+        '<div class="info-val">' +
+          (isConnected && activeSrv
+            ? '<span dir="ltr" style="overflow:hidden;text-overflow:ellipsis">' + escHtml(activeSrv.srv.title) + '</span>' +
+              (activeSrv.srv.flag ? '<span class="route-flag"><img src="' + escHtml(activeSrv.srv.flag) + '" alt=""></span>' : '')
+            : '<span>انتخاب سرور</span><span class="route-chev">' + SVG.chevDownSm + '</span>') +
+        '</div>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function buildGamesTabHtml() {
+  const q = searchQuery.trim().toLowerCase();
+  const isConnected = !!appState.activeId;
+  const activeSrv = findServer(appState.activeId);
+  const filtered = GAMES.filter(function(g) {
+    if (!q) return true;
+    return g.name.toLowerCase().indexOf(q) !== -1 || g.faName.indexOf(q) !== -1;
+  });
+
+  return (
+    '<div class="search-wrap">' +
+      SVG.search +
+      '<input id="gameSearchInp" class="search-inp" placeholder="جست‌وجوی نام بازی..." value="' + escHtml(searchQuery) + '" oninput="searchQuery=this.value;renderGamesOnly()">' +
+      (searchQuery ? '<div class="search-x" onclick="searchQuery=\'\';render()">✕</div>' : '') +
+    '</div>' +
+    '<div id="gamesTabBody">' +
+      '<div class="sec-row"><span class="sec-title">لیست بازی‌ها</span><span class="sec-sub">' + filtered.length + ' بازی</span></div>' +
+      '<div class="game-list">' +
+        filtered.map(function(g) {
+          const isLive = isConnected && activeGameId === g.id;
+          const ico = getGameIcon(g);
+          return (
+            '<div class="game-item' + (isLive ? ' live' : '') + '" onclick="selectGameTile(\'' + escJs(g.id) + '\')">' +
+              '<div class="g-icon">' + (ico ? '<img src="' + escHtml(ico) + '" alt="">' : escHtml(g.shortName.slice(0,2))) + '</div>' +
+              '<div class="g-body">' +
+                '<div class="g-title" dir="ltr" style="text-align:right">' + escHtml(g.name) + '</div>' +
+                '<div class="g-desc">' + (isLive && activeSrv ? '<span class="g-srv-tag">متصل به ' + escHtml(activeSrv.srv.title) + '</span>' : escHtml(g.genre)) + '</div>' +
+              '</div>' +
+              '<button class="g-action' + (isLive ? ' on' : '') + '">' + (isLive ? 'فعال' : 'اتصال') + '</button>' +
             '</div>'
           );
         }).join("") +
@@ -1474,90 +1351,65 @@ function buildBoosterHtml() {
   );
 }
 
-function buildGamesListInner() {
+function renderGamesOnly() {
+  const box = document.getElementById("gamesTabBody");
+  if (!box) { render(); return; }
   const q = searchQuery.trim().toLowerCase();
-  const isConn = !!appState.activeId;
+  const isConnected = !!appState.activeId;
   const activeSrv = findServer(appState.activeId);
   const filtered = GAMES.filter(function(g) {
     if (!q) return true;
     return g.name.toLowerCase().indexOf(q) !== -1 || g.faName.indexOf(q) !== -1;
-  }).sort(function(a, b) {
-    const pa = pinnedGames.indexOf(a.id) !== -1 ? 0 : 1;
-    const pb = pinnedGames.indexOf(b.id) !== -1 ? 0 : 1;
-    return pa - pb;
   });
-
-  if (!filtered.length) {
-    return '<div style="text-align:center;padding:28px 0;color:var(--muted);font-size:12.5px">بازی پیدا نشد</div>';
-  }
-  return '<div class="list-card">' + filtered.map(function(g) {
-    const isLive = isConn && selectedGameId === g.id;
-    const pinned = pinnedGames.indexOf(g.id) !== -1;
-    const ico = getGameIcon(g);
-    return (
-      '<div class="list-row' + (isLive ? ' active' : '') + '" onclick="pickGame(\'' + escJs(g.id) + '\')">' +
-        '<div class="g-ico">' + (ico ? '<img src="' + escHtml(ico) + '" alt="">' : escHtml(g.shortName.slice(0, 2))) + '</div>' +
-        '<div class="row-body">' +
-          '<div class="row-title" dir="ltr" style="text-align:right">' + escHtml(g.name) + '</div>' +
-          '<div class="row-sub' + (isLive ? ' live' : '') + '">' + (isLive && activeSrv ? ('متصل به ' + escHtml(activeSrv.srv.title)) : escHtml(g.genre)) + '</div>' +
-        '</div>' +
-        '<div class="pin-btn' + (pinned ? ' on' : '') + '" onclick="togglePin(\'' + escJs(g.id) + '\', event)">' + (pinned ? ICO.starOn : ICO.starOff) + '</div>' +
-        '<button class="pill-cta' + (isLive ? ' on' : '') + '">' + (isLive ? 'متصل' : 'انتخاب') + '</button>' +
-      '</div>'
-    );
-  }).join("") + '</div>';
-}
-
-function buildGamesTabHtml() {
-  return (
-    '<div class="search-box">' +
-      ICO.search +
-      '<input id="gameSearchInp" class="search-inp" placeholder="جست‌وجوی بازی..." value="' + escHtml(searchQuery) + '" oninput="searchQuery=this.value;document.getElementById(\'gamesSlot\').innerHTML=buildGamesListInner()">' +
-      (searchQuery ? '<div class="search-clear" onclick="searchQuery=\'\';render()">✕</div>' : '') +
-    '</div>' +
-    '<div id="gamesSlot">' + buildGamesListInner() + '</div>'
-  );
+  box.innerHTML =
+    '<div class="sec-row"><span class="sec-title">لیست بازی‌ها</span><span class="sec-sub">' + filtered.length + ' بازی</span></div>' +
+    '<div class="game-list">' +
+      filtered.map(function(g) {
+        const isLive = isConnected && activeGameId === g.id;
+        const ico = getGameIcon(g);
+        return (
+          '<div class="game-item' + (isLive ? ' live' : '') + '" onclick="selectGameTile(\'' + escJs(g.id) + '\')">' +
+            '<div class="g-icon">' + (ico ? '<img src="' + escHtml(ico) + '" alt="">' : escHtml(g.shortName.slice(0,2))) + '</div>' +
+            '<div class="g-body">' +
+              '<div class="g-title" dir="ltr" style="text-align:right">' + escHtml(g.name) + '</div>' +
+              '<div class="g-desc">' + (isLive && activeSrv ? '<span class="g-srv-tag">متصل به ' + escHtml(activeSrv.srv.title) + '</span>' : escHtml(g.genre)) + '</div>' +
+            '</div>' +
+            '<button class="g-action' + (isLive ? ' on' : '') + '">' + (isLive ? 'فعال' : 'اتصال') + '</button>' +
+          '</div>'
+        );
+      }).join("") +
+    '</div>';
 }
 
 function buildVipTabHtml() {
   const vipOn = !!(appState.vip && appState.vip.active);
-  let top = "";
+  let card = "";
   if (vipOn) {
     const days = Math.max(0, appState.vip.daysLeft || 0);
-    top =
-      '<div class="vip-box">' +
+    card =
+      '<div class="vip-card-hero">' +
         '<div class="row-between">' +
-          '<div class="row-inline">' +
-            '<div class="crown-ico">' + ICO.crown + '</div>' +
-            '<div>' +
-              '<div style="font-size:14.5px;font-weight:800;color:#FFE082">اشتراک VIP فعال</div>' +
-              '<div style="font-size:11px;color:var(--muted);margin-top:2px">' + days + ' روز مانده • <span dir="ltr">' + escHtml(appState.vip.codeMasked || "") + '</span></div>' +
-            '</div>' +
-          '</div>' +
-          '<span style="font-size:11px;font-weight:800;color:var(--live)">فعال</span>' +
+          '<div class="row"><div class="crown-box">' + SVG.crown + '</div><div><div style="font-size:14.5px;font-weight:900;color:#ffe082">اشتراک VIP فعال</div><div style="font-size:11px;color:#a9bdb1">' + days + ' روز باقی‌مانده • ' + escHtml(appState.vip.codeMasked || "") + '</div></div></div>' +
+          '<span style="font-size:11px;font-weight:800;color:#14f172">● فعال</span>' +
         '</div>' +
         '<div class="btn-row">' +
-          '<button class="btn-ghost" onclick="if(native())native().refreshVip();showToast(\'بروزرسانی شد\')">بروزرسانی</button>' +
+          '<button class="btn-outline-gold" onclick="if(native())native().refreshVip();showToast(\'بروزرسانی انجام شد\')">بروزرسانی</button>' +
           '<button class="btn-danger" onclick="if(native())native().logoutVip()">خروج</button>' +
         '</div>' +
       '</div>';
   } else {
-    top =
-      '<div class="vip-box">' +
-        '<div class="row-inline">' +
-          '<div class="crown-ico">' + ICO.crown + '</div>' +
-          '<div>' +
-            '<div style="font-size:14.5px;font-weight:800;color:#fff">اشتراک DNS اختصاصی VIP</div>' +
-            '<div style="font-size:11px;color:var(--muted);margin-top:2px">سرورهای خلوت‌تر با پینگ ثابت و نامحدود</div>' +
-          '</div>' +
+    card =
+      '<div class="vip-card-hero">' +
+        '<div class="row-between">' +
+          '<div class="row"><div class="crown-box">' + SVG.crown + '</div><div><div style="font-size:14.5px;font-weight:900;color:#fff">سرورهای اختصاصی VIP DNS</div><div style="font-size:11px;color:#ffe082">کمترین پینگ • بدون محدودیت حجم</div></div></div>' +
         '</div>' +
         '<div class="btn-row">' +
-          '<button class="btn-primary" onclick="openBuy()">خرید اشتراک</button>' +
-          '<button class="btn-ghost" onclick="openModal()">وارد کردن کد</button>' +
+          '<button class="btn-gold" onclick="openBuy()">خرید اشتراک</button>' +
+          '<button class="btn-outline-gold" onclick="openModal()">ورود با کد اشتراک</button>' +
         '</div>' +
       '</div>';
   }
-  return top + '<div class="sec-lbl"><span>سرورهای VIP</span><span>' + CONFIG.VIP_SERVERS.length + '</span></div>' + buildSrvRows(CONFIG.VIP_SERVERS, true, vipOn);
+  return card + '<div class="sec-row"><span class="sec-title" style="color:#ffe082">مسیرهای VIP DNS</span><span class="sec-sub">' + CONFIG.VIP_SERVERS.length + ' سرور</span></div>' + buildServerRowsHtml(CONFIG.VIP_SERVERS, true, vipOn);
 }
 
 function openModal() {
@@ -1577,7 +1429,7 @@ function updateModalBtn() {
   const btn = document.getElementById("activateBtn");
   const val = document.getElementById("codeInput").value.trim();
   btn.disabled = !val || appState.isActivating;
-  btn.textContent = appState.isActivating ? "در حال بررسی..." : "فعال‌سازی";
+  btn.textContent = appState.isActivating ? "در حال بررسی..." : "فعال‌سازی اشتراک VIP";
 }
 function submitVipCode() {
   const val = document.getElementById("codeInput").value.trim();
@@ -1591,12 +1443,10 @@ window.onNativeState = function(raw) {
     const next = (typeof raw === "string") ? JSON.parse(raw) : raw;
     const wasVip = appState.vip && appState.vip.active;
     appState = next;
-    if (next.activeId) preferredServerId = next.activeId;
-    const col = normalizeHex(next.accentColor || next.themeColor || next.primaryColor);
-    if (col) {
-      userAccentHex = col;
-      try { localStorage.setItem(THEME_KEY, col); } catch (e) {}
-      applyAccent(col);
+    const incomingColor = normalizeHex(next.accentColor || next.themeColor || next.primaryColor);
+    if (incomingColor) {
+      customThemeHex = incomingColor;
+      try { localStorage.setItem(THEME_CACHE_KEY, incomingColor); } catch (e) {}
     }
     if (!wasVip && appState.vip && appState.vip.active && modalOpen) {
       modalOpen = false;
@@ -1616,7 +1466,7 @@ window.bpOnItunesIcons = function(data) {
         const art = r.artworkUrl512 || (r.artworkUrl100 ? r.artworkUrl100.replace("100x100bb", "512x512bb") : "");
         if (tid && art) itunesIcons[tid] = art;
       }
-      localStorage.setItem(ICON_KEY, JSON.stringify(itunesIcons));
+      localStorage.setItem(ICON_CACHE_KEY, JSON.stringify(itunesIcons));
       render();
     }
   } catch (e) {}
@@ -1632,22 +1482,26 @@ function fetchIcons() {
 
 function render() {
   syncLoops();
+  syncDynamicTheme();
+
   const vipOn = !!(appState.vip && appState.vip.active);
-  document.getElementById("tabBooster").className = "seg-btn" + (activeTab === "booster" ? " on" : "");
-  document.getElementById("tabGames").className = "seg-btn" + (activeTab === "games" ? " on" : "");
-  document.getElementById("tabVip").className = "seg-btn vip" + (activeTab === "vip" ? " on" : "");
+  document.getElementById("tabBoost").className = "seg-tab" + (activeTab === "boost" ? " on" : "");
+  const tabFree = document.getElementById("tabFree");
+  tabFree.className = "seg-tab" + (activeTab === "free" ? " on" : "");
+  tabFree.textContent = "رایگان (" + CONFIG.FREE_SERVERS.length + ")";
+  document.getElementById("tabVip").className = "seg-tab vip" + (activeTab === "vip" ? " on" : "");
   document.getElementById("tabVipTxt").textContent = vipOn ? ("VIP (" + CONFIG.VIP_SERVERS.length + ")") : "VIP";
 
   const root = document.getElementById("appRoot");
-  if (activeTab === "booster") {
-    root.innerHTML = buildBoosterHtml();
-  } else if (activeTab === "games") {
+  if (activeTab === "free") {
+    root.innerHTML = buildBoosterMainHtml();
+  } else if (activeTab === "boost") {
     root.innerHTML = buildGamesTabHtml();
   } else {
     root.innerHTML = buildVipTabHtml();
   }
 
-  if (sheetOpen) renderSheet();
+  if (sheetOpen) renderServerSheet();
   const errEl = document.getElementById("modalErr");
   if (appState.vipError) {
     errEl.textContent = appState.vipError;
