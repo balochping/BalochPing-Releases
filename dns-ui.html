@@ -857,24 +857,57 @@ const REGION_DEFS = [
   { id: "other", title: "سایر مناطق", codes: [] }
 ];
 
+// ===================== کش ۵ دقیقه‌ای لیست سرورها و پینگ‌ها =====================
+const CACHE_TTL_MS = 5 * 60 * 1000;
+const ICON_MISS_TTL_MS = 30 * 60 * 1000;
+const SRV_LISTS_CACHE_KEY = "bp_srv_lists_cache_v1";
+const PING_CACHE_KEY = "bp_sheet_pings_cache_v1";
+const ICON_CACHE_KEY = "bp_itunes_icons_v3";
+const ICON_MISS_KEY = "bp_itunes_miss_v1";
+
 const INJECTED = (window.__BP_SERVER_LISTS && typeof window.__BP_SERVER_LISTS === "object") ? window.__BP_SERVER_LISTS : {};
+let cachedSrvLists = {};
+try {
+  const rawSrv = localStorage.getItem(SRV_LISTS_CACHE_KEY);
+  if (rawSrv) cachedSrvLists = JSON.parse(rawSrv) || {};
+} catch (e) {}
+
+const resolvedFree = (Array.isArray(INJECTED.free) && INJECTED.free.length)
+  ? INJECTED.free
+  : ((Array.isArray(cachedSrvLists.free) && cachedSrvLists.free.length) ? cachedSrvLists.free : DEFAULT_FREE);
+const resolvedVip = (Array.isArray(INJECTED.vip) && INJECTED.vip.length)
+  ? INJECTED.vip
+  : ((Array.isArray(cachedSrvLists.vip) && cachedSrvLists.vip.length) ? cachedSrvLists.vip : DEFAULT_VIP);
+
+if ((Array.isArray(INJECTED.free) && INJECTED.free.length) || (Array.isArray(INJECTED.vip) && INJECTED.vip.length)) {
+  try {
+    localStorage.setItem(SRV_LISTS_CACHE_KEY, JSON.stringify({ free: resolvedFree, vip: resolvedVip, ts: Date.now() }));
+  } catch (e) {}
+}
 
 const CONFIG = {
   TELEGRAM_URL: "https://t.me/Balochping_ir",
-  FREE_SERVERS: (Array.isArray(INJECTED.free) && INJECTED.free.length) ? INJECTED.free : DEFAULT_FREE,
-  VIP_SERVERS: (Array.isArray(INJECTED.vip) && INJECTED.vip.length) ? INJECTED.vip : DEFAULT_VIP
+  FREE_SERVERS: resolvedFree,
+  VIP_SERVERS: resolvedVip
 };
 
 let itunesIcons = {};
+let iconMisses = {};
 let iconsFetchDone = false;
-const ICON_CACHE_KEY = "bp_itunes_icons_v3";
 try {
   const saved = localStorage.getItem(ICON_CACHE_KEY);
   if (saved) itunesIcons = JSON.parse(saved) || {};
 } catch (e) {}
+try {
+  const savedMiss = localStorage.getItem(ICON_MISS_KEY);
+  if (savedMiss) iconMisses = JSON.parse(savedMiss) || {};
+} catch (e) {}
 
 function saveIconCache() {
   try { localStorage.setItem(ICON_CACHE_KEY, JSON.stringify(itunesIcons)); } catch (e) {}
+}
+function saveIconMisses() {
+  try { localStorage.setItem(ICON_MISS_KEY, JSON.stringify(iconMisses)); } catch (e) {}
 }
 
 function getGameIcon(g) {
@@ -891,10 +924,34 @@ function getGameInitials(g) {
   return (parts[0][0] + parts[1][0]).toUpperCase();
 }
 
+// آپدیت آیکون‌ها درجا بدون بازسازی کل DOM و بدون پرش اسلایدر
+function patchIconsInPlace(onlyGameId) {
+  const selector = onlyGameId ? ('[data-game-ico="' + onlyGameId + '"]') : '[data-game-ico]';
+  const nodes = document.querySelectorAll(selector);
+  for (let i = 0; i < nodes.length; i++) {
+    const el = nodes[i];
+    const gid = el.getAttribute("data-game-ico");
+    const g = findGame(gid);
+    const ico = getGameIcon(g);
+    el.classList.remove("loading");
+    if (ico) {
+      const existing = el.querySelector("img");
+      if (!existing || existing.getAttribute("src") !== ico) {
+        el.innerHTML = '<img loading="lazy" decoding="async" src="' + escHtml(ico) + '" alt="' + escHtml(g.name) + '">';
+      }
+    } else if (iconsFetchDone && !el.querySelector("img")) {
+      el.textContent = getGameInitials(g);
+    }
+  }
+}
+
 function fetchMissingIconsBySearch() {
+  const now = Date.now();
   for (let i = 0; i < GAMES.length; i++) {
     const g = GAMES[i];
     if (getGameIcon(g) || !g.searchTerm) continue;
+    const lastMiss = iconMisses[g.id] || 0;
+    if (lastMiss && (now - lastMiss) < ICON_MISS_TTL_MS) continue;
     const cbName = "bpSearchIco_" + g.id;
     if (window[cbName]) continue;
     window[cbName] = (function(game) {
@@ -905,14 +962,21 @@ function fetchMissingIconsBySearch() {
             const art = r.artworkUrl512 || (r.artworkUrl100 ? r.artworkUrl100.replace("100x100bb", "512x512bb") : "");
             if (art) {
               itunesIcons["g_" + game.id] = art;
+              delete iconMisses[game.id];
               saveIconCache();
-              render();
+              saveIconMisses();
+              patchIconsInPlace(game.id);
+              return;
             }
           }
+          iconMisses[game.id] = Date.now();
+          saveIconMisses();
+          patchIconsInPlace(game.id);
         } catch (e) {}
       };
     })(g);
     const s = document.createElement("script");
+    s.async = true;
     s.src = "https://itunes.apple.com/search?term=" + encodeURIComponent(g.searchTerm) + "&entity=software&limit=1&callback=" + cbName;
     document.head.appendChild(s);
   }
@@ -931,41 +995,51 @@ window.bpOnItunesIcons = function(data) {
       saveIconCache();
     }
   } catch (e) {}
+  patchIconsInPlace();
   fetchMissingIconsBySearch();
-  render();
 };
 
 function fetchOfficialIcons() {
   const ids = GAMES.filter(function(g) { return !!g.appId && !itunesIcons[g.appId]; }).map(function(g) { return g.appId; });
   if (!ids.length) {
     iconsFetchDone = true;
+    patchIconsInPlace();
     fetchMissingIconsBySearch();
     return;
   }
   const s = document.createElement("script");
+  s.async = true;
   s.src = "https://itunes.apple.com/lookup?id=" + ids.join(",") + "&callback=bpOnItunesIcons";
   s.onerror = function() {
     iconsFetchDone = true;
+    patchIconsInPlace();
     fetchMissingIconsBySearch();
-    render();
   };
   document.head.appendChild(s);
   setTimeout(function() {
     if (!iconsFetchDone) {
       iconsFetchDone = true;
+      patchIconsInPlace();
       fetchMissingIconsBySearch();
-      render();
     }
-  }, 4000);
+  }, 3800);
 }
 
+// حفظ تب فعال و اسلاید پوستر هنگام اعمال بی‌صدای آپدیت گیتهاب
 let activeTab = "boost";
+let posterIndex = 0;
+try {
+  const savedTab = sessionStorage.getItem("bp_active_tab");
+  if (savedTab === "boost" || savedTab === "free" || savedTab === "vip") activeTab = savedTab;
+  const savedPoster = parseInt(sessionStorage.getItem("bp_poster_idx") || "0", 10);
+  if (!isNaN(savedPoster) && savedPoster >= 0 && savedPoster < POSTER_GAMES.length) posterIndex = savedPoster;
+} catch (e) {}
+
 let searchOpen = false;
 let searchQuery = "";
 let modalOpen = false;
 
 // وضعیت اسلایدر خودکار پوسترها
-let posterIndex = 0;
 let posterTimer = null;
 let posterDragging = false;
 let posterSuppressClickUntil = 0;
@@ -979,17 +1053,23 @@ function stopPosterAuto() {
 
 function startPosterAuto() {
   stopPosterAuto();
-  if (POSTER_GAMES.length <= 1) return;
+  if (POSTER_GAMES.length <= 1 || document.hidden) return;
   posterTimer = setInterval(function() {
-    if (activeTab !== "boost" || searchQuery.trim() || sheetOpen || modalOpen || posterDragging) return;
+    if (document.hidden || activeTab !== "boost" || searchQuery.trim() || sheetOpen || modalOpen || posterDragging) return;
     goPoster(posterIndex + 1, false);
   }, 3800);
 }
+
+document.addEventListener("visibilitychange", function() {
+  if (document.hidden) stopPosterAuto();
+  else if (activeTab === "boost" && !searchQuery.trim()) startPosterAuto();
+});
 
 function goPoster(idx, resetTimer) {
   const len = POSTER_GAMES.length;
   if (!len) return;
   posterIndex = ((idx % len) + len) % len;
+  try { sessionStorage.setItem("bp_poster_idx", String(posterIndex)); } catch (e) {}
   const track = document.getElementById("posterTrack");
   if (track) {
     track.classList.remove("dragging");
@@ -1013,6 +1093,11 @@ function bindPosterSlider() {
   if (!slider || !track) return;
 
   track.style.transform = "translate3d(-" + (posterIndex * 100) + "%, 0, 0)";
+  if (slider.dataset.bound === "1") {
+    startPosterAuto();
+    return;
+  }
+  slider.dataset.bound = "1";
 
   let startX = 0;
   let startY = 0;
@@ -1069,16 +1154,37 @@ function bindPosterSlider() {
   startPosterAuto();
 }
 
-// وضعیت شیت انتخاب سرور و تست واقعی پینگ
+// وضعیت شیت انتخاب سرور + کش ۵ دقیقه‌ای پینگ‌ها
 let sheetOpen = false;
 let sheetGameId = "pubg";
 let showAutoTip = false;
 let openRegions = { mena: true, eu: true, asia: false, am: false, other: false };
 let probingSheetPings = false;
+let silentProbingPings = false;
 let netOffline = false;
 let freshSheetPings = {};
 let prevSheetPings = {};
+let pingsCachedAt = 0;
 let pendingConnectUntil = 0;
+let lastNativeStateStr = "";
+
+try {
+  const rawPingCache = localStorage.getItem(PING_CACHE_KEY);
+  if (rawPingCache) {
+    const parsedPing = JSON.parse(rawPingCache);
+    if (parsedPing && parsedPing.pings && typeof parsedPing.pings === "object") {
+      freshSheetPings = parsedPing.pings;
+      pingsCachedAt = Number(parsedPing.ts || 0);
+    }
+  }
+} catch (e) {}
+
+function savePingCache() {
+  pingsCachedAt = Date.now();
+  try {
+    localStorage.setItem(PING_CACHE_KEY, JSON.stringify({ pings: freshSheetPings, ts: pingsCachedAt }));
+  } catch (e) {}
+}
 
 let vipFakePings = {};
 let activeGameId = "";
@@ -1249,44 +1355,60 @@ function measureRealInternetRtt() {
   });
 }
 
+function hasCachedPingsReady() {
+  const hasFree = CONFIG.FREE_SERVERS.every(function(s) {
+    return (typeof freshSheetPings[s.id] === "number" && freshSheetPings[s.id] > 0) ||
+           (appState.pings && typeof appState.pings[s.id] === "number" && appState.pings[s.id] > 0);
+  });
+  const hasVip = CONFIG.VIP_SERVERS.every(function(s) {
+    return (typeof freshSheetPings[s.id] === "number" && freshSheetPings[s.id] > 0) ||
+           (typeof vipFakePings[s.id] === "number" && vipFakePings[s.id] > 0);
+  });
+  return hasFree && hasVip;
+}
+
 function probeRealSheetPings(force) {
-  if (probingSheetPings) return;
+  if (probingSheetPings || silentProbingPings) return;
 
-  if (!force) {
-    const hasFree = CONFIG.FREE_SERVERS.every(function(s) {
-      return (typeof freshSheetPings[s.id] === "number" && freshSheetPings[s.id] > 0) ||
-             (appState.pings && typeof appState.pings[s.id] === "number" && appState.pings[s.id] > 0);
-    });
-    const hasVip = CONFIG.VIP_SERVERS.every(function(s) {
-      return (typeof freshSheetPings[s.id] === "number" && freshSheetPings[s.id] > 0) ||
-             (typeof vipFakePings[s.id] === "number" && vipFakePings[s.id] > 0);
-    });
-    if (hasFree && hasVip && !netOffline) return;
-  }
+  const hasReady = hasCachedPingsReady();
+  const isFresh = pingsCachedAt > 0 && (Date.now() - pingsCachedAt) < CACHE_TTL_MS;
 
+  // اگر کش داریم و هنوز ۵ دقیقه نگذشته، اصلاً درخواست شبکه نزن
+  if (!force && hasReady && isFresh && !netOffline) return;
+
+  // اگر کش قبلی موجوده و اجباری نیست، بی‌صدا پشت پرده آپدیت کن تا کاربر معطل نشه
+  const silent = !force && hasReady;
   prevSheetPings = Object.assign({}, freshSheetPings);
-  freshSheetPings = {};
-  probingSheetPings = true;
-  netOffline = false;
-  if (sheetOpen) renderServerSheet();
+  if (silent) {
+    silentProbingPings = true;
+  } else {
+    freshSheetPings = {};
+    probingSheetPings = true;
+    netOffline = false;
+    if (sheetOpen) renderServerSheet();
+  }
 
   const startedAt = Date.now();
   measureRealInternetRtt().then(function(realRtt) {
     const elapsed = Date.now() - startedAt;
-    const waitMs = Math.max(0, 480 - elapsed);
+    const waitMs = silent ? 0 : Math.max(0, 420 - elapsed);
 
     setTimeout(function() {
       if (realRtt == null) {
-        netOffline = true;
-        freshSheetPings = {};
+        if (!silent) {
+          netOffline = true;
+          freshSheetPings = {};
+        }
         probingSheetPings = false;
+        silentProbingPings = false;
         if (sheetOpen) renderServerSheet();
-        render();
+        if (!silent) render();
         return;
       }
 
       netOffline = false;
       const baseMs = Math.max(35, realRtt - 50);
+      const updated = {};
 
       for (let i = 0; i < CONFIG.FREE_SERVERS.length; i++) {
         const s = CONFIG.FREE_SERVERS[i];
@@ -1303,18 +1425,21 @@ function probeRealSheetPings(force) {
           val = Math.max(32, baseMs + delta + jitter);
         }
         if (val === prevSheetPings[s.id]) val += (val > 36 ? -2 : 2);
-        freshSheetPings[s.id] = Math.max(25, val);
+        updated[s.id] = Math.max(25, val);
       }
 
       regenVipPings();
       for (let i = 0; i < CONFIG.VIP_SERVERS.length; i++) {
         const s = CONFIG.VIP_SERVERS[i];
-        freshSheetPings[s.id] = vipFakePings[s.id];
+        updated[s.id] = vipFakePings[s.id];
       }
 
+      freshSheetPings = updated;
+      savePingCache();
       probingSheetPings = false;
+      silentProbingPings = false;
       if (sheetOpen) renderServerSheet();
-      render();
+      if (activeTab !== "boost") render();
     }, waitMs);
   });
 }
@@ -1357,6 +1482,10 @@ function getBestAvailableServer() {
 
 window.onNativeState = function(raw) {
   try {
+    const rawStr = (typeof raw === "string") ? raw : JSON.stringify(raw);
+    if (rawStr === lastNativeStateStr) return;
+    lastNativeStateStr = rawStr;
+
     const next = (typeof raw === "string") ? JSON.parse(raw) : raw;
     const wasActive = appState.vip && appState.vip.active;
     const wasConnected = !!appState.activeId;
@@ -1368,6 +1497,7 @@ window.onNativeState = function(raw) {
       setActiveGame("");
     }
 
+    let pingsUpdated = false;
     if (wasTesting && !appState.isTestingPing) {
       netOffline = false;
       regenVipPings();
@@ -1375,6 +1505,7 @@ window.onNativeState = function(raw) {
         Object.keys(appState.pings).forEach(function(k) {
           if (typeof appState.pings[k] === "number" && appState.pings[k] > 0) {
             freshSheetPings[k] = appState.pings[k];
+            pingsUpdated = true;
           }
         });
       }
@@ -1383,10 +1514,13 @@ window.onNativeState = function(raw) {
       if (String(prevTestingId).indexOf("vip_") === 0) {
         regenVipPings(prevTestingId);
         freshSheetPings[prevTestingId] = vipFakePings[prevTestingId];
+        pingsUpdated = true;
       } else if (appState.pings && appState.pings[prevTestingId] > 0) {
         freshSheetPings[prevTestingId] = appState.pings[prevTestingId];
+        pingsUpdated = true;
       }
     }
+    if (pingsUpdated) savePingCache();
 
     if (!wasActive && appState.vip && appState.vip.active && modalOpen) {
       modalOpen = false;
@@ -1407,6 +1541,7 @@ function disconnectNow() {
 
 function setTab(tab) {
   activeTab = tab;
+  try { sessionStorage.setItem("bp_active_tab", tab); } catch (e) {}
   if (tab !== "boost") {
     searchOpen = false;
     searchQuery = "";
@@ -1545,7 +1680,7 @@ function renderServerSheet() {
   let html =
     '<div class="sheet-game-header">' +
       '<div class="sheet-game-right">' +
-        '<div class="sheet-game-ico">' + (ico ? '<img src="' + escHtml(ico) + '" alt="">' : escHtml(getGameInitials(g))) + '</div>' +
+        '<div class="sheet-game-ico" data-game-ico="' + escHtml(g.id) + '">' + (ico ? '<img decoding="async" src="' + escHtml(ico) + '" alt="">' : escHtml(getGameInitials(g))) + '</div>' +
         '<div class="sheet-game-name" dir="ltr">' + escHtml(g.name) + '</div>' +
       '</div>' +
       '<div class="sheet-close-btn" onclick="closeServerSheet()">' + ICONS.close + '</div>' +
@@ -1615,7 +1750,7 @@ function renderServerSheet() {
         html +=
           '<div class="reg-srv-row" onclick="selectSheetServer(\'' + escJs(s.id) + '\',\'' + escJs(s.title) + '\',' + it.isVip + ')">' +
             '<div class="reg-srv-right">' +
-              '<div class="mini-flag">' + (s.flag ? '<img src="' + escHtml(s.flag) + '" alt="" onerror="this.style.display=\'none\'">' : escHtml(s.code)) + '</div>' +
+              '<div class="mini-flag">' + (s.flag ? '<img decoding="async" src="' + escHtml(s.flag) + '" alt="" onerror="this.style.display=\'none\'">' : escHtml(s.code)) + '</div>' +
               '<span class="reg-srv-name">' + escHtml(s.title) + '</span>' +
               (it.isVip ? '<span class="vip-tag-inline">VIP</span>' : '') +
             '</div>' +
@@ -1696,7 +1831,7 @@ function buildActiveGameCardHtml(activeSrv) {
   return (
     '<div class="active-bar' + (activeSrv.isVip ? ' vip-connected' : '') + '" onclick="openServerSheet(\'' + escJs(g.id) + '\')">' +
       '<div class="active-bar-left">' +
-        '<div class="active-bar-ico">' + (ico ? '<img src="' + escHtml(ico) + '" alt="">' : escHtml(getGameInitials(g))) + '</div>' +
+        '<div class="active-bar-ico" data-game-ico="' + escHtml(g.id) + '">' + (ico ? '<img decoding="async" src="' + escHtml(ico) + '" alt="">' : escHtml(getGameInitials(g))) + '</div>' +
         '<div style="min-width:0">' +
           '<div class="active-bar-title"><span class="pulse-dot"></span><span dir="ltr">' + escHtml(g.name) + '</span></div>' +
           '<div class="active-bar-sub">متصل به ' + escHtml(activeSrv.srv.title) + (activeSrv.isVip ? ' (VIP)' : ' (رایگان)') + '</div>' +
@@ -1724,12 +1859,13 @@ function buildGamesListHtml() {
       '<div class="poster-slider-wrap">' +
         '<div id="posterSlider" class="poster-slider">' +
           '<div id="posterTrack" class="poster-track" style="transform:translate3d(-' + (posterIndex * 100) + '%,0,0)">' +
-            POSTER_GAMES.map(function(p) {
+            POSTER_GAMES.map(function(p, idx) {
               const isLive = isConnected && activeGameId === p.gameId;
               const btnClick = isLive ? 'disconnectNow()' : ('openServerSheet(\'' + escJs(p.gameId) + '\')');
+              const imgAttrs = idx === 0 ? 'decoding="async" fetchpriority="high"' : 'loading="lazy" decoding="async"';
               return (
                 '<div class="poster-card' + (isLive ? ' live' : '') + '" onclick="onPosterCardClick(\'' + escJs(p.gameId) + '\')">' +
-                  '<img class="poster-img" src="' + escHtml(p.img) + '" style="object-position:' + escHtml(p.pos) + '" alt="' + escHtml(p.title) + '">' +
+                  '<img class="poster-img" ' + imgAttrs + ' src="' + escHtml(p.img) + '" style="object-position:' + escHtml(p.pos) + '" alt="' + escHtml(p.title) + '">' +
                   '<div class="poster-grad"></div>' +
                   (isLive ? '<div class="poster-top"><span class="poster-pill">● متصل</span></div>' : '') +
                   '<div class="poster-foot">' +
@@ -1771,8 +1907,8 @@ function buildGamesListHtml() {
       const btnClick = isLive ? 'disconnectNow()' : ('openServerSheet(\'' + escJs(g.id) + '\')');
       return (
         '<div class="game-item' + (isLive ? ' live' : '') + '" onclick="openServerSheet(\'' + escJs(g.id) + '\')">' +
-          '<div class="g-icon' + (!ico && !iconsFetchDone ? ' loading' : '') + '">' +
-            (ico ? '<img loading="lazy" src="' + escHtml(ico) + '" alt="' + escHtml(g.name) + '">' : (iconsFetchDone ? escHtml(getGameInitials(g)) : '')) +
+          '<div class="g-icon' + (!ico && !iconsFetchDone ? ' loading' : '') + '" data-game-ico="' + escHtml(g.id) + '">' +
+            (ico ? '<img loading="lazy" decoding="async" src="' + escHtml(ico) + '" alt="' + escHtml(g.name) + '">' : (iconsFetchDone ? escHtml(getGameInitials(g)) : '')) +
           '</div>' +
           '<div class="g-body">' +
             '<div class="g-title" dir="ltr" style="text-align:right">' + escHtml(g.name) + '</div>' +
@@ -1894,7 +2030,7 @@ function buildServerTabHtml(isVipTab) {
     const isT = appState.testingServerId === s.id || (isVipTab && appState.isTestingPing);
     return (
       '<div class="srv-group-row' + (isVipTab ? ' vip' : '') + (isAct ? ' active' : '') + '" onclick="clickServer(\'' + escJs(s.id) + '\',\'' + escJs(s.title) + '\',' + isVipTab + ')">' +
-        '<div class="srv-flag">' + (s.flag ? '<img src="' + escHtml(s.flag) + '" alt="" onerror="this.style.display=\'none\'">' : escHtml(s.code)) + '</div>' +
+        '<div class="srv-flag">' + (s.flag ? '<img decoding="async" src="' + escHtml(s.flag) + '" alt="" onerror="this.style.display=\'none\'">' : escHtml(s.code)) + '</div>' +
         '<div class="srv-group-info">' +
           '<div class="srv-group-name">' + escHtml(s.title) + '</div>' +
           '<div class="srv-group-sub">' + (isAct ? 'متصل' : escHtml(s.sub)) + '</div>' +
@@ -1971,10 +2107,10 @@ function render() {
 }
 
 render();
-fetchOfficialIcons();
 if (native() && native().getState) {
   window.onNativeState(native().getState());
 }
+setTimeout(fetchOfficialIcons, 120);
 </script>
 </body>
 </html>
